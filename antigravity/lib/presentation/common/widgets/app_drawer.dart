@@ -38,7 +38,20 @@ class AppDrawer extends ConsumerWidget {
                   route: '/map',
                   currentRoute: currentRoute,
                 ),
-                /*
+                _buildNavItem(
+                  context: context,
+                  icon: Icons.groups_2_outlined,
+                  title: 'Stakeholder Insights',
+                  route: '/community',
+                  currentRoute: currentRoute,
+                ),
+                _buildNavItem(
+                  context: context,
+                  icon: Icons.analytics_outlined,
+                  title: 'Analytics',
+                  route: '/analytics',
+                  currentRoute: currentRoute,
+                ),
                 _buildNavItem(
                   context: context,
                   icon: Icons.sensors,
@@ -46,14 +59,6 @@ class AppDrawer extends ConsumerWidget {
                   route: '/stations',
                   currentRoute: currentRoute,
                 ),
-                _buildNavItem(
-                  context: context,
-                  icon: Icons.pie_chart,
-                  title: 'Regions',
-                  route: '/regions',
-                  currentRoute: currentRoute,
-                ),
-                */
                 const Divider(),
                 _buildNavItem(
                   context: context,
@@ -72,7 +77,7 @@ class AppDrawer extends ConsumerWidget {
                     Navigator.pop(context);
                     showAboutDialog(
                       context: context,
-                      applicationName: 'NOVA',
+                      applicationName: 'AquaViz',
                       applicationVersion: '1.0.0',
                       applicationLegalese: '© 2025 Government of India',
                       children: [

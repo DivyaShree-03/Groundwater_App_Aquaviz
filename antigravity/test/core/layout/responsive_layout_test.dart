@@ -8,12 +8,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nova/core/layout/breakpoints.dart';
 import 'package:nova/core/layout/content_frame.dart';
+import 'package:nova/data/datasources/groundwater_remote_data_source.dart';
+import 'package:nova/data/datasources/kerala_blocks_data_source.dart';
 import 'package:nova/domain/entities/critical_state.dart';
 import 'package:nova/domain/entities/region_summary.dart';
+import 'package:nova/domain/entities/station.dart';
 import 'package:nova/presentation/community/community_page.dart';
 import 'package:nova/presentation/home/home_controller.dart';
 import 'package:nova/presentation/home/home_screen.dart';
+import 'package:nova/presentation/map/map_controller.dart' as app_map;
 import 'package:nova/presentation/settings/settings_screen.dart';
+import 'package:nova/presentation/stakeholders/stakeholder_providers.dart';
+
+class _FakeMapController extends app_map.MapController {
+  @override
+  FutureOr<List<Station>> build() async => const [];
+}
 
 class _FakeHomeController extends HomeController {
   @override
@@ -105,6 +115,14 @@ void main() {
         ProviderScope(
           overrides: [
             homeControllerProvider.overrideWith(_FakeHomeController.new),
+            keralaBlocksProvider.overrideWith((ref) async => const []),
+            liveStationsProvider.overrideWith(
+              (ref) async => const LiveStationsResult(
+                stations: [],
+                isAvailable: false,
+              ),
+            ),
+            app_map.mapControllerProvider.overrideWith(_FakeMapController.new),
           ],
           child: const MaterialApp(home: HomeScreen()),
         ),
@@ -117,37 +135,49 @@ void main() {
 
       if (sizeClass == WindowSizeClass.compact) {
         expect(find.byType(BottomNavigationBar), findsOneWidget);
-        expect(find.byType(NavigationRail), findsNothing);
+        expect(find.byKey(const Key('web_sidebar')), findsNothing);
+        final bar = tester.widget<BottomNavigationBar>(
+          find.byType(BottomNavigationBar),
+        );
+        expect(bar.items.length, 5);
+        expect(
+          bar.items.map((i) => i.label).toList(),
+          ['Dashboard', 'Map', 'Live Data', 'Community', 'Profile'],
+        );
       } else {
         expect(find.byType(BottomNavigationBar), findsNothing);
-        expect(find.byType(NavigationRail), findsOneWidget);
-        final rail =
-            tester.widget<NavigationRail>(find.byType(NavigationRail));
-        expect(rail.destinations.length, 6);
+        final sidebar = find.byKey(const Key('web_sidebar'));
+        expect(sidebar, findsOneWidget);
         expect(
-          rail.labelType,
-          sizeClass.isExpandedOrLarger
-              ? NavigationRailLabelType.all
-              : NavigationRailLabelType.none,
+          find.descendant(of: sidebar, matching: find.text('Dashboard')),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: sidebar, matching: find.text('Analytics')),
+          findsNothing,
+        );
+        expect(
+          find.descendant(
+            of: sidebar,
+            matching: find.text('Stakeholder Views'),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: sidebar, matching: find.text('Settings')),
+          findsOneWidget,
         );
       }
 
-      // Verify both grids in DashboardTab use breakpoint column counts and non-tall aspect ratio.
-      final grids = tester.widgetList<GridView>(find.byType(GridView)).toList();
-      expect(grids.length, 2);
-      for (final grid in grids) {
-        final delegate =
-            grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount;
-        expect(delegate.crossAxisCount, sizeClass.gridColumns);
-        expect(delegate.childAspectRatio, greaterThanOrEqualTo(1.0));
-      }
-
-      // Verify ContentFrame maxWidth cap (1200) on wide screens.
+      // Verify redesigned Dashboard sections and ContentFrame cap.
       final contentFrame = find.byType(ContentFrame).first;
       expect(tester.getRect(contentFrame).width, lessThanOrEqualTo(width));
 
-      final cardColumn = find.text('Dynamic Groundwater Analytics');
-      expect(cardColumn, findsOneWidget);
+      expect(find.text('Dynamic Groundwater Analytics'), findsOneWidget);
+      expect(find.text('REPORTING STATIONS'), findsOneWidget);
+      expect(find.byKey(const Key('dashboard_map_card')), findsOneWidget);
+      expect(find.text('ATTENTION'), findsOneWidget);
+      expect(find.text('RECENT MONITORING DATA'), findsOneWidget);
     });
   }
 
@@ -161,8 +191,17 @@ void main() {
     await HttpOverrides.runZoned(
       () async {
         await tester.pumpWidget(
-          const ProviderScope(
-            child: MaterialApp(home: CommunityPage()),
+          ProviderScope(
+            overrides: [
+              keralaBlocksProvider.overrideWith((ref) async => const []),
+              liveStationsProvider.overrideWith(
+                (ref) async => const LiveStationsResult(
+                  stations: [],
+                  isAvailable: false,
+                ),
+              ),
+            ],
+            child: const MaterialApp(home: Scaffold(body: CommunityPage())),
           ),
         );
         await tester.pump();
@@ -170,14 +209,15 @@ void main() {
         final grid = tester.widget<GridView>(find.byType(GridView));
         final delegate =
             grid.gridDelegate as SliverGridDelegateWithFixedCrossAxisCount;
-        expect(delegate.crossAxisCount, 5);
-        expect(delegate.childAspectRatio, greaterThanOrEqualTo(1.15));
+        expect(delegate.crossAxisCount, 4);
+        expect(delegate.childAspectRatio, greaterThanOrEqualTo(0.85));
       },
       createHttpClient: (_) => _MockHttpClient(),
     );
 
     await tester.pumpWidget(
       const ProviderScope(
+        key: ValueKey('settings_screen_scope'),
         child: MaterialApp(home: SettingsScreen()),
       ),
     );

@@ -12,16 +12,141 @@ GroundwaterRemoteDataSource groundwaterRemoteDataSource(GroundwaterRemoteDataSou
   return GroundwaterRemoteDataSource(Dio());
 }
 
+class LiveStationsResult {
+  const LiveStationsResult({
+    required this.stations,
+    required this.isAvailable,
+    this.errorMessage,
+  });
+
+  final List<StationModel> stations;
+  final bool isAvailable;
+  final String? errorMessage;
+}
+
+class RechargeEstimationResult {
+  const RechargeEstimationResult({
+    required this.isAvailable,
+    this.rechargeRate,
+    this.unit,
+    this.status,
+    this.errorMessage,
+  });
+
+  final bool isAvailable;
+  final double? rechargeRate;
+  final String? unit;
+  final String? status;
+  final String? errorMessage;
+}
+
 class GroundwaterRemoteDataSource {
   final Dio _dio;
   static const String _baseUrl = 'https://uncooperative-unlexicographically-mikayla.ngrok-free.dev';
   
   // Simple in-memory cache
   final Map<String, List<StationModel>> _cache = {};
+  bool _lastStationsUsedFallback = false;
 
   GroundwaterRemoteDataSource(Dio dio) : _dio = dio {
     // Add ngrok header to bypass browser warning
     _dio.options.headers['ngrok-skip-browser-warning'] = 'true';
+  }
+
+  /// Exposes the base URL so authenticated/ngrok-header image requests can
+  /// reuse the same endpoint configuration.
+  static String get baseUrl => _baseUrl;
+
+  /// Strict live station fetch without silent mock fallback.
+  /// When the backend is unreachable or returns an error, [isAvailable] is
+  /// `false` and [stations] is empty so callers can show an unavailable state.
+  Future<LiveStationsResult> fetchLiveStations() async {
+    if (_cache.containsKey('all') && !_lastStationsUsedFallback) {
+      return LiveStationsResult(stations: _cache['all']!, isAvailable: true);
+    }
+
+    try {
+      final response = await _dio.get('$_baseUrl/groundwater/all');
+
+      if (response.statusCode == 200) {
+        final data = response.data;
+        if (data is Map<String, dynamic> && data.containsKey('data')) {
+          final List<dynamic> stationsJson = data['data'];
+          final stations = stationsJson
+              .map((json) => _mapJsonToModel(json as Map<String, dynamic>))
+              .toList();
+
+          _cache['all'] = stations;
+          _lastStationsUsedFallback = false;
+          return LiveStationsResult(stations: stations, isAvailable: true);
+        }
+        return const LiveStationsResult(
+          stations: [],
+          isAvailable: false,
+          errorMessage: 'Unexpected station payload format',
+        );
+      }
+      return LiveStationsResult(
+        stations: const [],
+        isAvailable: false,
+        errorMessage: 'Station service returned HTTP ${response.statusCode}',
+      );
+    } catch (e) {
+      if (kDebugMode) print('Live Stations API Error: $e');
+      return const LiveStationsResult(
+        stations: [],
+        isAvailable: false,
+        errorMessage: 'Live station telemetry unavailable',
+      );
+    }
+  }
+
+  /// Strict provisional/model-derived recharge fetch (`POST /recharge`) without
+  /// silent mock fallback.
+  Future<RechargeEstimationResult> fetchProvisionalRecharge({
+    String? state,
+    String? district,
+  }) async {
+    try {
+      final payload = <String, dynamic>{};
+      if (state != null && state.isNotEmpty) payload['state'] = state;
+      if (district != null && district.isNotEmpty) payload['district'] = district;
+
+      final response = await _dio.post(
+        '$_baseUrl/recharge',
+        data: payload,
+      );
+
+      if (response.statusCode == 200 && response.data is Map<String, dynamic>) {
+        final map = response.data as Map<String, dynamic>;
+        final rawRate = map['recharge_rate'];
+        final rate = rawRate is num
+            ? rawRate.toDouble()
+            : double.tryParse(rawRate?.toString() ?? '');
+        if (rate == null) {
+          return const RechargeEstimationResult(
+            isAvailable: false,
+            errorMessage: 'Recharge estimate missing from response',
+          );
+        }
+        return RechargeEstimationResult(
+          isAvailable: true,
+          rechargeRate: rate,
+          unit: map['unit']?.toString(),
+          status: map['status']?.toString(),
+        );
+      }
+      return RechargeEstimationResult(
+        isAvailable: false,
+        errorMessage: 'Recharge service returned HTTP ${response.statusCode}',
+      );
+    } catch (e) {
+      if (kDebugMode) print('Recharge API Error: $e');
+      return const RechargeEstimationResult(
+        isAvailable: false,
+        errorMessage: 'Provisional recharge service unavailable',
+      );
+    }
   }
 
   Future<List<StationModel>> getStations() async {
@@ -40,6 +165,7 @@ class GroundwaterRemoteDataSource {
           final stations = stationsJson.map((json) => _mapJsonToModel(json as Map<String, dynamic>)).toList();
           
           _cache['all'] = stations;
+          _lastStationsUsedFallback = false;
           return stations;
         } else {
           throw const ServerException(message: 'Invalid data format');
@@ -53,6 +179,7 @@ class GroundwaterRemoteDataSource {
       if (e is DioException || e is ServerException) {
         final fallback = _getFallbackStations();
         _cache['all'] = fallback;
+        _lastStationsUsedFallback = true;
         return fallback;
       }
       throw ServerException(message: e.toString());

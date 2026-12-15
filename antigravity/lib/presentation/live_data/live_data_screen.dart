@@ -25,7 +25,7 @@ class LiveDataScreen extends StatelessWidget {
         ),
       ),
       body: const SingleChildScrollView(
-        child: ContentFrame.narrow(
+        child: ContentFrame.wide(
           verticalPadding: AppTheme.spacingM,
           child: LiveDataSection(),
         ),

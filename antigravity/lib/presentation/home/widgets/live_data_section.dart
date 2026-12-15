@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
-import 'dart:math';
 
+import '../../../core/layout/breakpoints.dart';
+import '../../../core/layout/content_frame.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../common/widgets/custom_card.dart';
 import '../../../data/datasources/groundwater_remote_data_source.dart';
+import '../../../data/datasources/kerala_blocks_data_source.dart';
+import '../../../domain/entities/kerala_block.dart';
+import '../../../domain/entities/station.dart';
+import '../../common/widgets/custom_card.dart';
+import '../../stakeholders/stakeholder_providers.dart';
+import '../../stakeholders/widgets/stakeholder_common_widgets.dart';
 
 class LiveDataSection extends ConsumerStatefulWidget {
   const LiveDataSection({super.key});
@@ -15,324 +22,647 @@ class LiveDataSection extends ConsumerStatefulWidget {
 }
 
 class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
-  String? _selectedState = 'Tamil Nadu';
-  String? _selectedDistrict = 'Coimbatore';
-
-  // Mock Data Definitions
-  final Map<String, List<String>> _districtsByState = {
-    'Tamil Nadu': ['Coimbatore', 'Chennai', 'Madurai', 'Salem', 'Tiruchirappalli'],
-    'Kerala': ['Thiruvananthapuram', 'Kochi', 'Kozhikode', 'Wayanad', 'Thrissur'],
-    'Haryana': ['Gurugram', 'Faridabad', 'Panipat', 'Ambala', 'Hisar'],
-    'Jharkhand': ['Ranchi', 'Jamshedpur', 'Dhanbad', 'Bokaro', 'Hazaribagh'],
-  };
-
-  // Live Data Mock Values
-  late String _waterLevel;
-  late String _rainfall;
-  late String _evapotranspiration;
-  late String _lastUpdated;
-
-  // Recharge Data
-  bool _isLoadingRecharge = false;
-  Map<String, dynamic>? _rechargeData;
-
-  @override
-  void initState() {
-    super.initState();
-    _refreshLiveData();
-    _fetchRechargeData();
-  }
-
-  Future<void> _fetchRechargeData() async {
-    setState(() => _isLoadingRecharge = true);
-    try {
-      final dataSource = ref.read(groundwaterRemoteDataSourceProvider);
-      final data = await dataSource.getRechargeEstimation();
-      setState(() {
-        _rechargeData = data;
-        _isLoadingRecharge = false;
-      });
-    } catch (e) {
-      setState(() => _isLoadingRecharge = false);
-    }
-  }
-
-  void _refreshLiveData() {
-    final random = Random();
-    // Simulate realistic variations
-    _waterLevel = (10 + random.nextDouble() * 20).toStringAsFixed(2); // 10m - 30m
-    _rainfall = (random.nextInt(100)).toString(); // 0mm - 100mm
-    _evapotranspiration = (2 + random.nextDouble() * 5).toStringAsFixed(1); // 2mm - 7mm
-    _lastUpdated = DateFormat('dd MMM yyyy').format(DateTime.now());
-    setState(() {});
-  }
-
-  void _onStateChanged(String? newState) {
-    if (newState != null && newState != _selectedState) {
-      setState(() {
-        _selectedState = newState;
-        _selectedDistrict = _districtsByState[newState]?.first;
-        _refreshLiveData();
-      });
-    }
-  }
-
-  void _onDistrictChanged(String? newDistrict) {
-    if (newDistrict != null && newDistrict != _selectedDistrict) {
-      setState(() {
-        _selectedDistrict = newDistrict;
-        _refreshLiveData();
-      });
-    }
-  }
+  String _selectedState = 'Kerala';
+  String? _selectedDistrict;
+  String? _selectedBlockCode;
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Live Data Analysis',
-          style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.bold,
-              ),
-        ),
-        const SizedBox(height: AppTheme.spacingM),
-        CustomCard(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              _buildDropdown(
-                label: 'Select State',
-                value: _selectedState,
-                items: _districtsByState.keys.toList(),
-                onChanged: _onStateChanged,
-              ),
-              const SizedBox(height: AppTheme.spacingM),
-              if (_selectedState != null)
-                _buildDropdown(
-                  label: 'Select District',
-                  value: _selectedDistrict,
-                  items: _districtsByState[_selectedState] ?? [],
-                  onChanged: _onDistrictChanged,
-                ),
-            ],
-          ),
-        ),
-        const SizedBox(height: AppTheme.spacingM),
-        _buildAnalysisCard(context),
-        const SizedBox(height: AppTheme.spacingM),
-        _buildRechargeCard(context),
-      ],
-    );
-  }
+    final blocksAsync = ref.watch(keralaBlocksProvider);
+    final stationsAsync = ref.watch(liveStationsProvider);
 
-  Widget _buildDropdown({
-    required String label,
-    required String? value,
-    required List<String> items,
-    required ValueChanged<String?> onChanged,
-  }) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          label,
-          style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                fontWeight: FontWeight.bold,
-                color: Colors.grey[700],
-              ),
-        ),
-        const SizedBox(height: 8),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          decoration: BoxDecoration(
-            color: Theme.of(context).colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-            borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
-            border: Border.all(color: Colors.grey.withValues(alpha: 0.3)),
-          ),
-          child: DropdownButtonHideUnderline(
-            child: DropdownButton<String>(
-              value: value,
-              isExpanded: true,
-              icon: const Icon(Icons.keyboard_arrow_down),
-              borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
-              items: items.map((String item) {
-                return DropdownMenuItem<String>(
-                  value: item,
-                  child: Text(item),
-                );
-              }).toList(),
-              onChanged: onChanged,
-            ),
-          ),
-        ),
-      ],
-    );
-  }
+    final blocks = blocksAsync.valueOrNull ?? const <KeralaBlock>[];
+    final liveStations = stationsAsync.valueOrNull ??
+        const LiveStationsResult(stations: [], isAvailable: false);
 
-  Widget _buildAnalysisCard(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20), 
-        border: Border.all(color: Colors.blue.withValues(alpha: 0.5), width: 1.5),
-        boxShadow: [
-            BoxShadow(
-              color: Colors.blue.withValues(alpha: 0.1),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
-            ),
-        ]
+    final states = StakeholderAnalyticsHelper.availableStates(
+      keralaBlocks: blocks,
+      liveStations: liveStations,
+    );
+    final effectiveState = states.contains(_selectedState)
+        ? _selectedState
+        : (states.isNotEmpty ? states.first : 'Kerala');
+
+    final districts = StakeholderAnalyticsHelper.districtsForState(
+      state: effectiveState,
+      keralaBlocks: blocks,
+      liveStations: liveStations,
+    );
+    final effectiveDistrict =
+        _selectedDistrict != null && districts.contains(_selectedDistrict)
+            ? _selectedDistrict
+            : null;
+
+    final districtBlocks = StakeholderAnalyticsHelper.filterBlocks(
+      state: effectiveState,
+      district: effectiveDistrict,
+      keralaBlocks: blocks,
+    );
+    final effectiveBlock = _selectedBlockCode != null &&
+            districtBlocks.any((b) => b.code == _selectedBlockCode)
+        ? districtBlocks.firstWhere((b) => b.code == _selectedBlockCode)
+        : null;
+
+    final matchingStations = StakeholderAnalyticsHelper.filterStations(
+      state: effectiveState,
+      district: effectiveDistrict,
+      liveStations: liveStations,
+    );
+
+    final rechargeAsync = ref.watch(
+      provisionalRechargeProvider(
+        (state: effectiveState, district: effectiveDistrict),
       ),
-      padding: const EdgeInsets.all(AppTheme.spacingL),
+    );
+
+    final String waterLevelValue;
+    final String freshnessValue;
+    final String freshnessSub;
+    if (liveStations.isAvailable && matchingStations.isNotEmpty) {
+      final avg = matchingStations
+              .map((s) => s.latestWaterLevel)
+              .reduce((a, b) => a + b) /
+          matchingStations.length;
+      waterLevelValue = '${avg.toStringAsFixed(2)} m bgl';
+      final latestDate = matchingStations
+          .map((s) => s.lastUpdatedAt)
+          .reduce((a, b) => a.isAfter(b) ? a : b);
+      final diff = DateTime.now().difference(latestDate);
+      freshnessValue = diff.inHours < 24 ? 'Near real-time' : '${diff.inDays}d old';
+      freshnessSub =
+          'Last received: ${DateFormat('dd MMM, HH:mm').format(latestDate)}';
+    } else {
+      waterLevelValue = '—';
+      freshnessValue = '—';
+      freshnessSub = 'Data unavailable';
+    }
+
+    final theme = Theme.of(context);
+    final primary = theme.colorScheme.primary;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // State / District / Block Dropdowns (shared stakeholder components)
+        StakeholderFilterBar(
+          fields: [
+            FilterFieldSpec(
+              label: 'State',
+              value: effectiveState,
+              items: (states.isEmpty ? ['Kerala'] : states)
+                  .map((s) => FilterDropdownItem(value: s, label: s))
+                  .toList(),
+              onChanged: (val) {
+                if (val == null) return;
+                setState(() {
+                  _selectedState = val;
+                  _selectedDistrict = null;
+                  _selectedBlockCode = null;
+                });
+              },
+            ),
+            FilterFieldSpec(
+              label: 'District',
+              value: effectiveDistrict ?? '',
+              hint: 'All Districts',
+              items: [
+                const FilterDropdownItem(value: '', label: 'All Districts'),
+                ...districts.map((d) => FilterDropdownItem(value: d, label: d)),
+              ],
+              onChanged: (val) {
+                setState(() {
+                  _selectedDistrict =
+                      (val == null || val.isEmpty) ? null : val;
+                  _selectedBlockCode = null;
+                });
+              },
+            ),
+            FilterFieldSpec(
+              label: 'Block',
+              value: effectiveBlock?.code ?? '',
+              hint: 'All Blocks',
+              items: [
+                const FilterDropdownItem(value: '', label: 'All Blocks'),
+                ...districtBlocks.map(
+                  (b) => FilterDropdownItem(
+                    value: b.code,
+                    label: b.displayName,
+                  ),
+                ),
+              ],
+              onChanged: (val) {
+                setState(() {
+                  _selectedBlockCode =
+                      (val == null || val.isEmpty) ? null : val;
+                });
+              },
+            ),
+          ],
+        ),
+        const SizedBox(height: AppTheme.spacingM),
+
+        // 3 Top KPI Cards (Rainfall & Evapotranspiration removed)
+        BreakpointBuilder(
+          builder: (context, sizeClass) {
+            final kpis = [
+              StakeholderKpiCard(
+                label: 'Latest Water Level',
+                value: waterLevelValue,
+                subtitle: liveStations.isAvailable
+                    ? (effectiveBlock != null
+                        ? '${effectiveBlock.displayName} (${effectiveBlock.normalizedCategory})'
+                        : 'Average below ground level')
+                    : 'Data unavailable',
+                icon: Icons.waves,
+                accentColor: primary,
+              ),
+              StakeholderKpiCard(
+                label: 'Reporting Stations',
+                value: liveStations.isAvailable
+                    ? matchingStations.length.toString()
+                    : '—',
+                subtitle: liveStations.isAvailable
+                    ? '${matchingStations.length} operational'
+                    : 'Data unavailable',
+                icon: Icons.sensors,
+                accentColor: AppTheme.normalColor,
+              ),
+              StakeholderKpiCard(
+                label: 'Data Freshness',
+                value: freshnessValue,
+                subtitle: freshnessSub,
+                icon: Icons.access_time,
+                accentColor: theme.colorScheme.secondary,
+              ),
+            ];
+
+            if (sizeClass.isCompact) {
+              return Column(
+                children: [
+                  kpis[0],
+                  const SizedBox(height: AppTheme.spacingS),
+                  Row(
+                    children: [
+                      Expanded(child: kpis[1]),
+                      const SizedBox(width: AppTheme.spacingS),
+                      Expanded(child: kpis[2]),
+                    ],
+                  ),
+                ],
+              );
+            }
+
+            return Row(
+              children: [
+                for (int i = 0; i < kpis.length; i++) ...[
+                  if (i > 0) const SizedBox(width: AppTheme.spacingM),
+                  Expanded(child: kpis[i]),
+                ],
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: AppTheme.spacingM),
+
+        // Dynamic Real-Time Analysis + Provisional Recharge Estimate (HGB)
+        BreakpointBuilder(
+          builder: (context, sizeClass) {
+            final analysisCard = _buildAnalysisCard(
+              context,
+              waterLevelValue: waterLevelValue,
+              stationCount: liveStations.isAvailable
+                  ? '${matchingStations.length} / ${matchingStations.length}'
+                  : '—',
+              isAvailable: liveStations.isAvailable,
+            );
+            final rechargeCard =
+                _buildRechargeCard(context, rechargeAsync);
+
+            if (!sizeClass.isExpandedOrLarger) {
+              return Column(
+                children: [
+                  analysisCard,
+                  const SizedBox(height: AppTheme.spacingM),
+                  rechargeCard,
+                ],
+              );
+            }
+
+            return IntrinsicHeight(
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Expanded(child: analysisCard),
+                  const SizedBox(width: AppTheme.spacingM),
+                  Expanded(child: rechargeCard),
+                ],
+              ),
+            );
+          },
+        ),
+        const SizedBox(height: AppTheme.spacingM),
+
+        // Recent Station Readings Table
+        _buildRecentReadingsCard(
+          context,
+          liveStations: liveStations,
+          matchingStations: matchingStations,
+        ),
+      ],
+    );
+  }
+
+  Widget _buildAnalysisCard(
+    BuildContext context, {
+    required String waterLevelValue,
+    required String stationCount,
+    required bool isAvailable,
+  }) {
+    final theme = Theme.of(context);
+    final primary = theme.colorScheme.primary;
+
+    return CustomCard(
+      padding: EdgeInsets.zero,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Row(
-            children: [
-               Icon(Icons.analytics_outlined, color: Colors.blue[700]), 
-               const SizedBox(width: 8),
-               Expanded(
-                 child: Text(
-                  'Dynamic Real-time Analysis',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.blue[800],
-                      ),
-                             ),
-               ),
-            ],
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppTheme.spacingM,
+              vertical: 12,
+            ),
+            decoration: BoxDecoration(
+              color: primary,
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(AppTheme.radiusMedium),
+              ),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.bar_chart, color: Colors.white, size: 20),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Dynamic Real-Time Analysis',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Text(
+                    isAvailable ? 'Live Monitoring' : 'Offline',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: isAvailable ? AppTheme.normalColor : Colors.grey[700],
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-          const Divider(height: 24),
-          _buildAnalysisRow(
-            label: 'Last updated WL',
-            value: '$_waterLevel m',
-            date: _lastUpdated,
-          ),
-          const SizedBox(height: 16),
-          _buildAnalysisRow(
-            label: 'Last updated Rainfall',
-            value: '$_rainfall mm',
-            date: _lastUpdated,
-          ),
-          const SizedBox(height: 16),
-          _buildAnalysisRow(
-            label: 'Last updated Evapotranspiration', 
-            value: '$_evapotranspiration mm/day',
-            date: _lastUpdated,
-             isLongLabel: true,
+          Padding(
+            padding: const EdgeInsets.all(AppTheme.spacingM),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ReadableText(
+                  child: Text(
+                    'Current, observed indicators from reporting stations in the selected area.',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ),
+                const SizedBox(height: AppTheme.spacingM),
+                _IndicatorRow(
+                  icon: Icons.waves,
+                  iconColor: primary,
+                  title: 'Latest Water Level',
+                  subtitle: 'Current groundwater level (below ground level)',
+                  valueText: waterLevelValue,
+                  badgeText: isAvailable ? 'Observed' : 'Unavailable',
+                  badgeColor: isAvailable ? AppTheme.normalColor : Colors.grey,
+                ),
+                const Divider(height: 20),
+                _IndicatorRow(
+                  icon: Icons.sensors,
+                  iconColor: AppTheme.normalColor,
+                  title: 'Reporting Stations',
+                  subtitle: 'Total stations sending live data',
+                  valueText: stationCount,
+                  badgeText: isAvailable ? 'Operational' : 'Unavailable',
+                  badgeColor: isAvailable ? AppTheme.normalColor : Colors.grey,
+                ),
+              ],
+            ),
           ),
         ],
       ),
     );
   }
 
-  Widget _buildRechargeCard(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: Colors.teal.withValues(alpha: 0.5), width: 1.5),
-        boxShadow: [
-            BoxShadow(
-              color: Colors.teal.withValues(alpha: 0.1),
-              blurRadius: 10,
-              offset: const Offset(0, 4),
+  Widget _buildRechargeCard(
+    BuildContext context,
+    AsyncValue<RechargeEstimationResult> rechargeAsync,
+  ) {
+    final theme = Theme.of(context);
+    final primary = theme.colorScheme.primary;
+    final res = rechargeAsync.valueOrNull;
+
+    final String rateValue;
+    if (rechargeAsync.isLoading) {
+      rateValue = 'Loading...';
+    } else if (res != null && res.isAvailable && res.rechargeRate != null) {
+      rateValue = '${res.rechargeRate} ${res.unit ?? ''}';
+    } else {
+      rateValue = '—';
+    }
+
+    return CustomCard(
+      padding: EdgeInsets.zero,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppTheme.spacingM,
+              vertical: 12,
             ),
-        ]
+            decoration: BoxDecoration(
+              color: primary,
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(AppTheme.radiusMedium),
+              ),
+            ),
+            child: Row(
+              children: [
+                const Icon(Icons.bolt, color: Colors.white, size: 20),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Provisional Recharge Estimate (HGB)',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Text(
+                    'Model-Derived',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: primary,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(AppTheme.spacingM),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ReadableText(
+                  child: Text(
+                    'Estimated groundwater recharge based on a hydrological groundwater balance (HGB) model. Provisional / model-derived rate, not field-measured.',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ),
+                const SizedBox(height: AppTheme.spacingM),
+                _SimpleMetricLine(
+                  icon: Icons.water_drop_outlined,
+                  title: 'Recharge Rate',
+                  subtitle: 'Estimated groundwater recharge',
+                  value: rateValue,
+                ),
+                const Divider(height: 18),
+                const _SimpleMetricLine(
+                  icon: Icons.calendar_today_outlined,
+                  title: 'Seasonal Context',
+                  subtitle: 'Current hydrological season',
+                  value: '—',
+                ),
+                const Divider(height: 18),
+                const _SimpleMetricLine(
+                  icon: Icons.verified_outlined,
+                  title: 'Estimate Confidence',
+                  subtitle: 'Model reliability for current period',
+                  value: '—',
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
-      padding: const EdgeInsets.all(AppTheme.spacingL),
+    );
+  }
+
+  Widget _buildRecentReadingsCard(
+    BuildContext context, {
+    required LiveStationsResult liveStations,
+    required List<Station> matchingStations,
+  }) {
+    final theme = Theme.of(context);
+    final rows = matchingStations.take(6).toList();
+
+    return CustomCard(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-               Icon(Icons.bolt, color: Colors.teal[700]), 
-               const SizedBox(width: 8),
-               Expanded(
-                 child: Text(
-                  'Latest Recharge Estimation Rate',
-                  style: Theme.of(context).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: Colors.teal[800],
-                      ),
-                             ),
-               ),
+              Icon(Icons.layers_outlined, color: theme.colorScheme.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Recent Station Readings',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              TextButton.icon(
+                onPressed: () => context.push('/stations'),
+                icon: const Text('View All Stations'),
+                label: const Icon(Icons.arrow_forward, size: 16),
+              ),
             ],
           ),
-          const Divider(height: 24),
-          if (_isLoadingRecharge)
-             const Center(child: Padding(
-               padding: EdgeInsets.all(8.0),
-               child: CircularProgressIndicator(),
-             ))
-          else if (_rechargeData != null)
-             Column(
-               children: [
-                 _buildAnalysisRow(
-                    label: 'Recharge Rate', 
-                    value: '${_rechargeData!['recharge_rate'] ?? 0} ${_rechargeData!['unit'] ?? ''}', 
-                    date: _lastUpdated
-                 ),
-               ],
-             )
+          const SizedBox(height: AppTheme.spacingS),
+          if (!liveStations.isAvailable)
+            const DataUnavailableNotice(
+              title: 'Data unavailable',
+              message:
+                  'Live station reading endpoint is not connected yet. Real readings will appear automatically once backend integration is active.',
+            )
+          else if (rows.isEmpty)
+            const DataUnavailableNotice(
+              title: 'No matching stations',
+              message: 'No stations match the selected State / District.',
+            )
           else
-            const Text('No data available'),
+            SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: DataTable(
+                columnSpacing: 24,
+                headingRowHeight: 40,
+                dataRowMinHeight: 40,
+                dataRowMaxHeight: 48,
+                columns: const [
+                  DataColumn(label: Text('Station Name')),
+                  DataColumn(label: Text('Groundwater Level (m bgl)')),
+                  DataColumn(label: Text('Observation Time')),
+                  DataColumn(label: Text('Status')),
+                ],
+                rows: rows.map((s) {
+                  return DataRow(
+                    cells: [
+                      DataCell(Text(s.name)),
+                      DataCell(Text(s.latestWaterLevel.toStringAsFixed(2))),
+                      DataCell(
+                        Text(DateFormat('dd MMM yyyy, HH:mm').format(s.lastUpdatedAt)),
+                      ),
+                      DataCell(Text(s.status)),
+                    ],
+                  );
+                }).toList(),
+              ),
+            ),
         ],
       ),
     );
   }
+}
 
-  Widget _buildAnalysisRow({
-    required String label,
-    required String value,
-    required String date,
-    bool isLongLabel = false,
-  }) {
-    final textTheme = Theme.of(context).textTheme;
+class _IndicatorRow extends StatelessWidget {
+  const _IndicatorRow({
+    required this.icon,
+    required this.iconColor,
+    required this.title,
+    required this.subtitle,
+    required this.valueText,
+    required this.badgeText,
+    required this.badgeColor,
+  });
+
+  final IconData icon;
+  final Color iconColor;
+  final String title;
+  final String subtitle;
+  final String valueText;
+  final String badgeText;
+  final Color badgeColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      crossAxisAlignment:
-          isLongLabel ? CrossAxisAlignment.start : CrossAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
       children: [
+        Icon(icon, color: iconColor, size: 22),
+        const SizedBox(width: 10),
         Expanded(
-          flex: 2,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                label,
-                style: textTheme.bodyLarge?.copyWith(
-                  fontWeight: FontWeight.w500,
-                  color: Colors.black87,
+                title,
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
                 ),
               ),
-              if (isLongLabel) const SizedBox(height: 4),
+              Text(subtitle, style: theme.textTheme.bodySmall),
             ],
           ),
         ),
+        const SizedBox(width: 8),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+              decoration: BoxDecoration(
+                color: badgeColor.withValues(alpha: 0.12),
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Text(
+                valueText,
+                style: theme.textTheme.labelMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: badgeColor,
+                ),
+              ),
+            ),
+            const SizedBox(height: 2),
+            Text(badgeText, style: theme.textTheme.labelSmall),
+          ],
+        ),
+      ],
+    );
+  }
+}
+
+class _SimpleMetricLine extends StatelessWidget {
+  const _SimpleMetricLine({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.value,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Row(
+      children: [
+        Icon(icon, size: 20, color: theme.colorScheme.primary),
+        const SizedBox(width: 10),
         Expanded(
-          flex: 1,
           child: Column(
-            crossAxisAlignment: CrossAxisAlignment.end,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                value,
-                style: textTheme.titleMedium?.copyWith(
+                title,
+                style: theme.textTheme.titleSmall?.copyWith(
                   fontWeight: FontWeight.bold,
-                  color: Colors.blue,
                 ),
               ),
-              Text(
-                date,
-                style: textTheme.bodySmall?.copyWith(
-                  color: Colors.grey[600],
-                ),
-              ),
+              Text(subtitle, style: theme.textTheme.bodySmall),
             ],
+          ),
+        ),
+        const SizedBox(width: 8),
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+          decoration: BoxDecoration(
+            color: theme.colorScheme.primary.withValues(alpha: 0.08),
+            borderRadius: BorderRadius.circular(10),
+          ),
+          child: Text(
+            value,
+            style: theme.textTheme.labelLarge?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: theme.colorScheme.primary,
+            ),
           ),
         ),
       ],

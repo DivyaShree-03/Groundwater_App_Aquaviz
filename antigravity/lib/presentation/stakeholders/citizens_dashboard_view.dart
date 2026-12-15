@@ -1,0 +1,756 @@
+import 'dart:math' as math;
+
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/layout/breakpoints.dart';
+import '../../core/layout/content_frame.dart';
+import '../../core/theme/app_theme.dart';
+import '../../data/datasources/groundwater_remote_data_source.dart';
+import '../../data/datasources/kerala_blocks_data_source.dart';
+import '../../domain/entities/kerala_block.dart';
+import '../common/widgets/custom_card.dart';
+import 'stakeholder_models.dart';
+import 'stakeholder_providers.dart';
+import 'widgets/stakeholder_common_widgets.dart';
+
+class CitizensDashboardView extends ConsumerStatefulWidget {
+  const CitizensDashboardView({super.key});
+
+  @override
+  ConsumerState<CitizensDashboardView> createState() =>
+      _CitizensDashboardViewState();
+}
+
+class _CitizensDashboardViewState
+    extends ConsumerState<CitizensDashboardView> {
+  String _selectedState = 'Kerala';
+  String? _selectedDistrict;
+  String? _selectedBlockCode;
+
+  @override
+  Widget build(BuildContext context) {
+    final blocksAsync = ref.watch(keralaBlocksProvider);
+    final stationsAsync = ref.watch(liveStationsProvider);
+
+    final blocks = blocksAsync.valueOrNull ?? const <KeralaBlock>[];
+    final liveStations = stationsAsync.valueOrNull ??
+        const LiveStationsResult(stations: [], isAvailable: false);
+
+    final states = StakeholderAnalyticsHelper.availableStates(
+      keralaBlocks: blocks,
+      liveStations: liveStations,
+    );
+    final effectiveState = states.contains(_selectedState)
+        ? _selectedState
+        : (states.isNotEmpty ? states.first : 'Kerala');
+
+    final districts = StakeholderAnalyticsHelper.districtsForState(
+      state: effectiveState,
+      keralaBlocks: blocks,
+      liveStations: liveStations,
+    );
+    final effectiveDistrict =
+        _selectedDistrict != null && districts.contains(_selectedDistrict)
+            ? _selectedDistrict
+            : null;
+
+    final districtBlocks = StakeholderAnalyticsHelper.filterBlocks(
+      state: effectiveState,
+      district: effectiveDistrict,
+      keralaBlocks: blocks,
+    );
+    final effectiveBlock = _selectedBlockCode != null &&
+            districtBlocks.any((b) => b.code == _selectedBlockCode)
+        ? districtBlocks.firstWhere((b) => b.code == _selectedBlockCode)
+        : null;
+
+    final String areaStatusBadge;
+    final String areaSummary;
+    if (effectiveBlock != null) {
+      areaStatusBadge = effectiveBlock.normalizedCategory;
+      areaSummary =
+          '${effectiveBlock.displayName} (${effectiveBlock.displayDistrict}) is classified as ${effectiveBlock.normalizedCategory}.';
+    } else if (districtBlocks.isNotEmpty) {
+      final counts = StakeholderAnalyticsHelper.classifyBlocks(districtBlocks);
+      areaStatusBadge = counts.critical > 0
+          ? '${counts.critical} Critical'
+          : (counts.semiCritical > 0
+              ? '${counts.semiCritical} Semi-Critical'
+              : 'Safe');
+      areaSummary =
+          '${counts.safe} Safe, ${counts.semiCritical} Semi-Critical, and ${counts.critical} Critical blocks in ${effectiveDistrict ?? effectiveState}.';
+    } else {
+      areaStatusBadge = '—';
+      areaSummary = 'Groundwater status based on latest available data.';
+    }
+
+    return SingleChildScrollView(
+      child: ContentFrame.wide(
+        verticalPadding: AppTheme.spacingM,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            StakeholderFilterBar(
+              fields: [
+                FilterFieldSpec(
+                  label: 'State',
+                  value: effectiveState,
+                  items: (states.isEmpty ? ['Kerala'] : states)
+                      .map((s) => FilterDropdownItem(value: s, label: s))
+                      .toList(),
+                  onChanged: (val) {
+                    if (val == null) return;
+                    setState(() {
+                      _selectedState = val;
+                      _selectedDistrict = null;
+                      _selectedBlockCode = null;
+                    });
+                  },
+                ),
+                FilterFieldSpec(
+                  label: 'District',
+                  value: effectiveDistrict ?? '',
+                  hint: 'Select District',
+                  items: [
+                    const FilterDropdownItem(
+                        value: '', label: 'All Districts'),
+                    ...districts
+                        .map((d) => FilterDropdownItem(value: d, label: d)),
+                  ],
+                  onChanged: (val) {
+                    setState(() {
+                      _selectedDistrict =
+                          (val == null || val.isEmpty) ? null : val;
+                      _selectedBlockCode = null;
+                    });
+                  },
+                ),
+                FilterFieldSpec(
+                  label: 'Block',
+                  value: effectiveBlock?.code ?? '',
+                  hint: 'Select Block',
+                  items: [
+                    const FilterDropdownItem(value: '', label: 'All Blocks'),
+                    ...districtBlocks.map(
+                      (b) => FilterDropdownItem(
+                        value: b.code,
+                        label: b.displayName,
+                      ),
+                    ),
+                  ],
+                  onChanged: (val) {
+                    setState(() {
+                      _selectedBlockCode =
+                          (val == null || val.isEmpty) ? null : val;
+                    });
+                  },
+                ),
+              ],
+            ),
+            const SizedBox(height: AppTheme.spacingM),
+
+            // Water Situation + Water Calculators
+            BreakpointBuilder(
+              builder: (context, sizeClass) {
+                final situationCard = _CitizenInfoCard(
+                  icon: Icons.water_drop,
+                  iconColor: Theme.of(context).colorScheme.primary,
+                  title: 'Water Situation in Your Area',
+                  badge: areaStatusBadge,
+                  description: areaSummary,
+                );
+                final calculatorsCard = _buildCalculatorsCard(context);
+
+                if (!sizeClass.isExpandedOrLarger) {
+                  return Column(
+                    children: [
+                      situationCard,
+                      const SizedBox(height: AppTheme.spacingM),
+                      calculatorsCard,
+                    ],
+                  );
+                }
+
+                return IntrinsicHeight(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Expanded(flex: 2, child: situationCard),
+                      const SizedBox(width: AppTheme.spacingM),
+                      Expanded(flex: 3, child: calculatorsCard),
+                    ],
+                  ),
+                );
+              },
+            ),
+            const SizedBox(height: AppTheme.spacingM),
+
+            // Conservation Tips + Government Schemes + Official Portals / Helplines
+            BreakpointBuilder(
+              builder: (context, sizeClass) {
+                final tipsCard = _buildConservationTipsCard(context);
+                final schemesCard = _buildSchemesCard(context);
+                final portalsCard = _buildPortalsCard(context);
+
+                if (sizeClass.isCompact) {
+                  return Column(
+                    children: [
+                      tipsCard,
+                      const SizedBox(height: AppTheme.spacingS),
+                      schemesCard,
+                      const SizedBox(height: AppTheme.spacingS),
+                      portalsCard,
+                    ],
+                  );
+                }
+
+                if (!sizeClass.isExpandedOrLarger) {
+                  return Column(
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Expanded(child: tipsCard),
+                          const SizedBox(width: AppTheme.spacingM),
+                          Expanded(child: schemesCard),
+                        ],
+                      ),
+                      const SizedBox(height: AppTheme.spacingM),
+                      portalsCard,
+                    ],
+                  );
+                }
+
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(child: tipsCard),
+                    const SizedBox(width: AppTheme.spacingM),
+                    Expanded(child: schemesCard),
+                    const SizedBox(width: AppTheme.spacingM),
+                    Expanded(child: portalsCard),
+                  ],
+                );
+              },
+            ),
+            const SizedBox(height: AppTheme.spacingM),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCalculatorsCard(BuildContext context) {
+    final theme = Theme.of(context);
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.calculate_outlined,
+                  color: Theme.of(context).colorScheme.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Water Calculators',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: _CalculatorTile(
+                  icon: Icons.propane_tank_outlined,
+                  title: 'Tank Storage',
+                  subtitle: 'Estimate water in your tank',
+                  color: StakeholderRole.researchers.accentColor,
+                  onTap: () => _openTankCalculator(context),
+                ),
+              ),
+              const SizedBox(width: AppTheme.spacingS),
+              Expanded(
+                child: _CalculatorTile(
+                  icon: Icons.roofing_outlined,
+                  title: 'Rainwater Harvesting',
+                  subtitle: 'Estimate roof water collection',
+                  color: Theme.of(context).colorScheme.primary,
+                  onTap: () => _openRainwaterCalculator(context),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildConservationTipsCard(BuildContext context) {
+    final theme = Theme.of(context);
+    const tips = [
+      'Use water judiciously at home.',
+      'Fix leaking taps and cisterns promptly.',
+      'Reuse RO reject water for gardening or cleaning.',
+      'Consider rooftop rainwater harvesting.',
+    ];
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.eco_outlined,
+                  color: StakeholderRole.farmers.accentColor),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Water Conservation Tips',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          for (final tip in tips)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 6),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text('•  ',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: StakeholderRole.farmers.accentColor,
+                      )),
+                  Expanded(
+                    child: Text(tip, style: theme.textTheme.bodySmall),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildSchemesCard(BuildContext context) {
+    final theme = Theme.of(context);
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.account_balance_outlined,
+                  color: Theme.of(context).colorScheme.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Government Schemes & Support',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            leading: Icon(Icons.water_drop_outlined,
+                color: StakeholderRole.farmers.accentColor),
+            title: const Text('Jal Shakti Abhiyan'),
+            subtitle: const Text('Official rainwater conservation portal'),
+            trailing: const Icon(Icons.open_in_new, size: 16),
+            onTap: () => launchVerifiedUrl(
+              context,
+              'https://jsactr.mowr.gov.in/',
+            ),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            leading: Icon(Icons.waves_outlined,
+                color: Theme.of(context).colorScheme.primary),
+            title: const Text('Atal Bhujal Yojana'),
+            subtitle: const Text('Community groundwater management'),
+            trailing: const Icon(Icons.open_in_new, size: 16),
+            onTap: () => launchVerifiedUrl(
+              context,
+              'https://ataljal.mowr.gov.in/',
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPortalsCard(BuildContext context) {
+    final theme = Theme.of(context);
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.support_agent_outlined,
+                  color: Theme.of(context).colorScheme.primary),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Water Helplines & Official Portals',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            leading: Icon(Icons.public,
+                color: Theme.of(context).colorScheme.primary),
+            title: const Text('India-WRIS Portal'),
+            subtitle: const Text('Verified national water resources data'),
+            trailing: const Icon(Icons.open_in_new, size: 16),
+            onTap: () => launchVerifiedUrl(
+              context,
+              'https://indiawris.gov.in/wris/',
+            ),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            dense: true,
+            leading: Icon(Icons.phone_in_talk_outlined,
+                color: StakeholderRole.citizens.accentColor),
+            title: const Text('Local Helpline Details'),
+            subtitle: const Text(
+              'District helpline directory unavailable — check state portal.',
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _openTankCalculator(BuildContext context) {
+    final lengthCtrl = TextEditingController(text: '2.0');
+    final widthCtrl = TextEditingController(text: '1.5');
+    final heightCtrl = TextEditingController(text: '1.5');
+    bool isCylindrical = false;
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (sheetCtx) => StatefulBuilder(
+        builder: (ctx, setSheetState) {
+          final l = double.tryParse(lengthCtrl.text) ?? 0;
+          final w = double.tryParse(widthCtrl.text) ?? 0;
+          final h = double.tryParse(heightCtrl.text) ?? 0;
+          final double volumeM3 = isCylindrical
+              ? math.pi * math.pow(l / 2, 2) * h
+              : l * w * h;
+          final liters = (volumeM3 * 1000).clamp(0.0, double.infinity);
+
+          return Padding(
+            padding: EdgeInsets.fromLTRB(
+              16,
+              16,
+              16,
+              MediaQuery.viewInsetsOf(ctx).bottom + 24,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Tank Storage Calculator',
+                  style: Theme.of(ctx).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 12),
+                SegmentedButton<bool>(
+                  segments: const [
+                    ButtonSegment<bool>(
+                        value: false, label: Text('Rectangular')),
+                    ButtonSegment<bool>(
+                        value: true, label: Text('Cylindrical')),
+                  ],
+                  selected: {isCylindrical},
+                  onSelectionChanged: (sel) =>
+                      setSheetState(() => isCylindrical = sel.first),
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: lengthCtrl,
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
+                  decoration: InputDecoration(
+                    labelText: isCylindrical ? 'Diameter (m)' : 'Length (m)',
+                  ),
+                  onChanged: (_) => setSheetState(() {}),
+                ),
+                if (!isCylindrical) ...[
+                  const SizedBox(height: 10),
+                  TextField(
+                    controller: widthCtrl,
+                    keyboardType:
+                        const TextInputType.numberWithOptions(decimal: true),
+                    decoration: const InputDecoration(labelText: 'Width (m)'),
+                    onChanged: (_) => setSheetState(() {}),
+                  ),
+                ],
+                const SizedBox(height: 10),
+                TextField(
+                  controller: heightCtrl,
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
+                  decoration:
+                      const InputDecoration(labelText: 'Water Height (m)'),
+                  onChanged: (_) => setSheetState(() {}),
+                ),
+                const SizedBox(height: 16),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: Theme.of(ctx)
+                        .colorScheme
+                        .primary
+                        .withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    'Estimated Volume: ${liters.toStringAsFixed(0)} Liters (${volumeM3.toStringAsFixed(2)} m³)',
+                    style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+
+  void _openRainwaterCalculator(BuildContext context) {
+    final roofCtrl = TextEditingController(text: '100');
+    final rainCtrl = TextEditingController(text: '50');
+    const double runoffCoeff = 0.8;
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (sheetCtx) => StatefulBuilder(
+        builder: (ctx, setSheetState) {
+          final area = double.tryParse(roofCtrl.text) ?? 0;
+          final rain = double.tryParse(rainCtrl.text) ?? 0;
+          final liters = (area * rain * runoffCoeff).clamp(0.0, double.infinity);
+
+          return Padding(
+            padding: EdgeInsets.fromLTRB(
+              16,
+              16,
+              16,
+              MediaQuery.viewInsetsOf(ctx).bottom + 24,
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Rainwater Harvesting Calculator',
+                  style: Theme.of(ctx).textTheme.titleLarge,
+                ),
+                const SizedBox(height: 6),
+                Text(
+                  'Formula: Roof Area (m²) × Rainfall (mm) × 0.80 runoff factor',
+                  style: Theme.of(ctx).textTheme.bodySmall,
+                ),
+                const SizedBox(height: 12),
+                TextField(
+                  controller: roofCtrl,
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
+                  decoration:
+                      const InputDecoration(labelText: 'Roof Area (m²)'),
+                  onChanged: (_) => setSheetState(() {}),
+                ),
+                const SizedBox(height: 10),
+                TextField(
+                  controller: rainCtrl,
+                  keyboardType:
+                      const TextInputType.numberWithOptions(decimal: true),
+                  decoration:
+                      const InputDecoration(labelText: 'Rainfall (mm)'),
+                  onChanged: (_) => setSheetState(() {}),
+                ),
+                const SizedBox(height: 16),
+                Container(
+                  width: double.infinity,
+                  padding: const EdgeInsets.all(14),
+                  decoration: BoxDecoration(
+                    color: Theme.of(ctx)
+                        .colorScheme
+                        .primary
+                        .withValues(alpha: 0.08),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    'Harvestable Potential: ${liters.toStringAsFixed(0)} Liters',
+                    style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _CitizenInfoCard extends StatelessWidget {
+  const _CitizenInfoCard({
+    required this.icon,
+    required this.iconColor,
+    required this.title,
+    required this.badge,
+    required this.description,
+  });
+
+  final IconData icon;
+  final Color iconColor;
+  final String title;
+  final String badge;
+  final String description;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return CustomCard(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Container(
+            width: 52,
+            height: 52,
+            decoration: BoxDecoration(
+              color: iconColor.withValues(alpha: 0.12),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(icon, color: iconColor, size: 28),
+          ),
+          const SizedBox(width: AppTheme.spacingM),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(
+                  title,
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: iconColor.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    badge,
+                    style: theme.textTheme.labelMedium?.copyWith(
+                      color: iconColor,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 6),
+                ReadableText(
+                  child: Text(description, style: theme.textTheme.bodySmall),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CalculatorTile extends StatelessWidget {
+  const _CalculatorTile({
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.color,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String title;
+  final String subtitle;
+  final Color color;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
+      child: Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(
+          color: color.withValues(alpha: 0.07),
+          borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
+          border: Border.all(color: color.withValues(alpha: 0.25)),
+        ),
+        child: Row(
+          children: [
+            Icon(icon, color: color, size: 26),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  Text(
+                    subtitle,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelSmall,
+                  ),
+                ],
+              ),
+            ),
+            Icon(Icons.arrow_forward, size: 16, color: color),
+          ],
+        ),
+      ),
+    );
+  }
+}

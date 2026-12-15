@@ -1,498 +1,394 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_frame.dart';
 import '../../core/theme/app_theme.dart';
+import '../../data/datasources/groundwater_remote_data_source.dart';
+import '../../data/datasources/kerala_blocks_data_source.dart';
+import '../../domain/entities/kerala_block.dart';
+import '../common/widgets/custom_card.dart';
+import '../stakeholders/stakeholder_models.dart';
+import '../stakeholders/stakeholder_providers.dart';
+import '../stakeholders/widgets/stakeholder_common_widgets.dart';
 
-class CommunityPage extends ConsumerStatefulWidget {
-  const CommunityPage({super.key});
+/// Stakeholder Insights hub (shown under the Mobile `Community` tab and `/community`).
+/// Displays the four stakeholder entry cards, shared Kerala groundwater-at-a-glance
+/// summary, and a map shortcut.
+class CommunityPage extends ConsumerWidget {
+  const CommunityPage({
+    super.key,
+    this.onSelectRole,
+    this.onOpenMap,
+  });
+
+  final ValueChanged<StakeholderRole>? onSelectRole;
+  final VoidCallback? onOpenMap;
 
   @override
-  ConsumerState<CommunityPage> createState() => _CommunityPageState();
+  Widget build(BuildContext context, WidgetRef ref) {
+    final theme = Theme.of(context);
+    final blocksAsync = ref.watch(keralaBlocksProvider);
+    final stationsAsync = ref.watch(liveStationsProvider);
+
+    final blocks = blocksAsync.valueOrNull ?? const <KeralaBlock>[];
+    final liveStations = stationsAsync.valueOrNull ??
+        const LiveStationsResult(stations: [], isAvailable: false);
+
+    final keralaStations = StakeholderAnalyticsHelper.filterStations(
+      state: 'Kerala',
+      liveStations: liveStations,
+    );
+
+    final String blocksValue =
+        blocksAsync.hasValue && blocks.isNotEmpty ? blocks.length.toString() : '—';
+    final String stationsValue =
+        liveStations.isAvailable ? keralaStations.length.toString() : '—';
+    final String lastUpdateValue;
+    if (liveStations.isAvailable && keralaStations.isNotEmpty) {
+      final latest = keralaStations
+          .map((s) => s.lastUpdatedAt)
+          .reduce((a, b) => a.isAfter(b) ? a : b);
+      lastUpdateValue = DateFormat('dd MMM yyyy').format(latest);
+    } else {
+      lastUpdateValue = '—';
+    }
+
+    return SingleChildScrollView(
+      child: ContentFrame.wide(
+        verticalPadding: AppTheme.spacingM,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.groups_2_outlined,
+                  color: theme.colorScheme.primary,
+                  size: 28,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Stakeholder Insights',
+                        style: theme.textTheme.headlineSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      ReadableText(
+                        child: Text(
+                          'Groundwater information tailored to every decision.',
+                          style: theme.textTheme.bodyMedium?.copyWith(
+                            color: theme.textTheme.bodySmall?.color,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppTheme.spacingL),
+
+            // Four stakeholder cards: 2x2 on compact mobile, 4-across on wide screens
+            LayoutBuilder(
+              builder: (context, constraints) {
+                final sizeClass = WindowSizeClass.fromWidth(
+                  MediaQuery.sizeOf(context).width,
+                );
+                final columns = sizeClass.isCompact
+                    ? 2
+                    : (sizeClass.isExpandedOrLarger ? 4 : 2);
+                const spacing = AppTheme.spacingM;
+                final itemWidth =
+                    (constraints.maxWidth - spacing * (columns - 1)) / columns;
+                final targetHeight = sizeClass.isCompact ? 185.0 : 195.0;
+                final aspectRatio =
+                    (itemWidth / targetHeight).clamp(0.85, 1.55);
+
+                return GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: StakeholderRole.values.length,
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: columns,
+                    crossAxisSpacing: spacing,
+                    mainAxisSpacing: spacing,
+                    childAspectRatio: aspectRatio,
+                  ),
+                  itemBuilder: (context, index) {
+                    final role = StakeholderRole.values[index];
+                    return _StakeholderEntryCard(
+                      role: role,
+                      onTap: () {
+                        if (onSelectRole != null) {
+                          onSelectRole!(role);
+                        } else {
+                          context.push(role.routePath);
+                        }
+                      },
+                    );
+                  },
+                );
+              },
+            ),
+            const SizedBox(height: AppTheme.spacingL),
+
+            // Shared Kerala groundwater at a glance
+            Row(
+              children: [
+                Icon(Icons.bar_chart, color: theme.colorScheme.primary),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Kerala groundwater at a glance',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppTheme.spacingS),
+            CustomCard(
+              padding: const EdgeInsets.all(AppTheme.spacingM),
+              child: BreakpointBuilder(
+                builder: (context, sizeClass) {
+                  final items = [
+                    _GlanceMetric(
+                      icon: Icons.layers_outlined,
+                      label: 'Blocks monitored',
+                      value: blocksValue,
+                      color: theme.colorScheme.primary,
+                    ),
+                    _GlanceMetric(
+                      icon: Icons.sensors,
+                      label: 'Monitoring stations',
+                      value: stationsValue,
+                      color: theme.colorScheme.secondary,
+                    ),
+                    _GlanceMetric(
+                      icon: Icons.calendar_today_outlined,
+                      label: 'Latest data update',
+                      value: lastUpdateValue,
+                      color: theme.colorScheme.primary,
+                    ),
+                  ];
+
+                  if (sizeClass.isCompact) {
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (int i = 0; i < items.length; i++) ...[
+                          if (i > 0) const SizedBox(width: AppTheme.spacingS),
+                          Expanded(child: items[i]),
+                        ],
+                      ],
+                    );
+                  }
+
+                  return Row(
+                    children: [
+                      for (int i = 0; i < items.length; i++) ...[
+                        if (i > 0) ...[
+                          const SizedBox(width: AppTheme.spacingM),
+                          Container(
+                            width: 1,
+                            height: 44,
+                            color: theme.dividerColor,
+                          ),
+                          const SizedBox(width: AppTheme.spacingM),
+                        ],
+                        Expanded(child: items[i]),
+                      ],
+                    ],
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: AppTheme.spacingM),
+
+            StakeholderMapShortcutCard(
+              title: 'Explore groundwater map',
+              subtitle:
+                  'View block boundaries, groundwater status and storage change.',
+              onTap: onOpenMap,
+            ),
+            const SizedBox(height: AppTheme.spacingM),
+          ],
+        ),
+      ),
+    );
+  }
 }
 
-class _CommunityPageState extends ConsumerState<CommunityPage> {
-  String selectedRole = 'Farmers';
+class _StakeholderEntryCard extends StatelessWidget {
+  const _StakeholderEntryCard({
+    required this.role,
+    required this.onTap,
+  });
 
-  // Location State
-  String? _selectedState = 'Tamil Nadu';
-  String? _selectedDistrict = 'Ariyalur';
-
-  // Locations data
-  final Map<String, List<String>> _locations = {
-    'Tamil Nadu': ['Ariyalur', 'Madurai'],
-    'Kerala': ['Thiruvananthapuram', 'Ernakulam', 'Kozhikode'],
-    'Haryana': ['Gurugram', 'Faridabad', 'Ambala'],
-    'Jharkhand': ['Ranchi', 'Jamshedpur', 'Dhanbad'],
-    'Himachal Pradesh': ['Shimla', 'Kullu', 'Kangra'],
-  };
-
-  void _onStateChanged(String? newState) {
-    if (newState != null && newState != _selectedState) {
-      setState(() {
-        _selectedState = newState;
-        _selectedDistrict = _locations[newState]?.first;
-      });
-    }
-  }
-
-  void _onDistrictChanged(String? newDistrict) {
-    if (newDistrict != null && newDistrict != _selectedDistrict) {
-      setState(() {
-        _selectedDistrict = newDistrict;
-      });
-    }
-  }
-
-  final Map<String, List<Map<String, String>>> adviceData = {
-    'Farmers': [
-      {
-        'title': 'Recommended Crops',
-        'subtitle': 'Millets, Pulses',
-        'color': '#E5F8EC',
-      },
-      {
-        'title': 'Irrigation Schedule',
-        'subtitle': '6 AM - 8 AM (Drip)',
-        'color': '#FFF0D9',
-      },
-    ],
-    'Policy Makers': [
-      {
-        'title': 'Water Regulation',
-        'subtitle': 'Limit borewell approvals',
-        'color': '#E2F1FF',
-      },
-      {
-        'title': 'Subsidy Allocation',
-        'subtitle': 'Micro-irrigation funding',
-        'color': '#E7F8EF',
-      },
-    ],
-    'Citizens': [
-      {
-        'title': 'Household Saving',
-        'subtitle': 'Fix leaks, reuse RO water',
-        'color': '#FFF3E2',
-      },
-      {
-        'title': 'Rainwater Harvesting',
-        'subtitle': 'Install rooftop systems',
-        'color': '#E8F5FF',
-      },
-    ],
-    'Researchers': [
-      {
-        'title': 'Data Collection',
-        'subtitle': 'Weekly groundwater mapping',
-        'color': '#FDEEFF',
-      },
-      {
-        'title': 'Model Training',
-        'subtitle': 'Use long-term trends',
-        'color': '#F4E9FF',
-      },
-    ],
-  };
-
-  final Map<String, Color> iconColors = {
-    'Farmers': const Color(0xFF4CAF50),
-    'Policy Makers': const Color(0xFF2196F3),
-    'Citizens': const Color(0xFFFF9800),
-    'Researchers': const Color(0xFF9C27B0),
-  };
+  final StakeholderRole role;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: const Color(0xFFEFF7F5),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: ContentFrame.wide(
-            verticalPadding: AppTheme.spacingM,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                _locationSelector(),
-                const SizedBox(height: 24),
-                _roleSelector(),
-                const SizedBox(height: 24),
-                _adviceList(),
-                const SizedBox(height: 24),
-                _userManual(),
-                const SizedBox(height: 20),
-              ],
+    final theme = Theme.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
+        child: Ink(
+          padding: const EdgeInsets.all(AppTheme.spacingM),
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: isDark
+                  ? [
+                      role.accentColor.withValues(alpha: 0.2),
+                      theme.colorScheme.surfaceContainer,
+                    ]
+                  : [
+                      role.softTint,
+                      Colors.white,
+                    ],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
             ),
+            borderRadius: BorderRadius.circular(AppTheme.radiusLarge),
+            border: Border.all(
+              color: isDark
+                  ? role.accentColor.withValues(alpha: 0.35)
+                  : role.borderTint,
+              width: 1.2,
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.04),
+                blurRadius: 8,
+                offset: const Offset(0, 3),
+              ),
+            ],
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: role.accentColor.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Icon(role.icon, color: role.accentColor, size: 24),
+              ),
+              const SizedBox(height: 10),
+              Text(
+                role.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Expanded(
+                child: Text(
+                  role.cardSubtitle,
+                  maxLines: 3,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Container(
+                width: double.infinity,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color: role.accentColor.withValues(alpha: 0.14),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      'Explore',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: role.accentColor,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    Icon(
+                      Icons.arrow_forward,
+                      size: 14,
+                      color: role.accentColor,
+                    ),
+                  ],
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
   }
+}
 
-  Widget _locationSelector() {
-    final textTheme = Theme.of(context).textTheme;
+class _GlanceMetric extends StatelessWidget {
+  const _GlanceMetric({
+    required this.icon,
+    required this.label,
+    required this.value,
+    required this.color,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
-        Text(
-          'Select Location',
-          style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 14),
-        Container(
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(18),
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.08),
-                blurRadius: 6,
-                offset: const Offset(2, 3),
-              ),
-            ],
-          ),
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            children: [
-              _buildDropdown(
-                label: 'State',
-                value: _selectedState,
-                items: _locations.keys.toList(),
-                onChanged: _onStateChanged,
-              ),
-              const SizedBox(height: 12),
-              if (_selectedState != null)
-                _buildDropdown(
-                  label: 'District',
-                  value: _selectedDistrict,
-                  items: _locations[_selectedState] ?? [],
-                  onChanged: _onDistrictChanged,
+        Row(
+          children: [
+            Icon(icon, size: 18, color: color),
+            const SizedBox(width: 6),
+            Expanded(
+              child: Text(
+                label,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontWeight: FontWeight.w600,
                 ),
-            ],
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildDropdown({
-    required String label,
-    required String? value,
-    required List<String> items,
-    required ValueChanged<String?> onChanged,
-  }) {
-    final textTheme = Theme.of(context).textTheme;
-    return Row(
-      children: [
-        SizedBox(
-          width: 70,
-          child: Text(
-            label,
-            style: textTheme.labelLarge?.copyWith(fontWeight: FontWeight.w600),
-          ),
-        ),
-        Expanded(
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            decoration: BoxDecoration(
-              color: Colors.grey.shade100,
-              borderRadius: BorderRadius.circular(12),
-              border: Border.all(color: Colors.grey.shade300),
-            ),
-            child: DropdownButtonHideUnderline(
-              child: DropdownButton<String>(
-                value: value,
-                isExpanded: true,
-                icon: const Icon(Icons.keyboard_arrow_down),
-                items: items.map((String item) {
-                  return DropdownMenuItem<String>(
-                    value: item,
-                    child: Text(item, overflow: TextOverflow.ellipsis),
-                  );
-                }).toList(),
-                onChanged: onChanged,
               ),
             ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Text(
+          value,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: theme.textTheme.titleMedium?.copyWith(
+            fontWeight: FontWeight.bold,
           ),
         ),
       ],
     );
-  }
-
-  Widget _roleSelector() {
-    final textTheme = Theme.of(context).textTheme;
-    final roles = [
-      {
-        'name': 'Farmers',
-        'icon': Icons.agriculture,
-        'color': const Color(0xFF8FD19E),
-      },
-      {
-        'name': 'Policy Makers',
-        'icon': Icons.account_balance,
-        'color': const Color(0xFF87C4F7),
-      },
-      {
-        'name': 'Citizens',
-        'icon': Icons.people,
-        'color': const Color(0xFFFFCC99),
-      },
-      {
-        'name': 'Researchers',
-        'icon': Icons.science,
-        'color': const Color(0xFFD2A5F5),
-      },
-    ];
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Select Your Role',
-          style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 14),
-        LayoutBuilder(
-          builder: (context, constraints) {
-            final sizeClass = WindowSizeClass.fromWidth(
-              MediaQuery.sizeOf(context).width,
-            );
-            final columns = sizeClass.gridColumns;
-            const spacing = 14.0;
-            final itemWidth =
-                (constraints.maxWidth - spacing * (columns - 1)) / columns;
-            final aspectRatio = (itemWidth / 125.0).clamp(1.15, 1.85);
-
-            return GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemCount: roles.length,
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: columns,
-                crossAxisSpacing: spacing,
-                mainAxisSpacing: spacing,
-                childAspectRatio: aspectRatio,
-              ),
-              itemBuilder: (context, index) {
-                final role = roles[index];
-                final roleName = role['name'] as String;
-                final active = selectedRole == roleName;
-                final base = role['color'] as Color;
-
-                return GestureDetector(
-                  onTap: () {
-                    setState(() {
-                      selectedRole = roleName;
-                    });
-                  },
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 280),
-                    decoration: BoxDecoration(
-                      gradient: active
-                          ? LinearGradient(
-                              colors: [
-                                base.withValues(alpha: 0.9),
-                                base.withValues(alpha: 0.65),
-                              ],
-                              begin: Alignment.topLeft,
-                              end: Alignment.bottomRight,
-                            )
-                          : const LinearGradient(
-                              colors: [
-                                Colors.white,
-                                Color(0xFFF3F3F3),
-                              ],
-                            ),
-                      borderRadius: BorderRadius.circular(18),
-                      boxShadow: [
-                        BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.08),
-                          blurRadius: 6,
-                          offset: const Offset(2, 3),
-                        ),
-                      ],
-                      border: Border.all(
-                        color: active
-                            ? base.withValues(alpha: 0.8)
-                            : Colors.transparent,
-                        width: 1.4,
-                      ),
-                    ),
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Icon(
-                          role['icon'] as IconData,
-                          size: 32,
-                          color: active ? Colors.white : iconColors[roleName],
-                        ),
-                        const SizedBox(height: 7),
-                        Text(
-                          roleName,
-                          textAlign: TextAlign.center,
-                          style: textTheme.titleSmall?.copyWith(
-                            fontWeight: FontWeight.w700,
-                            color: active ? Colors.white : Colors.black87,
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            );
-          },
-        ),
-      ],
-    );
-  }
-
-  Widget _adviceList() {
-    final textTheme = Theme.of(context).textTheme;
-    final list = adviceData[selectedRole]!;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'Advice For $selectedRole',
-          style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 12),
-        Column(
-          children: list.map((item) {
-            return Container(
-              margin: const EdgeInsets.only(bottom: 14),
-              decoration: BoxDecoration(
-                color: _hexToColor(item['color']!),
-                borderRadius: BorderRadius.circular(18),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.08),
-                    blurRadius: 7,
-                    offset: const Offset(2, 3),
-                  ),
-                ],
-              ),
-              child: ListTile(
-                contentPadding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                leading: Container(
-                  width: 6,
-                  height: 55,
-                  decoration: BoxDecoration(
-                    color: Colors.deepPurpleAccent.shade100,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                ),
-                title: Text(
-                  item['title']!,
-                  style: textTheme.titleMedium
-                      ?.copyWith(fontWeight: FontWeight.w800),
-                ),
-                subtitle: ReadableText(
-                  child: Text(
-                    item['subtitle']!,
-                    style: textTheme.bodyMedium
-                        ?.copyWith(color: Colors.black87),
-                  ),
-                ),
-              ),
-            );
-          }).toList(),
-        ),
-      ],
-    );
-  }
-
-  Widget _userManual() {
-    final textTheme = Theme.of(context).textTheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          'User Manual',
-          style: textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 12),
-        GestureDetector(
-          onTap: () async {
-            const url = 'https://youtu.be/CA5viX5Y5EU?si=rzyeEH0Lmn4XQK8W';
-            final uri = Uri.parse(url);
-            try {
-              if (await canLaunchUrl(uri)) {
-                await launchUrl(uri, mode: LaunchMode.externalApplication);
-              } else {
-                debugPrint('Could not launch $url');
-              }
-            } catch (e) {
-              debugPrint('Error launching url: $e');
-            }
-          },
-          child: Container(
-            height: 220,
-            width: double.infinity,
-            decoration: BoxDecoration(
-              color: Colors.black,
-              borderRadius: BorderRadius.circular(18),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.08),
-                  blurRadius: 7,
-                  offset: const Offset(2, 3),
-                ),
-              ],
-              image: const DecorationImage(
-                image: NetworkImage(
-                    'https://img.youtube.com/vi/CA5viX5Y5EU/hqdefault.jpg'),
-                fit: BoxFit.cover,
-                opacity: 0.8,
-              ),
-            ),
-            clipBehavior: Clip.antiAlias,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Container(
-                  decoration: const BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [
-                        Colors.transparent,
-                        Colors.black54,
-                      ],
-                    ),
-                  ),
-                ),
-                Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Icon(Icons.play_circle_fill,
-                        color: Colors.white, size: 64),
-                    const SizedBox(height: 8),
-                    Text(
-                      'Watch Tutorial Video',
-                      style: textTheme.titleMedium?.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Color _hexToColor(String hex) {
-    hex = hex.replaceFirst('#', '');
-    return Color(int.parse('FF$hex', radix: 16));
   }
 }

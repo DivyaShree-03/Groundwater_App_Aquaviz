@@ -246,10 +246,13 @@ void main() {
     });
   });
 
-  group('HomeScreen Settings tab', () {
-    testWidgets('renames Profile tab to Settings with gear icon', (
-      WidgetTester tester,
-    ) async {
+  group('HomeScreen Profile & Settings navigation', () {
+    testWidgets('mobile bottom nav keeps Profile and opens Settings from Profile',
+        (WidgetTester tester) async {
+      tester.view.physicalSize = const Size(400, 800);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
       await tester.pumpWidget(
         ProviderScope(
           overrides: [
@@ -262,17 +265,15 @@ void main() {
       );
       await tester.pump(const Duration(milliseconds: 400));
 
-      expect(find.text('Profile'), findsNothing);
-      expect(find.text('Settings'), findsOneWidget);
-      expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
+      final bottomNav = find.byType(BottomNavigationBar);
+      expect(find.descendant(of: bottomNav, matching: find.text('Profile')), findsOneWidget);
+      expect(find.descendant(of: bottomNav, matching: find.text('Community')), findsOneWidget);
+      expect(find.descendant(of: bottomNav, matching: find.text('Settings')), findsNothing);
 
-      await tester.tap(find.text('Settings'));
+      await tester.tap(find.descendant(of: bottomNav, matching: find.text('Profile')));
       await tester.pumpAndSettle();
 
-      // AppBar title updates to Settings and body displays Settings sections
-      expect(find.text('Settings'), findsWidgets);
-      expect(find.text('Display'), findsOneWidget);
-      expect(find.text('Language and Alerts'), findsOneWidget);
+      expect(find.text('Settings'), findsOneWidget);
     });
   });
 }

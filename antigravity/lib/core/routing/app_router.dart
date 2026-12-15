@@ -18,6 +18,8 @@ import '../../presentation/auth/signup_screen.dart';
 import '../../presentation/live_data/live_data_screen.dart';
 import '../../presentation/community/community_page.dart';
 import '../../presentation/home/tabs/analytics_tab.dart';
+import '../../presentation/stakeholders/stakeholder_models.dart';
+import '../../presentation/stakeholders/stakeholder_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -114,7 +116,19 @@ GoRouter goRouter(Ref ref) {
       ),
       GoRoute(
         path: '/community',
-        builder: (context, state) => const CommunityPage(),
+        builder: (context, state) => Scaffold(
+          appBar: AppBar(title: const Text('Stakeholder Insights')),
+          body: const CommunityPage(),
+        ),
+      ),
+      GoRoute(
+        path: '/stakeholders/:role',
+        builder: (context, state) {
+          final roleParam = state.pathParameters['role'];
+          final role =
+              StakeholderRoleX.fromId(roleParam) ?? StakeholderRole.farmers;
+          return StakeholderScreen(role: role);
+        },
       ),
       GoRoute(
         path: '/settings',
