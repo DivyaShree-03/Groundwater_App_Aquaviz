@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nova/data/models/nwdp_models.dart';
+import 'package:nova/presentation/stakeholders/stakeholder_providers.dart';
 
 void main() {
   group('NWDP model parsing', () {
@@ -93,6 +94,60 @@ void main() {
       expect(status.isRefreshPendingFor('Andhra Pradesh'), isFalse);
       expect(status.isRefreshPendingFor('andhra pradesh'), isFalse);
       expect(status.isRefreshPendingFor('Kerala'), isTrue);
+    });
+
+    test('SevenDayForecastResponse parses actual_data, latest_observation, and persistence forecast', () {
+      final resp = SevenDayForecastResponse.fromJson({
+        'source': 'NWDP',
+        'station_id': 'NWDP_GUJ_B15BD25A9EC0',
+        'station_name': 'ABHY_BK_109',
+        'district': 'Banaskantha',
+        'state': 'Gujarat',
+        'forecast_type': '7_day',
+        'actual_data': [
+          {'date': '2026-12-08', 'gwl': -51.5, 'readings_count': 4},
+          {'date': '2026-12-15', 'gwl': -52.34, 'readings_count': 1},
+        ],
+        'latest_observation': {
+          'timestamp': '2026-12-15T00:00:00',
+          'groundwater_level_m': -52.34,
+        },
+        'forecast': {
+          'forecast_horizon_days': 7,
+          'predicted_groundwater_level_m': -52.34,
+          'method': 'persistence',
+          'description': 'Forecast equals the latest observed groundwater level.',
+          'forecast_timestamp': '2026-12-22T00:00:00',
+        },
+      });
+
+      expect(resp.source, 'NWDP');
+      expect(resp.stationName, 'ABHY_BK_109');
+      expect(resp.actualData.length, 2);
+      expect(resp.actualData.first.readingsCount, 4);
+      expect(resp.latestObservation.groundwaterLevelM, closeTo(-52.34, 1e-6));
+      expect(resp.forecast.forecastHorizonDays, 7);
+      expect(resp.forecast.predictedGroundwaterLevelM, closeTo(-52.34, 1e-6));
+      expect(resp.forecast.method, 'persistence');
+      expect(resp.forecast.forecastTimestamp, DateTime(2026, 12, 22));
+    });
+
+    test('Kerala district canonicalization prevents Kozhikode/Kasaragod duplicates', () {
+      final stations = [
+        const NwdpStation(id: '1', station: 'S1', state: 'Kerala', district: 'KOZHIKODE'),
+        const NwdpStation(id: '2', station: 'S2', state: 'Kerala', district: 'KASARAGOD'),
+        const NwdpStation(id: '3', station: 'S3', state: 'Kerala', district: 'ERNAKULAM'),
+      ];
+      final districts = StakeholderAnalyticsHelper.districtsFromNwdp(
+        state: 'Kerala',
+        stations: stations,
+      );
+      expect(districts, ['Ernakulam', 'Kasaragod', 'Kozhikode']);
+      expect(
+        StakeholderAnalyticsHelper.stationsForDistrict(stations, 'KOZHIKKODE')
+            .map((e) => e.id),
+        ['1'],
+      );
     });
   });
 }

@@ -1,7 +1,11 @@
+import 'dart:math' as math;
+
+import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_frame.dart';
@@ -27,8 +31,8 @@ class _ResearchersDashboardViewState
     extends ConsumerState<ResearchersDashboardView> {
   String _selectedState = 'Kerala';
   String? _selectedDistrict;
+  String? _selectedBlockCode;
   String? _selectedStationId;
-  int _forecastDays = 7;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +45,7 @@ class _ResearchersDashboardViewState
     final effectiveState = states.contains(_selectedState)
         ? _selectedState
         : (states.isNotEmpty ? states.first : 'Kerala');
+    final isKerala = effectiveState.toLowerCase() == 'kerala';
 
     final stationsMetaAsync =
         ref.watch(nwdpStationsByStateProvider(effectiveState));
@@ -59,27 +64,58 @@ class _ResearchersDashboardViewState
             ? _selectedDistrict
             : null;
 
+    final districtBlocks = StakeholderAnalyticsHelper.filterBlocks(
+      state: effectiveState,
+      district: effectiveDistrict,
+      keralaBlocks: blocks,
+    );
+    final effectiveBlock = isKerala &&
+            _selectedBlockCode != null &&
+            districtBlocks.any((b) => b.code == _selectedBlockCode)
+        ? districtBlocks.firstWhere((b) => b.code == _selectedBlockCode)
+        : null;
+
+    final districtStations = StakeholderAnalyticsHelper.stationsForDistrict(
+      stationsMeta,
+      effectiveDistrict,
+    );
+    final NwdpStation? selectedStation = _selectedStationId != null &&
+            districtStations.any((s) => s.id == _selectedStationId)
+        ? districtStations.firstWhere((s) => s.id == _selectedStationId)
+        : null;
+
     final readingsBundle = readingsStateAsync.valueOrNull;
     final allReadings = readingsBundle?.readings ?? const <NwdpReading>[];
     final matchingReadings = StakeholderAnalyticsHelper.filterReadingsByDistrict(
       allReadings,
       effectiveDistrict,
     );
-    final matchingMeta = StakeholderAnalyticsHelper.filterNwdpStationsByDistrict(
-      stationsMeta,
-      effectiveDistrict,
+    final effectiveReading = StakeholderAnalyticsHelper.readingForStation(
+      matchingReadings,
+      selectedStation,
     );
-
-    final NwdpReading? effectiveReading = _selectedStationId != null &&
-            matchingReadings.any((r) => r.id == _selectedStationId)
-        ? matchingReadings.firstWhere((r) => r.id == _selectedStationId)
-        : null;
 
     final filteredBlocks = StakeholderAnalyticsHelper.filterBlocks(
       state: effectiveState,
       district: effectiveDistrict,
+      blockCode: effectiveBlock?.code,
       keralaBlocks: blocks,
     );
+
+    final AsyncValue<SevenDayForecastResponse>? forecastAsync =
+        selectedStation != null &&
+                selectedStation.district.trim().isNotEmpty &&
+                selectedStation.station.trim().isNotEmpty
+            ? ref.watch(
+                sevenDayForecastProvider(
+                  (
+                    stateName: effectiveState,
+                    district: selectedStation.district,
+                    stationName: selectedStation.station,
+                  ),
+                ),
+              )
+            : null;
 
     final summary = summaryAsync.valueOrNull;
     final isRefreshPending = readingsBundle?.isRefreshPending ?? false;
@@ -103,6 +139,7 @@ class _ResearchersDashboardViewState
                     setState(() {
                       _selectedState = val;
                       _selectedDistrict = null;
+                      _selectedBlockCode = null;
                       _selectedStationId = null;
                     });
                   },
@@ -110,7 +147,7 @@ class _ResearchersDashboardViewState
                 FilterFieldSpec(
                   label: 'District',
                   value: effectiveDistrict ?? '',
-                  hint: 'Select District',
+                  hint: 'All Districts',
                   items: [
                     const FilterDropdownItem(
                         value: '', label: 'All Districts'),
@@ -121,27 +158,43 @@ class _ResearchersDashboardViewState
                     setState(() {
                       _selectedDistrict =
                           (val == null || val.isEmpty) ? null : val;
+                      _selectedBlockCode = null;
                       _selectedStationId = null;
                     });
                   },
                 ),
                 FilterFieldSpec(
-                  label: 'Station (Optional)',
-                  value: effectiveReading?.id ?? '',
-                  hint: 'All Stations',
+                  label: 'Block',
+                  value: effectiveBlock?.code ?? '',
+                  hint: isKerala ? 'All Blocks' : 'Kerala only',
                   items: [
-                    const FilterDropdownItem(value: '', label: 'All Stations'),
-                    ...matchingReadings.map(
-                      (r) => FilterDropdownItem(
-                        value: r.id,
-                        label: '${r.station.isEmpty ? r.id : r.station} (${r.id})',
+                    FilterDropdownItem(
+                      value: '',
+                      label: isKerala ? 'All Blocks' : 'Kerala blocks only',
+                    ),
+                    ...districtBlocks.map(
+                      (b) => FilterDropdownItem(
+                        value: b.code,
+                        label: b.displayName,
                       ),
                     ),
                   ],
-                  onChanged: (val) {
+                  onChanged: isKerala
+                      ? (val) {
+                          setState(() {
+                            _selectedBlockCode =
+                                (val == null || val.isEmpty) ? null : val;
+                          });
+                        }
+                      : (_) {},
+                ),
+                buildStationFilterField(
+                  stations: districtStations,
+                  selectedStationId: selectedStation?.id,
+                  selectedDistrict: effectiveDistrict,
+                  onChanged: (stationId) {
                     setState(() {
-                      _selectedStationId =
-                          (val == null || val.isEmpty) ? null : val;
+                      _selectedStationId = stationId;
                     });
                   },
                 ),
@@ -149,13 +202,18 @@ class _ResearchersDashboardViewState
             ),
             const SizedBox(height: AppTheme.spacingM),
 
-            // Forecast Horizon bar (7 Days / 30 Days)
+            // Forecast Horizon bar (7 Days enabled, 30 Days disabled/unavailable)
             _buildHorizonBar(context),
             const SizedBox(height: AppTheme.spacingM),
 
-            // Two-observation summary + Trend / Forecast unavailability
+            // Primary 7-Day Forecast Panel + Groundwater Trend Pair
             BreakpointBuilder(
               builder: (context, sizeClass) {
+                final forecastCard = _buildForecastCard(
+                  context,
+                  selectedStation: selectedStation,
+                  forecastAsync: forecastAsync,
+                );
                 final trendCard = _buildTrendCard(
                   context,
                   selectedReading: effectiveReading,
@@ -166,44 +224,42 @@ class _ResearchersDashboardViewState
                   isRefreshPending: isRefreshPending,
                   effectiveState: effectiveState,
                 );
-                final forecastCard = _buildForecastCard(context);
 
-                if (sizeClass.isCompact) {
+                if (!sizeClass.isExpandedOrLarger) {
                   return Column(
                     children: [
-                      trendCard,
-                      const SizedBox(height: AppTheme.spacingM),
                       forecastCard,
+                      const SizedBox(height: AppTheme.spacingM),
+                      trendCard,
                     ],
                   );
                 }
 
-                return IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(child: trendCard),
-                      const SizedBox(width: AppTheme.spacingM),
-                      Expanded(child: forecastCard),
-                    ],
-                  ),
+                return Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: 3, child: forecastCard),
+                    const SizedBox(width: AppTheme.spacingM),
+                    Expanded(flex: 2, child: trendCard),
+                  ],
                 );
               },
             ),
             const SizedBox(height: AppTheme.spacingM),
 
-            // Sen's Slope + Forecast Evaluation + Station Data Coverage & Quality
+            // Sen's Slope + Forecast Evaluation + Recharge Estimation + Coverage
             BreakpointBuilder(
               builder: (context, sizeClass) {
                 final sensCard = _buildSensSlopeCard(context);
                 final evalCard = _buildForecastEvalCard(context);
+                final rechargeCard = _buildRechargeCard(context);
                 final coverageCard = _buildCoverageCard(
                   context,
                   effectiveState: effectiveState,
                   effectiveDistrict: effectiveDistrict,
                   summary: summary,
                   matchingReadings: matchingReadings,
-                  matchingMeta: matchingMeta,
+                  matchingMeta: districtStations,
                   selectedReading: effectiveReading,
                   isLoading:
                       readingsStateAsync.isLoading || summaryAsync.isLoading,
@@ -217,6 +273,8 @@ class _ResearchersDashboardViewState
                       sensCard,
                       const SizedBox(height: AppTheme.spacingS),
                       evalCard,
+                      const SizedBox(height: AppTheme.spacingS),
+                      rechargeCard,
                       const SizedBox(height: AppTheme.spacingS),
                       coverageCard,
                     ],
@@ -237,22 +295,37 @@ class _ResearchersDashboardViewState
                         ),
                       ),
                       const SizedBox(height: AppTheme.spacingM),
-                      coverageCard,
+                      IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Expanded(child: rechargeCard),
+                            const SizedBox(width: AppTheme.spacingM),
+                            Expanded(child: coverageCard),
+                          ],
+                        ),
+                      ),
                     ],
                   );
                 }
 
-                return IntrinsicHeight(
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Expanded(flex: 2, child: sensCard),
-                      const SizedBox(width: AppTheme.spacingM),
-                      Expanded(flex: 2, child: evalCard),
-                      const SizedBox(width: AppTheme.spacingM),
-                      Expanded(flex: 3, child: coverageCard),
-                    ],
-                  ),
+                return Column(
+                  children: [
+                    IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Expanded(flex: 2, child: sensCard),
+                          const SizedBox(width: AppTheme.spacingM),
+                          Expanded(flex: 2, child: evalCard),
+                          const SizedBox(width: AppTheme.spacingM),
+                          Expanded(flex: 2, child: rechargeCard),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: AppTheme.spacingM),
+                    coverageCard,
+                  ],
                 );
               },
             ),
@@ -289,6 +362,107 @@ class _ResearchersDashboardViewState
             const SizedBox(height: AppTheme.spacingM),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildForecastCard(
+    BuildContext context, {
+    required NwdpStation? selectedStation,
+    required AsyncValue<SevenDayForecastResponse>? forecastAsync,
+  }) {
+    final theme = Theme.of(context);
+    final accent = StakeholderRole.researchers.accentColor;
+
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.timeline, color: accent),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Forecast Analysis',
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+              if (forecastAsync?.valueOrNull != null)
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+                  decoration: BoxDecoration(
+                    color: accent.withValues(alpha: 0.12),
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                  child: Text(
+                    'Source: ${forecastAsync!.valueOrNull!.source}',
+                    style: theme.textTheme.labelSmall?.copyWith(
+                      color: accent,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppTheme.spacingM),
+          if (selectedStation == null || forecastAsync == null)
+            const DataUnavailableNotice(
+              icon: Icons.sensors_outlined,
+              title: 'Select a station to view the 7-day forecast.',
+              message:
+                  'Choose a State, District, and Station (Optional) above to load observed daily history and the 7-day persistence forecast.',
+            )
+          else
+            forecastAsync.when(
+              loading: () => const Padding(
+                padding: EdgeInsets.symmetric(vertical: 32),
+                child: Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      CircularProgressIndicator(),
+                      SizedBox(height: 12),
+                      Text('Loading forecast…'),
+                    ],
+                  ),
+                ),
+              ),
+              error: (error, _) {
+                final String detailText = error is NwdpApiException
+                    ? error.message
+                    : error.toString();
+                final String titleText = error is NwdpApiException &&
+                        error.statusCode == 422
+                    ? 'Insufficient station data (422)'
+                    : (error is NwdpApiException && error.statusCode == 404
+                        ? 'Station not found (404)'
+                        : 'Forecast unavailable');
+                return DataUnavailableNotice(
+                  icon: Icons.error_outline,
+                  title: titleText,
+                  message: detailText,
+                );
+              },
+              data: (resp) {
+                if (resp.actualData.isEmpty) {
+                  return const DataUnavailableNotice(
+                    icon: Icons.info_outline,
+                    title: 'No observations available',
+                    message:
+                        'The backend returned no historical daily observations for this station.',
+                  );
+                }
+                return _SevenDayForecastBody(
+                  response: resp,
+                  accentColor: accent,
+                );
+              },
+            ),
+        ],
       ),
     );
   }
@@ -331,10 +505,10 @@ class _ResearchersDashboardViewState
             ],
           ),
           const SizedBox(height: AppTheme.spacingS),
-          DataUnavailableNotice(
-            title: '$_forecastDays-day historical trend unavailable',
+          const DataUnavailableNotice(
+            title: 'Multi-day / 30-day trend endpoints unavailable',
             message:
-                'Multi-day trend series endpoints are not present in the current backend. Only the latest and previous reading pair from `/api/v1/nwdp/readings` is available.',
+                'Separate weekly/monthly trend plot endpoints are not present. Observed daily series & 7-day forecast appear in Forecast Analysis; latest vs. previous NWDP reading pair is shown below.',
           ),
           if (isLoading && previewReading == null)
             const Padding(
@@ -359,12 +533,18 @@ class _ResearchersDashboardViewState
             ),
             const SizedBox(height: 6),
             _CoverageRow(
-              label: 'Latest observation (${latest?.rawTimestamp.isNotEmpty == true ? latest!.rawTimestamp : '—'})',
-              value: latest?.gwl != null ? '${latest!.gwl!.toStringAsFixed(3)} m' : '—',
+              label:
+                  'Latest observation (${latest?.rawTimestamp.isNotEmpty == true ? latest!.rawTimestamp : '—'})',
+              value: latest?.gwl != null
+                  ? '${latest!.gwl!.toStringAsFixed(3)} m'
+                  : '—',
             ),
             _CoverageRow(
-              label: 'Previous observation (${previous?.rawTimestamp.isNotEmpty == true ? previous!.rawTimestamp : '—'})',
-              value: previous?.gwl != null ? '${previous!.gwl!.toStringAsFixed(3)} m' : '—',
+              label:
+                  'Previous observation (${previous?.rawTimestamp.isNotEmpty == true ? previous!.rawTimestamp : '—'})',
+              value: previous?.gwl != null
+                  ? '${previous!.gwl!.toStringAsFixed(3)} m'
+                  : '—',
             ),
             _CoverageRow(
               label: 'Change vs previous reading',
@@ -379,40 +559,6 @@ class _ResearchersDashboardViewState
               value: '${summary!.average!.toStringAsFixed(2)} m',
             ),
           ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildForecastCard(BuildContext context) {
-    final theme = Theme.of(context);
-    final accent = StakeholderRole.researchers.accentColor;
-
-    return CustomCard(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.timeline, color: accent),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  'Forecast Analysis',
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: AppTheme.spacingM),
-          const DataUnavailableNotice(
-            icon: Icons.science_outlined,
-            title: 'Forecast endpoint not available',
-            message:
-                'No 7/30-day forecast API endpoint is configured in the current backend.',
-          ),
         ],
       ),
     );
@@ -489,8 +635,46 @@ class _ResearchersDashboardViewState
           ),
           const SizedBox(height: 8),
           Text(
-            'Evaluation metrics unavailable until a forecast endpoint exists.',
+            'Persistence forecast provides point projections without error-metric backtesting.',
             style: theme.textTheme.labelSmall,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildRechargeCard(BuildContext context) {
+    final theme = Theme.of(context);
+    final accent = StakeholderRole.researchers.accentColor;
+    return CustomCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              Icon(Icons.bolt_outlined, color: accent),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  'Recharge Estimation',
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 10),
+          Text(
+            '—',
+            style: theme.textTheme.headlineSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            'Recharge data unavailable in the current backend.',
+            style: theme.textTheme.bodySmall,
           ),
         ],
       ),
@@ -528,19 +712,34 @@ class _ResearchersDashboardViewState
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: [7, 30].map((days) {
-              final selected = _forecastDays == days;
-              return ChoiceChip(
-                label: Text('$days Days'),
-                selected: selected,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              ChoiceChip(
+                label: const Text('7 Days'),
+                selected: true,
                 selectedColor: accent.withValues(alpha: 0.18),
                 labelStyle: theme.textTheme.labelMedium?.copyWith(
-                  color: selected ? accent : null,
-                  fontWeight: selected ? FontWeight.bold : FontWeight.normal,
+                  color: accent,
+                  fontWeight: FontWeight.bold,
                 ),
-                onSelected: (_) => setState(() => _forecastDays = days),
-              );
-            }).toList(),
+                onSelected: (_) {},
+              ),
+              Tooltip(
+                message: '30-day forecast endpoint is not available',
+                child: ChoiceChip(
+                  label: const Text('30 Days'),
+                  selected: false,
+                  labelStyle: theme.textTheme.labelMedium?.copyWith(
+                    color: Colors.grey,
+                  ),
+                  onSelected: null,
+                ),
+              ),
+              Text(
+                '30-day horizon unavailable',
+                style: theme.textTheme.labelSmall,
+              ),
+            ],
           ),
         ],
       ),
@@ -612,7 +811,8 @@ class _ResearchersDashboardViewState
             ],
           ),
           const SizedBox(height: 8),
-          _CoverageRow(label: 'Total stations ($effectiveState)', value: totalText),
+          _CoverageRow(
+              label: 'Total stations ($effectiveState)', value: totalText),
           _CoverageRow(label: 'Stations with readings', value: reportingText),
           _CoverageRow(label: 'Without readings', value: missingText),
           const SizedBox(height: 8),
@@ -734,6 +934,372 @@ class _ResearchersDashboardViewState
           ),
         ),
       ),
+    );
+  }
+}
+
+class _SevenDayForecastBody extends StatelessWidget {
+  const _SevenDayForecastBody({
+    required this.response,
+    required this.accentColor,
+  });
+
+  final SevenDayForecastResponse response;
+  final Color accentColor;
+
+  String _formatDateLabel(DateTime? dt, String fallback) {
+    if (dt == null) return fallback;
+    return DateFormat('dd MMM yyyy').format(dt);
+  }
+
+  String _formatShortDate(DateTime? dt, String fallback) {
+    if (dt == null) return fallback;
+    return DateFormat('dd MMM').format(dt);
+  }
+
+  String _formatTimestamp(DateTime? dt, String fallback) {
+    if (dt == null) return fallback;
+    return DateFormat('dd MMM yyyy, HH:mm').format(dt);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final actual = response.actualData;
+    final latestObs = response.latestObservation;
+    final forecast = response.forecast;
+
+    final forecastDateText = _formatDateLabel(
+      forecast.forecastTimestamp,
+      forecast.rawForecastTimestamp,
+    );
+    final latestObsText = _formatTimestamp(
+      latestObs.timestamp,
+      latestObs.rawTimestamp,
+    );
+    final methodLabel = forecast.method.toLowerCase() == 'persistence'
+        ? 'Persistence'
+        : StakeholderAnalyticsHelper.toTitleCase(forecast.method);
+
+    // Build spots for actual historical data and dashed persistence forecast.
+    final actualSpots = <FlSpot>[
+      for (int i = 0; i < actual.length; i++) FlSpot(i.toDouble(), actual[i].gwl),
+    ];
+    final int forecastX = actual.length;
+    final forecastSpots = <FlSpot>[
+      FlSpot(
+        (actual.length - 1).toDouble(),
+        latestObs.groundwaterLevelM,
+      ),
+      FlSpot(
+        forecastX.toDouble(),
+        forecast.predictedGroundwaterLevelM,
+      ),
+    ];
+
+    final allValues = <double>[
+      for (final p in actual) p.gwl,
+      latestObs.groundwaterLevelM,
+      forecast.predictedGroundwaterLevelM,
+    ];
+    final double rawMin = allValues.reduce(math.min);
+    final double rawMax = allValues.reduce(math.max);
+    final double span = (rawMax - rawMin).abs();
+    final double padding = span < 0.2 ? 0.5 : span * 0.25;
+    final double minY = rawMin - padding;
+    final double maxY = rawMax + padding;
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        // 7-Day Forecast Summary Banner
+        Container(
+          width: double.infinity,
+          padding: const EdgeInsets.all(AppTheme.spacingM),
+          decoration: BoxDecoration(
+            color: accentColor.withValues(alpha: 0.06),
+            borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
+            border: Border.all(color: accentColor.withValues(alpha: 0.24)),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '7-Day Forecast',
+                style: theme.textTheme.labelLarge?.copyWith(
+                  color: accentColor,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.baseline,
+                textBaseline: TextBaseline.alphabetic,
+                children: [
+                  Text(
+                    '${forecast.predictedGroundwaterLevelM.toStringAsFixed(2)} m',
+                    style: theme.textTheme.headlineMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(
+                      'Predicted groundwater level on $forecastDateText',
+                      style: theme.textTheme.bodyMedium,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 18,
+                runSpacing: 6,
+                children: [
+                  _MetaChip(label: 'Station', value: response.stationName),
+                  _MetaChip(label: 'District', value: response.district),
+                  _MetaChip(
+                    label: 'Latest observation',
+                    value:
+                        '$latestObsText (${latestObs.groundwaterLevelM.toStringAsFixed(2)} m)',
+                  ),
+                  _MetaChip(label: 'Forecast method', value: methodLabel),
+                ],
+              ),
+            ],
+          ),
+        ),
+        const SizedBox(height: AppTheme.spacingM),
+
+        // Legend distinguishing historical solid line vs persistence dashed line
+        Wrap(
+          spacing: 16,
+          runSpacing: 6,
+          children: [
+            _LegendEntry(
+              color: theme.colorScheme.primary,
+              isDashed: false,
+              label: 'Historical actual data (${actual.length} daily pts)',
+            ),
+            _LegendEntry(
+              color: accentColor,
+              isDashed: true,
+              label: '7-day forecast ($methodLabel)',
+            ),
+          ],
+        ),
+        const SizedBox(height: 12),
+
+        SizedBox(
+          height: 240,
+          child: LineChart(
+            LineChartData(
+              minX: 0,
+              maxX: forecastX.toDouble(),
+              minY: minY,
+              maxY: maxY,
+              gridData: const FlGridData(show: true),
+              borderData: FlBorderData(
+                show: true,
+                border: Border.all(
+                  color: theme.dividerColor.withValues(alpha: 0.4),
+                ),
+              ),
+              titlesData: FlTitlesData(
+                topTitles: const AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
+                rightTitles: const AxisTitles(
+                  sideTitles: SideTitles(showTitles: false),
+                ),
+                leftTitles: AxisTitles(
+                  sideTitles: SideTitles(
+                    showTitles: true,
+                    reservedSize: 52,
+                    getTitlesWidget: (value, meta) => Text(
+                      '${value.toStringAsFixed(1)}m',
+                      style: theme.textTheme.labelSmall,
+                    ),
+                  ),
+                ),
+                bottomTitles: AxisTitles(
+                  sideTitles: SideTitles(
+                    showTitles: true,
+                    interval: 1,
+                    reservedSize: 30,
+                    getTitlesWidget: (value, meta) {
+                      final int idx = value.round();
+                      if ((value - idx).abs() > 0.01) {
+                        return const SizedBox.shrink();
+                      }
+                      if (idx == forecastX) {
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Text(
+                            _formatShortDate(
+                              forecast.forecastTimestamp,
+                              'Day +7',
+                            ),
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: accentColor,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        );
+                      }
+                      if (idx >= 0 && idx < actual.length) {
+                        final showLabel = actual.length <= 6 ||
+                            idx == 0 ||
+                            idx == actual.length - 1 ||
+                            idx.isEven;
+                        if (!showLabel) return const SizedBox.shrink();
+                        return Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Text(
+                            _formatShortDate(
+                              actual[idx].date,
+                              actual[idx].rawDate,
+                            ),
+                            style: theme.textTheme.labelSmall,
+                          ),
+                        );
+                      }
+                      return const SizedBox.shrink();
+                    },
+                  ),
+                ),
+              ),
+              lineTouchData: LineTouchData(
+                enabled: true,
+                touchTooltipData: LineTouchTooltipData(
+                  tooltipBgColor: Colors.black87,
+                  getTooltipItems: (touchedSpots) {
+                    return touchedSpots.map((spot) {
+                      final int idx = spot.x.round();
+                      if (spot.barIndex == 1 && idx == forecastX) {
+                        return LineTooltipItem(
+                          '$forecastDateText\n'
+                          '${forecast.predictedGroundwaterLevelM.toStringAsFixed(3)} m\n'
+                          '$methodLabel forecast',
+                          const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        );
+                      }
+                      if (spot.barIndex == 0 && idx >= 0 && idx < actual.length) {
+                        final pt = actual[idx];
+                        final dateStr = _formatDateLabel(pt.date, pt.rawDate);
+                        final countLabel = pt.readingsCount == 1
+                            ? '1 reading'
+                            : '${pt.readingsCount} readings';
+                        return LineTooltipItem(
+                          '$dateStr\n'
+                          '${pt.gwl.toStringAsFixed(3)} m\n'
+                          '$countLabel',
+                          const TextStyle(
+                            color: Colors.white,
+                            fontSize: 12,
+                          ),
+                        );
+                      }
+                      return null;
+                    }).toList();
+                  },
+                ),
+              ),
+              lineBarsData: [
+                LineChartBarData(
+                  spots: actualSpots,
+                  isCurved: false,
+                  color: theme.colorScheme.primary,
+                  barWidth: 3,
+                  dotData: const FlDotData(show: true),
+                  belowBarData: BarAreaData(
+                    show: true,
+                    color: theme.colorScheme.primary.withValues(alpha: 0.08),
+                  ),
+                ),
+                LineChartBarData(
+                  spots: forecastSpots,
+                  isCurved: false,
+                  color: accentColor,
+                  barWidth: 3,
+                  dashArray: const [6, 4],
+                  dotData: const FlDotData(show: true),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _MetaChip extends StatelessWidget {
+  const _MetaChip({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return RichText(
+      text: TextSpan(
+        style: theme.textTheme.bodySmall,
+        children: [
+          TextSpan(
+            text: '$label: ',
+            style: const TextStyle(fontWeight: FontWeight.w600),
+          ),
+          TextSpan(text: value),
+        ],
+      ),
+    );
+  }
+}
+
+class _LegendEntry extends StatelessWidget {
+  const _LegendEntry({
+    required this.color,
+    required this.isDashed,
+    required this.label,
+  });
+
+  final Color color;
+  final bool isDashed;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        if (isDashed)
+          Row(
+            children: [
+              Container(width: 7, height: 2.5, color: color),
+              const SizedBox(width: 3),
+              Container(width: 7, height: 2.5, color: color),
+            ],
+          )
+        else
+          Row(
+            children: [
+              Container(width: 14, height: 2.5, color: color),
+              Container(
+                width: 6,
+                height: 6,
+                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+              ),
+            ],
+          ),
+        const SizedBox(width: 6),
+        Text(label, style: Theme.of(context).textTheme.labelSmall),
+      ],
     );
   }
 }

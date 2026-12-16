@@ -110,7 +110,11 @@ class NWDPStateRefresher:
         """
 
         metadata_files = sorted(
-            METADATA_DIR.glob("*.json")
+            METADATA_DIR.glob("*.json"),
+            key=lambda path: (
+                path.stem.lower() != "kerala",
+                path.name.lower()
+            )
         )
 
         if not metadata_files:

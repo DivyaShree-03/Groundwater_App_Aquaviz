@@ -47,6 +47,16 @@ class StakeholderAnalyticsHelper {
         .join(' ');
   }
 
+  /// Normalizes minor spelling variants between GeoJSON and NWDP station
+  /// metadata (`KOZHIKKODE`/`KOZHIKODE`, `KASARGOD`/`KASARAGOD`) so Kerala
+  /// consistently has 14 districts and block filters match API districts.
+  static String canonicalDistrictKey(String district) {
+    final lower = district.trim().toLowerCase();
+    if (lower == 'kozhikkode') return 'kozhikode';
+    if (lower == 'kasargod') return 'kasaragod';
+    return lower;
+  }
+
   /// Derives distinct sorted states from `/api/v1/nwdp/states` (plus Kerala fallback).
   static List<String> statesFromNwdp(NwdpStatesResponse? statesResponse) {
     final states = <String>{};
@@ -66,27 +76,65 @@ class StakeholderAnalyticsHelper {
   }
 
   /// Derives distinct sorted display districts from `/api/v1/nwdp/stations/{state}`
-  /// (plus GeoJSON districts when viewing Kerala).
+  /// (falling back to GeoJSON districts only before station metadata loads).
   static List<String> districtsFromNwdp({
     required String state,
     required List<NwdpStation> stations,
     List<KeralaBlock> keralaBlocks = const [],
   }) {
-    final mapByLower = <String, String>{};
+    final mapByKey = <String, String>{};
     for (final s in stations) {
       final raw = s.district.trim();
       if (raw.isEmpty) continue;
-      mapByLower.putIfAbsent(raw.toLowerCase(), () => toTitleCase(raw));
+      mapByKey.putIfAbsent(
+          canonicalDistrictKey(raw), () => toTitleCase(raw));
     }
-    if (state.trim().toLowerCase() == 'kerala') {
+    if (mapByKey.isEmpty && state.trim().toLowerCase() == 'kerala') {
       for (final b in keralaBlocks) {
         final raw = b.district.trim();
         if (raw.isEmpty) continue;
-        mapByLower.putIfAbsent(raw.toLowerCase(), () => b.displayDistrict);
+        final key = canonicalDistrictKey(raw);
+        mapByKey.putIfAbsent(key, () => toTitleCase(key));
       }
     }
-    final list = mapByLower.values.toList()..sort();
+    final list = mapByKey.values.toList()..sort();
     return list;
+  }
+
+  /// Returns `/api/v1/nwdp/stations/{state}` filtered by [district] (if chosen)
+  /// and sorted deterministically by station name.
+  static List<NwdpStation> stationsForDistrict(
+    List<NwdpStation> stations,
+    String? district,
+  ) {
+    final filtered = filterNwdpStationsByDistrict(stations, district).toList();
+    filtered.sort((a, b) {
+      final byName =
+          a.station.toLowerCase().compareTo(b.station.toLowerCase());
+      if (byName != 0) return byName;
+      return a.id.compareTo(b.id);
+    });
+    return filtered;
+  }
+
+  /// Finds the [NwdpReading] corresponding to a selected [NwdpStation].
+  static NwdpReading? readingForStation(
+    List<NwdpReading> readings,
+    NwdpStation? station,
+  ) {
+    if (station == null) return null;
+    for (final r in readings) {
+      if (r.id == station.id) return r;
+    }
+    final targetName = station.station.trim().toLowerCase();
+    final targetDist = canonicalDistrictKey(station.district);
+    for (final r in readings) {
+      if (r.station.trim().toLowerCase() == targetName &&
+          canonicalDistrictKey(r.district) == targetDist) {
+        return r;
+      }
+    }
+    return null;
   }
 
   static List<NwdpReading> filterReadingsByDistrict(
@@ -94,9 +142,9 @@ class StakeholderAnalyticsHelper {
     String? district,
   ) {
     if (district == null || district.trim().isEmpty) return readings;
-    final target = district.trim().toLowerCase();
+    final target = canonicalDistrictKey(district);
     return readings
-        .where((r) => r.district.trim().toLowerCase() == target)
+        .where((r) => canonicalDistrictKey(r.district) == target)
         .toList();
   }
 
@@ -105,9 +153,9 @@ class StakeholderAnalyticsHelper {
     String? district,
   ) {
     if (district == null || district.trim().isEmpty) return stations;
-    final target = district.trim().toLowerCase();
+    final target = canonicalDistrictKey(district);
     return stations
-        .where((s) => s.district.trim().toLowerCase() == target)
+        .where((s) => canonicalDistrictKey(s.district) == target)
         .toList();
   }
 
@@ -228,10 +276,11 @@ class StakeholderAnalyticsHelper {
     required List<KeralaBlock> keralaBlocks,
   }) {
     if (state.toLowerCase() != 'kerala') return const [];
+    final targetDistrict =
+        district != null && district.isNotEmpty ? canonicalDistrictKey(district) : null;
     return keralaBlocks.where((b) {
-      if (district != null &&
-          district.isNotEmpty &&
-          b.displayDistrict.toLowerCase() != district.trim().toLowerCase()) {
+      if (targetDistrict != null &&
+          canonicalDistrictKey(b.displayDistrict) != targetDistrict) {
         return false;
       }
       if (blockCode != null && blockCode.isNotEmpty && b.code != blockCode) {

@@ -26,6 +26,7 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
   String _selectedState = 'Kerala';
   String? _selectedDistrict;
   String? _selectedBlockCode;
+  String? _selectedStationId;
 
   @override
   Widget build(BuildContext context) {
@@ -82,6 +83,19 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
       allReadings,
       effectiveDistrict,
     );
+    final districtStations = StakeholderAnalyticsHelper.stationsForDistrict(
+      stationsMeta,
+      effectiveDistrict,
+    );
+    final NwdpStation? selectedStation = _selectedStationId != null &&
+            districtStations.any((s) => s.id == _selectedStationId)
+        ? districtStations.firstWhere((s) => s.id == _selectedStationId)
+        : null;
+    final NwdpReading? selectedStationReading =
+        StakeholderAnalyticsHelper.readingForStation(
+      matchingReadings,
+      selectedStation,
+    );
     final summary = summaryAsync.valueOrNull;
     final storageResp = storageAsync?.valueOrNull;
     final isRefreshPending = readingsBundle?.isRefreshPending ?? false;
@@ -112,12 +126,22 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
     }
 
     // Latest Groundwater Level:
-    // - State scope -> summary.average
-    // - District scope -> mean of filtered latest.gwl
+    // - Specific station -> selected station's latest.gwl (plus previous in hint)
     // - Block scope -> exact latest_gwl only if backend provides it, else '—'
+    // - District scope -> mean of filtered latest.gwl
+    // - State scope -> summary.average
     final double? latestGwl;
     final String gwlScopeHint;
-    if (effectiveBlock != null) {
+    if (selectedStation != null) {
+      latestGwl = selectedStationReading?.latest?.gwl;
+      final prev = selectedStationReading?.previous;
+      final stationName = selectedStation.station.isEmpty
+          ? selectedStation.id
+          : selectedStation.station;
+      gwlScopeHint = prev?.gwl != null
+          ? '$stationName (previous: ${prev!.gwl!.toStringAsFixed(2)} m at ${prev.rawTimestamp})'
+          : '$stationName (selected station latest level)';
+    } else if (effectiveBlock != null) {
       latestGwl = matchedStorageBlock?.latestGwl;
       gwlScopeHint = latestGwl != null
           ? 'Block latest groundwater level'
@@ -133,7 +157,7 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
     final String levelValue;
     if ((readingsStateAsync.isLoading || summaryAsync.isLoading) &&
         latestGwl == null &&
-        effectiveBlock == null) {
+        (effectiveBlock == null || selectedStation != null)) {
       levelValue = 'Loading...';
     } else if (latestGwl != null) {
       levelValue = '${latestGwl.toStringAsFixed(2)} m';
@@ -277,9 +301,12 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
       }
     }
 
-    final String lastUpdatedLabel = lastUpdatedDate != null
-        ? DateFormat('dd MMM yyyy, HH:mm').format(lastUpdatedDate)
-        : (isRefreshPending ? 'Refresh pending' : '—');
+    final DateTime? stationObs = selectedStationReading?.latest?.timestamp;
+    final String lastUpdatedLabel = selectedStation != null && stationObs != null
+        ? DateFormat('dd MMM yyyy, HH:mm').format(stationObs)
+        : (lastUpdatedDate != null
+            ? DateFormat('dd MMM yyyy, HH:mm').format(lastUpdatedDate)
+            : (isRefreshPending ? 'Refresh pending' : '—'));
 
     return SingleChildScrollView(
       child: ContentFrame.wide(
@@ -301,6 +328,7 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
                       _selectedState = val;
                       _selectedDistrict = null;
                       _selectedBlockCode = null;
+                      _selectedStationId = null;
                     });
                   },
                 ),
@@ -319,6 +347,7 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
                       _selectedDistrict =
                           (val == null || val.isEmpty) ? null : val;
                       _selectedBlockCode = null;
+                      _selectedStationId = null;
                     });
                   },
                 ),
@@ -346,6 +375,16 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
                           });
                         }
                       : (_) {},
+                ),
+                buildStationFilterField(
+                  stations: districtStations,
+                  selectedStationId: selectedStation?.id,
+                  selectedDistrict: effectiveDistrict,
+                  onChanged: (stationId) {
+                    setState(() {
+                      _selectedStationId = stationId;
+                    });
+                  },
                 ),
               ],
             ),

@@ -27,6 +27,7 @@ class _PolicymakersDashboardViewState
   String _selectedState = 'Kerala';
   String? _selectedDistrict;
   String? _selectedBlockCode;
+  String? _selectedStationId;
 
   @override
   Widget build(BuildContext context) {
@@ -89,6 +90,19 @@ class _PolicymakersDashboardViewState
       allReadings,
       effectiveDistrict,
     );
+    final districtStations = StakeholderAnalyticsHelper.stationsForDistrict(
+      stationsMeta,
+      effectiveDistrict,
+    );
+    final NwdpStation? selectedStation = _selectedStationId != null &&
+            districtStations.any((s) => s.id == _selectedStationId)
+        ? districtStations.firstWhere((s) => s.id == _selectedStationId)
+        : null;
+    final NwdpReading? selectedStationReading =
+        StakeholderAnalyticsHelper.readingForStation(
+      matchingReadings,
+      selectedStation,
+    );
     final summary = summaryAsync.valueOrNull;
     final isRefreshPending = readingsBundle?.isRefreshPending ?? false;
 
@@ -141,11 +155,15 @@ class _PolicymakersDashboardViewState
       }
     }
 
-    final int? reportingStations = effectiveDistrict == null
-        ? summary?.stationsWithReadings
-        : (readingsBundle != null
-            ? matchingReadings.where((r) => r.latest?.gwl != null).length
-            : null);
+    final int? reportingStations = selectedStation != null
+        ? (readingsBundle != null
+            ? (selectedStationReading?.latest?.gwl != null ? 1 : 0)
+            : null)
+        : (effectiveDistrict == null
+            ? summary?.stationsWithReadings
+            : (readingsBundle != null
+                ? matchingReadings.where((r) => r.latest?.gwl != null).length
+                : null));
 
     final String recentStationsValue;
     final String recentStationsSub;
@@ -159,6 +177,14 @@ class _PolicymakersDashboardViewState
     } else if (isRefreshPending) {
       recentStationsValue = '—';
       recentStationsSub = 'Loading / refresh pending';
+    } else if (selectedStation != null) {
+      final gwl = selectedStationReading?.latest?.gwl;
+      recentStationsValue = reportingStations == 1 && gwl != null
+          ? '${gwl.toStringAsFixed(2)} m'
+          : '—';
+      recentStationsSub = selectedStationReading?.latest?.rawTimestamp.isNotEmpty == true
+          ? '${selectedStation.station} (${selectedStationReading!.latest!.rawTimestamp})'
+          : 'Selected station latest observation';
     } else if (reportingStations != null) {
       recentStationsValue = reportingStations.toString();
       recentStationsSub = 'NWDP reporting stations';
@@ -187,6 +213,7 @@ class _PolicymakersDashboardViewState
                       _selectedState = val;
                       _selectedDistrict = null;
                       _selectedBlockCode = null;
+                      _selectedStationId = null;
                     });
                   },
                 ),
@@ -205,6 +232,7 @@ class _PolicymakersDashboardViewState
                       _selectedDistrict =
                           (val == null || val.isEmpty) ? null : val;
                       _selectedBlockCode = null;
+                      _selectedStationId = null;
                     });
                   },
                 ),
@@ -232,6 +260,16 @@ class _PolicymakersDashboardViewState
                           });
                         }
                       : (_) {},
+                ),
+                buildStationFilterField(
+                  stations: districtStations,
+                  selectedStationId: selectedStation?.id,
+                  selectedDistrict: effectiveDistrict,
+                  onChanged: (stationId) {
+                    setState(() {
+                      _selectedStationId = stationId;
+                    });
+                  },
                 ),
               ],
             ),

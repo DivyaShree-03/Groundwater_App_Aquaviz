@@ -39,13 +39,16 @@ class KeralaBlocksRepository {
 
       parsed.add(
         KeralaBlock(
-          code: (props['code'] ?? '').toString(),
-          block: (props['block'] ?? '').toString(),
+          code: (props['block_id'] ?? props['code'] ?? '').toString(),
+          block: (props['block_name'] ?? props['block'] ?? '').toString(),
           district: (props['district'] ?? '').toString(),
           category: (props['category'] ?? '').toString(),
           aquifer: (props['aquifer'] ?? '').toString(),
-          sy: (props['sy'] as num?)?.toDouble() ?? 0.0,
-          areaKm2: (props['area_km2'] as num?)?.toDouble() ?? 0.0,
+          sy: ((props['specific_yield'] ?? props['sy']) as num?)?.toDouble() ??
+              0.0,
+          areaKm2:
+              ((props['area_sq_km'] ?? props['area_km2']) as num?)?.toDouble() ??
+                  0.0,
           rings: rings,
         ),
       );

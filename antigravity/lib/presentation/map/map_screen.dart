@@ -15,6 +15,7 @@ import '../../core/utils/haptic_utils.dart';
 import '../../data/models/nwdp_models.dart';
 import '../../data/repositories/nwdp_providers.dart';
 import '../common/async_value_widget.dart';
+import '../stakeholders/stakeholder_providers.dart';
 // Hide the app's own MapController (map_controller.dart) so it does not
 // clash with flutter_map's MapController, which is the one this screen uses.
 import 'map_controller.dart' hide MapController;
@@ -70,6 +71,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
 
   // Filter State (null = show every station in India)
   String? _selectedState;
+  String? _selectedDistrict;
+  String? _selectedBlockCode;
+  String? _selectedStationId;
 
   // Block Volume State
   final LayerHitNotifier<_KeralaBlock> _blockHitNotifier = ValueNotifier(null);
@@ -194,6 +198,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final selectedStateStationsAsync = _selectedState != null
         ? ref.watch(nwdpMapStationsProvider(_selectedState))
         : null;
+    final selectedStateMetaAsync = _selectedState != null
+        ? ref.watch(nwdpStationsByStateProvider(_selectedState!))
+        : null;
     final storageAsync = _mode == _MapMode.blockVolume
         ? ref.watch(nwdpKeralaStorageChangeProvider(null))
         : null;
@@ -286,20 +293,62 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           final stationStates = stations.map((s) => s.state).where((s) => s.trim().isNotEmpty);
           final availableStates = <String>{...apiStates, ...stationStates}.toList()..sort();
 
-          final List<Station> visibleStations;
+          final stateMeta =
+              selectedStateMetaAsync?.valueOrNull ?? const <NwdpStation>[];
+          final availableDistricts = _selectedState == null
+              ? const <String>[]
+              : StakeholderAnalyticsHelper.districtsFromNwdp(
+                  state: _selectedState!,
+                  stations: stateMeta,
+                );
+          final effectiveDistrict = _selectedDistrict != null &&
+                  availableDistricts.contains(_selectedDistrict)
+              ? _selectedDistrict
+              : null;
+          final districtStations = _selectedState == null
+              ? const <NwdpStation>[]
+              : StakeholderAnalyticsHelper.stationsForDistrict(
+                  stateMeta,
+                  effectiveDistrict,
+                );
+          final selectedStationMeta = _selectedStationId != null &&
+                  districtStations.any((s) => s.id == _selectedStationId)
+              ? districtStations.firstWhere((s) => s.id == _selectedStationId)
+              : null;
+
+          final List<Station> baseStateStations;
           if (_selectedState == null) {
-            visibleStations = stations;
+            baseStateStations = stations;
           } else {
             final stateSpecific = selectedStateStationsAsync?.valueOrNull;
             if (stateSpecific != null && stateSpecific.isNotEmpty) {
-              visibleStations = stateSpecific;
+              baseStateStations = stateSpecific;
             } else {
-              visibleStations = stations
+              baseStateStations = stations
                   .where((s) =>
                       s.state.trim().toLowerCase() ==
                       _selectedState!.trim().toLowerCase())
                   .toList();
             }
+          }
+
+          final districtFiltered = effectiveDistrict == null
+              ? baseStateStations
+              : baseStateStations
+                  .where((s) =>
+                      StakeholderAnalyticsHelper.canonicalDistrictKey(s.district) ==
+                      StakeholderAnalyticsHelper.canonicalDistrictKey(
+                          effectiveDistrict))
+                  .toList();
+
+          final List<Station> visibleStations;
+          if (selectedStationMeta != null) {
+            final match = districtFiltered
+                .where((s) => s.id == selectedStationMeta.id)
+                .toList();
+            visibleStations = match;
+          } else {
+            visibleStations = districtFiltered;
           }
 
           return BreakpointBuilder(
@@ -418,7 +467,15 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                             if (_mode == _MapMode.stations) ...[
                               const SizedBox(height: 8),
                               ClipRect(
-                                  child: _buildStateFilter(availableStates)),
+                                child: _buildStationsFilterPanel(
+                                  availableStates: availableStates,
+                                  availableDistricts: availableDistricts,
+                                  effectiveDistrict: effectiveDistrict,
+                                  districtStations: districtStations,
+                                  selectedStationMeta: selectedStationMeta,
+                                  allStationsForBounds: districtFiltered,
+                                ),
+                              ),
                             ],
                             if (_mode == _MapMode.blockVolume &&
                                 (_blocksLoading ||
@@ -655,21 +712,26 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   // One tappable pin per station. The color still encodes the water-level
   // status, and tapping opens the same details sheet as before.
   Marker _buildStationMarker(Station station) {
+    final isHighlighted = _selectedStationId == station.id;
     return Marker(
       key: ValueKey(station.id),
       point: LatLng(station.latitude, station.longitude),
-      width: 36,
-      height: 36,
+      width: isHighlighted ? 48 : 36,
+      height: isHighlighted ? 48 : 36,
       // Pin tip sits on the station coordinates, not the icon center.
       alignment: Alignment.bottomCenter,
       child: GestureDetector(
         onTap: () => _showStationDetails(station),
         child: Icon(
           Icons.location_on,
-          size: 36,
+          size: isHighlighted ? 46 : 36,
           color: _getStatusColor(station.status),
-          shadows: const [
-            Shadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 2)),
+          shadows: [
+            Shadow(
+              color: isHighlighted ? Colors.black54 : Colors.black26,
+              blurRadius: isHighlighted ? 8 : 4,
+              offset: const Offset(0, 2),
+            ),
           ],
         ),
       ),
@@ -688,46 +750,180 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     );
   }
 
-  Widget _buildStateFilter(List<String> availableStates) {
+  Widget _buildStationsFilterPanel({
+    required List<String> availableStates,
+    required List<String> availableDistricts,
+    required String? effectiveDistrict,
+    required List<NwdpStation> districtStations,
+    required NwdpStation? selectedStationMeta,
+    required List<Station> allStationsForBounds,
+  }) {
     final textTheme = Theme.of(context).textTheme;
+    final isKerala = _selectedState?.toLowerCase() == 'kerala';
+    final keralaDistrictBlocks = isKerala
+        ? _blocks
+            .where((b) =>
+                effectiveDistrict == null ||
+                StakeholderAnalyticsHelper.canonicalDistrictKey(b.district) ==
+                    StakeholderAnalyticsHelper.canonicalDistrictKey(
+                        effectiveDistrict))
+            .toList()
+        : const <_KeralaBlock>[];
+
     return Card(
       color: Colors.white.withValues(alpha: 0.95),
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       elevation: 4,
       margin: EdgeInsets.zero,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        child: DropdownButtonHideUnderline(
-          child: DropdownButton<String>(
-            isExpanded: true,
-            hint: Text(
-              'Filter by State (optional)',
-              style: textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            DropdownButtonHideUnderline(
+              child: DropdownButton<String>(
+                isExpanded: true,
+                hint: Text(
+                  'Filter by State (optional)',
+                  style: textTheme.titleSmall
+                      ?.copyWith(fontWeight: FontWeight.w600),
+                ),
+                value: _selectedState,
+                icon: const Icon(Icons.arrow_drop_down_circle,
+                    color: Colors.blue),
+                items: [
+                  const DropdownMenuItem(
+                      value: null, child: Text('All of India (all stations)')),
+                  ...availableStates.map((state) => DropdownMenuItem(
+                        value: state,
+                        child: Text(state),
+                      )),
+                ],
+                onChanged: (val) {
+                  setState(() {
+                    _selectedState = val;
+                    _selectedDistrict = null;
+                    _selectedBlockCode = null;
+                    _selectedStationId = null;
+                  });
+                  if (val == null) {
+                    _mapController.move(_indiaCenter, _indiaZoom);
+                  } else {
+                    final stations =
+                        ref.read(mapControllerProvider).valueOrNull ?? [];
+                    _fitBounds(stations
+                        .where((s) =>
+                            s.state.trim().toLowerCase() ==
+                            val.trim().toLowerCase())
+                        .toList());
+                  }
+                },
+              ),
             ),
-            value: _selectedState,
-            icon: const Icon(Icons.arrow_drop_down_circle, color: Colors.blue),
-            items: [
-              const DropdownMenuItem(
-                  value: null, child: Text('All of India (all stations)')),
-              ...availableStates.map((state) => DropdownMenuItem(
-                    value: state,
-                    child: Text(state),
-                  )),
+            if (_selectedState != null) ...[
+              const Divider(height: 8),
+              DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+                  isExpanded: true,
+                  value: effectiveDistrict ?? '',
+                  items: [
+                    const DropdownMenuItem(
+                        value: '', child: Text('All Districts')),
+                    ...availableDistricts.map((d) => DropdownMenuItem(
+                          value: d,
+                          child: Text(d, overflow: TextOverflow.ellipsis),
+                        )),
+                  ],
+                  onChanged: (val) {
+                    final nextDistrict =
+                        (val == null || val.isEmpty) ? null : val;
+                    setState(() {
+                      _selectedDistrict = nextDistrict;
+                      _selectedBlockCode = null;
+                      _selectedStationId = null;
+                    });
+                    if (nextDistrict != null) {
+                      final distStations = allStationsForBounds
+                          .where((s) =>
+                              StakeholderAnalyticsHelper.canonicalDistrictKey(
+                                  s.district) ==
+                              StakeholderAnalyticsHelper.canonicalDistrictKey(
+                                  nextDistrict))
+                          .toList();
+                      _fitBounds(distStations);
+                    }
+                  },
+                ),
+              ),
+              if (isKerala) ...[
+                const Divider(height: 8),
+                DropdownButtonHideUnderline(
+                  child: DropdownButton<String>(
+                    isExpanded: true,
+                    value: _selectedBlockCode != null &&
+                            keralaDistrictBlocks
+                                .any((b) => b.code == _selectedBlockCode)
+                        ? _selectedBlockCode!
+                        : '',
+                    items: [
+                      const DropdownMenuItem(
+                          value: '', child: Text('All Blocks')),
+                      ...keralaDistrictBlocks.map((b) => DropdownMenuItem(
+                            value: b.code,
+                            child: Text(_toTitleCase(b.block),
+                                overflow: TextOverflow.ellipsis),
+                          )),
+                    ],
+                    onChanged: (val) {
+                      setState(() {
+                        _selectedBlockCode =
+                            (val == null || val.isEmpty) ? null : val;
+                      });
+                    },
+                  ),
+                ),
+              ],
+              const Divider(height: 8),
+              DropdownButtonHideUnderline(
+                child: DropdownButton<String>(
+                  isExpanded: true,
+                  value: selectedStationMeta?.id ?? '',
+                  items: [
+                    const DropdownMenuItem(
+                        value: '', child: Text('Station (Optional): All')),
+                    ...districtStations.map((s) => DropdownMenuItem(
+                          value: s.id,
+                          child: Text(
+                            s.station.isEmpty ? s.id : s.station,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        )),
+                  ],
+                  onChanged: (val) {
+                    final nextId = (val == null || val.isEmpty) ? null : val;
+                    setState(() {
+                      _selectedStationId = nextId;
+                    });
+                    if (nextId != null) {
+                      final st = districtStations.firstWhere(
+                        (s) => s.id == nextId,
+                      );
+                      if (st.latitude != null &&
+                          st.longitude != null &&
+                          _mapReady) {
+                        _mapController.move(
+                          LatLng(st.latitude!, st.longitude!),
+                          12.5,
+                        );
+                      }
+                    } else if (allStationsForBounds.isNotEmpty) {
+                      _fitBounds(allStationsForBounds);
+                    }
+                  },
+                ),
+              ),
             ],
-            onChanged: (val) {
-              setState(() {
-                _selectedState = val;
-              });
-              if (val == null) {
-                _mapController.move(_indiaCenter, _indiaZoom);
-              } else {
-                final stations =
-                    ref.read(mapControllerProvider).valueOrNull ?? [];
-                _fitBounds(
-                    stations.where((s) => s.state == val).toList());
-              }
-            },
-          ),
+          ],
         ),
       ),
     ).animate().slideY(begin: -1, end: 0, duration: 400.ms, curve: Curves.easeOut);

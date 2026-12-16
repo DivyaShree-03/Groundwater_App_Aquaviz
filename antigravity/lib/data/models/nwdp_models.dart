@@ -1,6 +1,6 @@
 import '../../domain/entities/station.dart';
 
-/// Safe numeric and timestamp parsing helpers for NWDP API responses.
+/// Safe numeric and timestamp parsing helpers for NWDP and Forecast API responses.
 double? parseNwdpDouble(dynamic value) {
   if (value == null) return null;
   if (value is num) {
@@ -39,6 +39,20 @@ String classifyGwlStatus(double? gwl) {
   if (absLevel > 20) return 'critical';
   if (absLevel > 10) return 'semi critical';
   return 'safe';
+}
+
+class NwdpApiException implements Exception {
+  const NwdpApiException({
+    this.statusCode,
+    required this.message,
+  });
+
+  final int? statusCode;
+  final String message;
+
+  @override
+  String toString() =>
+      statusCode != null ? 'HTTP $statusCode: $message' : message;
 }
 
 class NwdpStatesResponse {
@@ -404,6 +418,144 @@ class NwdpStatus {
     return NwdpStatus(
       source: (json['source'] ?? 'NWDP').toString(),
       cache: parsed,
+    );
+  }
+}
+
+class ForecastActualPoint {
+  const ForecastActualPoint({
+    required this.rawDate,
+    this.date,
+    required this.gwl,
+    required this.readingsCount,
+  });
+
+  final String rawDate;
+  final DateTime? date;
+  final double gwl;
+  final int readingsCount;
+
+  static ForecastActualPoint? fromJsonOrNull(Map<String, dynamic> json) {
+    final gwl = parseNwdpDouble(json['gwl']);
+    if (gwl == null) return null;
+    final rawDate = (json['date'] ?? '').toString().trim();
+    return ForecastActualPoint(
+      rawDate: rawDate,
+      date: parseNwdpTimestamp(rawDate),
+      gwl: gwl,
+      readingsCount: parseNwdpInt(json['readings_count']),
+    );
+  }
+}
+
+class ForecastLatestObservation {
+  const ForecastLatestObservation({
+    required this.rawTimestamp,
+    this.timestamp,
+    required this.groundwaterLevelM,
+  });
+
+  final String rawTimestamp;
+  final DateTime? timestamp;
+  final double groundwaterLevelM;
+
+  factory ForecastLatestObservation.fromJson(Map<String, dynamic> json) {
+    final rawTs = (json['timestamp'] ?? '').toString().trim();
+    final level = parseNwdpDouble(json['groundwater_level_m']);
+    if (level == null) {
+      throw const FormatException('Missing latest_observation.groundwater_level_m');
+    }
+    return ForecastLatestObservation(
+      rawTimestamp: rawTs,
+      timestamp: parseNwdpTimestamp(rawTs),
+      groundwaterLevelM: level,
+    );
+  }
+}
+
+class PersistenceForecastDetail {
+  const PersistenceForecastDetail({
+    required this.forecastHorizonDays,
+    required this.predictedGroundwaterLevelM,
+    required this.method,
+    required this.description,
+    required this.rawForecastTimestamp,
+    this.forecastTimestamp,
+  });
+
+  final int forecastHorizonDays;
+  final double predictedGroundwaterLevelM;
+  final String method;
+  final String description;
+  final String rawForecastTimestamp;
+  final DateTime? forecastTimestamp;
+
+  factory PersistenceForecastDetail.fromJson(Map<String, dynamic> json) {
+    final predicted = parseNwdpDouble(json['predicted_groundwater_level_m']);
+    if (predicted == null) {
+      throw const FormatException('Missing forecast.predicted_groundwater_level_m');
+    }
+    final rawTs = (json['forecast_timestamp'] ?? '').toString().trim();
+    return PersistenceForecastDetail(
+      forecastHorizonDays:
+          parseNwdpInt(json['forecast_horizon_days'], fallback: 7),
+      predictedGroundwaterLevelM: predicted,
+      method: (json['method'] ?? 'persistence').toString().trim(),
+      description: (json['description'] ?? '').toString().trim(),
+      rawForecastTimestamp: rawTs,
+      forecastTimestamp: parseNwdpTimestamp(rawTs),
+    );
+  }
+}
+
+class SevenDayForecastResponse {
+  const SevenDayForecastResponse({
+    required this.source,
+    required this.stationId,
+    required this.stationName,
+    required this.district,
+    required this.state,
+    required this.forecastType,
+    required this.actualData,
+    required this.latestObservation,
+    required this.forecast,
+  });
+
+  final String source;
+  final String stationId;
+  final String stationName;
+  final String district;
+  final String state;
+  final String forecastType;
+  final List<ForecastActualPoint> actualData;
+  final ForecastLatestObservation latestObservation;
+  final PersistenceForecastDetail forecast;
+
+  factory SevenDayForecastResponse.fromJson(Map<String, dynamic> json) {
+    final rawActual = json['actual_data'] as List<dynamic>? ?? const [];
+    final actualData = rawActual
+        .whereType<Map<String, dynamic>>()
+        .map(ForecastActualPoint.fromJsonOrNull)
+        .whereType<ForecastActualPoint>()
+        .toList();
+
+    final latestMap = json['latest_observation'];
+    final forecastMap = json['forecast'];
+    if (latestMap is! Map<String, dynamic> ||
+        forecastMap is! Map<String, dynamic>) {
+      throw const FormatException('Incomplete 7-day forecast payload');
+    }
+
+    return SevenDayForecastResponse(
+      source: (json['source'] ?? 'NWDP').toString().trim(),
+      stationId: (json['station_id'] ?? '').toString().trim(),
+      stationName: (json['station_name'] ?? '').toString().trim(),
+      district: (json['district'] ?? '').toString().trim(),
+      state: (json['state'] ?? '').toString().trim(),
+      forecastType: (json['forecast_type'] ?? '7_day').toString().trim(),
+      actualData: actualData,
+      latestObservation: ForecastLatestObservation.fromJson(latestMap),
+      forecast: PersistenceForecastDetail.fromJson(forecastMap),
     );
   }
 }

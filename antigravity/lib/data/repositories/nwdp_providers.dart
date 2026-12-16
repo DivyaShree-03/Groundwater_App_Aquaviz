@@ -120,3 +120,21 @@ final nwdpMapStationsProvider =
   }
   return stations;
 });
+
+typedef ForecastStationQuery = ({
+  String stateName,
+  String district,
+  String stationName,
+});
+
+/// Reads the 7-day groundwater persistence forecast and historical daily
+/// `actual_data` from `GET /api/v1/forecast/stations/7-day`.
+final sevenDayForecastProvider =
+    FutureProvider.family<SevenDayForecastResponse, ForecastStationQuery>(
+        (ref, query) async {
+  return ref.watch(nwdpRemoteDataSourceProvider).fetchSevenDayForecast(
+        stateName: query.stateName,
+        district: query.district,
+        stationName: query.stationName,
+      );
+});

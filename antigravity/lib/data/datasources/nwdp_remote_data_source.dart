@@ -105,4 +105,39 @@ class NwdpRemoteDataSource {
     }
     throw Exception('Unexpected /api/v1/nwdp/status response format');
   }
+
+  Future<SevenDayForecastResponse> fetchSevenDayForecast({
+    required String stateName,
+    required String district,
+    required String stationName,
+  }) async {
+    try {
+      final response = await _dio.get<dynamic>(
+        '/api/v1/forecast/stations/7-day',
+        queryParameters: {
+          'state_name': stateName.trim(),
+          'district': district.trim(),
+          'station_name': stationName.trim(),
+        },
+      );
+      final data = response.data;
+      if (response.statusCode == 200 && data is Map<String, dynamic>) {
+        return SevenDayForecastResponse.fromJson(data);
+      }
+      throw NwdpApiException(
+        statusCode: response.statusCode,
+        message: 'Unexpected /api/v1/forecast/stations/7-day response format',
+      );
+    } on DioException catch (e) {
+      final statusCode = e.response?.statusCode;
+      final body = e.response?.data;
+      String message = 'Forecast request failed';
+      if (body is Map<String, dynamic> && body['detail'] != null) {
+        message = body['detail'].toString();
+      } else if (e.message != null && e.message!.trim().isNotEmpty) {
+        message = e.message!.trim();
+      }
+      throw NwdpApiException(statusCode: statusCode, message: message);
+    }
+  }
 }

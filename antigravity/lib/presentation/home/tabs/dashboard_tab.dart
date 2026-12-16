@@ -36,6 +36,7 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
   String _selectedState = 'Kerala';
   String? _selectedDistrict;
   String? _selectedBlockCode;
+  String? _selectedStationId;
 
   static const LatLng _indiaCenter = LatLng(20.5937, 78.9629);
 
@@ -90,14 +91,30 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
 
     final readingsBundle = readingsStateAsync.valueOrNull;
     final allReadings = readingsBundle?.readings ?? const <NwdpReading>[];
-    final matchingReadings = StakeholderAnalyticsHelper.filterReadingsByDistrict(
+    final districtReadings = StakeholderAnalyticsHelper.filterReadingsByDistrict(
       allReadings,
       effectiveDistrict,
     );
-    final matchingMeta = StakeholderAnalyticsHelper.filterNwdpStationsByDistrict(
+    final districtStationsMeta =
+        StakeholderAnalyticsHelper.stationsForDistrict(
       stationsMeta,
       effectiveDistrict,
     );
+    final NwdpStation? selectedStation = _selectedStationId != null &&
+            districtStationsMeta.any((s) => s.id == _selectedStationId)
+        ? districtStationsMeta.firstWhere((s) => s.id == _selectedStationId)
+        : null;
+    final NwdpReading? selectedStationReading =
+        StakeholderAnalyticsHelper.readingForStation(
+      districtReadings,
+      selectedStation,
+    );
+    final matchingReadings = selectedStation != null
+        ? (selectedStationReading != null
+            ? [selectedStationReading]
+            : const <NwdpReading>[])
+        : districtReadings;
+
     final summary = summaryAsync.valueOrNull;
     final isRefreshPending = readingsBundle?.isRefreshPending ?? false;
     final hasApiError = readingsStateAsync.hasError && summaryAsync.hasError;
@@ -106,17 +123,23 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
         .map((r) => r.toStationOrNull())
         .whereType<Station>()
         .toList();
-    final visibleMapStations = readingMapStations.isNotEmpty
-        ? readingMapStations
-        : (effectiveDistrict == null
-            ? mapStations
-            : mapStations
-                .where((s) =>
-                    s.state.trim().toLowerCase() ==
-                        effectiveState.toLowerCase() &&
-                    s.district.trim().toLowerCase() ==
-                        effectiveDistrict.toLowerCase())
-                .toList());
+    final List<Station> visibleMapStations;
+    if (selectedStation != null) {
+      visibleMapStations = readingMapStations;
+    } else if (readingMapStations.isNotEmpty) {
+      visibleMapStations = readingMapStations;
+    } else {
+      visibleMapStations = effectiveDistrict == null
+          ? mapStations
+          : mapStations
+              .where((s) =>
+                  s.state.trim().toLowerCase() ==
+                      effectiveState.toLowerCase() &&
+                  StakeholderAnalyticsHelper.canonicalDistrictKey(s.district) ==
+                      StakeholderAnalyticsHelper.canonicalDistrictKey(
+                          effectiveDistrict))
+              .toList();
+    }
 
     final theme = Theme.of(context);
 
@@ -141,26 +164,33 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
               _buildWelcomeBanner(context),
               const SizedBox(height: AppTheme.spacingM),
 
-              // 2. State / District / Block Filters + Clear filters
+              // 2. State / District / Block / Station (Optional) Filters + Clear filters
               _buildFilterSection(
                 context,
                 states: states,
                 effectiveState: effectiveState,
+                isKerala: isKerala,
                 districts: districts,
                 effectiveDistrict: effectiveDistrict,
                 districtBlocks: districtBlocks,
                 effectiveBlock: effectiveBlock,
+                districtStations: districtStationsMeta,
+                selectedStation: selectedStation,
               ),
               const SizedBox(height: AppTheme.spacingM),
 
               // 3. 4 KPI Summary Cards
               _buildKpiRow(
                 context,
-                statesCount: states.length,
+                effectiveState: effectiveState,
+                effectiveDistrict: effectiveDistrict,
+                selectedStation: selectedStation,
                 districtsCount: districts.length,
                 summary: summary,
                 matchingReadings: matchingReadings,
-                matchingMetaCount: matchingMeta.length,
+                matchingMetaCount: selectedStation != null
+                    ? 1
+                    : districtStationsMeta.length,
                 isLoading: readingsStateAsync.isLoading || summaryAsync.isLoading,
                 hasError: hasApiError,
                 isRefreshPending: isRefreshPending,
@@ -174,15 +204,19 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
                     context,
                     theme: theme,
                     sizeClass: sizeClass,
-                    stations: visibleMapStations.isNotEmpty
+                    stations: selectedStation != null
                         ? visibleMapStations
-                        : mapStations,
+                        : (visibleMapStations.isNotEmpty
+                            ? visibleMapStations
+                            : mapStations),
                   );
                   final attentionCard = _buildAttentionCard(
                     context,
-                    summary: summary,
+                    summary: selectedStation != null ? null : summary,
                     matchingReadings: matchingReadings,
-                    matchingMetaCount: matchingMeta.length,
+                    matchingMetaCount: selectedStation != null
+                        ? 1
+                        : districtStationsMeta.length,
                     filteredBlocks: filteredBlocks,
                     hasBlockDataset: isKerala,
                     isRefreshPending: isRefreshPending,
@@ -289,10 +323,13 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
     BuildContext context, {
     required List<String> states,
     required String effectiveState,
+    required bool isKerala,
     required List<String> districts,
     required String? effectiveDistrict,
     required List<KeralaBlock> districtBlocks,
     required KeralaBlock? effectiveBlock,
+    required List<NwdpStation> districtStations,
+    required NwdpStation? selectedStation,
   }) {
     final filterFields = [
       FilterFieldSpec(
@@ -307,6 +344,7 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
             _selectedState = val;
             _selectedDistrict = null;
             _selectedBlockCode = null;
+            _selectedStationId = null;
           });
         },
       ),
@@ -322,22 +360,39 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
           setState(() {
             _selectedDistrict = (val == null || val.isEmpty) ? null : val;
             _selectedBlockCode = null;
+            _selectedStationId = null;
           });
         },
       ),
       FilterFieldSpec(
         label: 'Block',
         value: effectiveBlock?.code ?? '',
-        hint: 'All Blocks',
+        hint: isKerala ? 'All Blocks' : 'Kerala only',
         items: [
-          const FilterDropdownItem(value: '', label: 'All Blocks'),
+          FilterDropdownItem(
+            value: '',
+            label: isKerala ? 'All Blocks' : 'Kerala blocks only',
+          ),
           ...districtBlocks.map(
             (b) => FilterDropdownItem(value: b.code, label: b.displayName),
           ),
         ],
-        onChanged: (val) {
+        onChanged: isKerala
+            ? (val) {
+                setState(() {
+                  _selectedBlockCode =
+                      (val == null || val.isEmpty) ? null : val;
+                });
+              }
+            : (_) {},
+      ),
+      buildStationFilterField(
+        stations: districtStations,
+        selectedStationId: selectedStation?.id,
+        selectedDistrict: effectiveDistrict,
+        onChanged: (stationId) {
           setState(() {
-            _selectedBlockCode = (val == null || val.isEmpty) ? null : val;
+            _selectedStationId = stationId;
           });
         },
       ),
@@ -348,12 +403,13 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
         _selectedState = 'Kerala';
         _selectedDistrict = null;
         _selectedBlockCode = null;
+        _selectedStationId = null;
       });
     }
 
     return BreakpointBuilder(
       builder: (context, sizeClass) {
-        if (sizeClass.isCompact) {
+        if (!sizeClass.isExpandedOrLarger) {
           return Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -371,31 +427,20 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
           );
         }
 
-        return CustomCard(
-          padding: const EdgeInsets.all(AppTheme.spacingM),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.end,
-            children: [
-              Expanded(
-                child: StakeholderFilterBar(fields: filterFields),
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            StakeholderFilterBar(fields: filterFields),
+            const SizedBox(height: AppTheme.spacingS),
+            Align(
+              alignment: Alignment.centerRight,
+              child: OutlinedButton.icon(
+                onPressed: clearFilters,
+                icon: const Icon(Icons.refresh, size: 18),
+                label: const Text('Clear filters'),
               ),
-              const SizedBox(width: AppTheme.spacingM),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 2),
-                child: OutlinedButton.icon(
-                  onPressed: clearFilters,
-                  style: OutlinedButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 16,
-                    ),
-                  ),
-                  icon: const Icon(Icons.refresh, size: 18),
-                  label: const Text('Clear filters'),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         );
       },
     );
@@ -403,7 +448,9 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
 
   Widget _buildKpiRow(
     BuildContext context, {
-    required int statesCount,
+    required String effectiveState,
+    required String? effectiveDistrict,
+    required NwdpStation? selectedStation,
     required int districtsCount,
     required NwdpSummary? summary,
     required List<NwdpReading> matchingReadings,
@@ -413,8 +460,10 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
     required bool isRefreshPending,
   }) {
     final now = DateTime.now();
-    final bool isStateScope = matchingMetaCount == 0 ||
-        (summary != null && matchingMetaCount == summary.totalStations);
+    final bool isStateScope = selectedStation == null &&
+        effectiveDistrict == null &&
+        (matchingMetaCount == 0 ||
+            (summary != null && matchingMetaCount == summary.totalStations));
     final int? reportingStations = isStateScope && summary != null
         ? summary.stationsWithReadings
         : (!isLoading && !hasError
@@ -446,6 +495,22 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
       resolvedTime = 'Loading';
     }
 
+    final String coverageValue;
+    final String coverageSub;
+    if (selectedStation != null) {
+      coverageValue = selectedStation.station.isEmpty
+          ? selectedStation.id
+          : selectedStation.station;
+      coverageSub =
+          '${StakeholderAnalyticsHelper.toTitleCase(selectedStation.district)}, $effectiveState';
+    } else if (effectiveDistrict != null) {
+      coverageValue = '1 District';
+      coverageSub = '$effectiveDistrict, $effectiveState';
+    } else {
+      coverageValue = districtsCount > 0 ? '$districtsCount Districts' : '—';
+      coverageSub = '$effectiveState state';
+    }
+
     final kpis = [
       StakeholderKpiCard(
         label: 'REPORTING STATIONS',
@@ -460,16 +525,16 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
             ? 'Backend/API unavailable'
             : (isRefreshPending
                 ? 'Loading / refresh pending'
-                : 'NWDP reporting cycle'),
+                : (selectedStation != null
+                    ? 'Selected station telemetry'
+                    : 'NWDP reporting cycle')),
         icon: Icons.sensors,
         accentColor: Theme.of(context).colorScheme.primary,
       ),
       StakeholderKpiCard(
         label: 'GEOGRAPHIC COVERAGE',
-        value: statesCount > 0 ? '$statesCount States' : '—',
-        subtitle: districtsCount > 0
-            ? '$districtsCount Districts'
-            : 'Loading districts',
+        value: coverageValue,
+        subtitle: coverageSub,
         icon: Icons.location_on_outlined,
         accentColor: AppTheme.normalColor,
       ),

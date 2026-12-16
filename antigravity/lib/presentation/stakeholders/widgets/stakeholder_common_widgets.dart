@@ -7,8 +7,10 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/layout/content_frame.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../../data/models/nwdp_models.dart';
 import '../../common/widgets/custom_card.dart';
 import '../stakeholder_models.dart';
+import '../stakeholder_providers.dart';
 
 /// Top header banner shared by all four stakeholder dashboards.
 class StakeholderHeaderBanner extends StatelessWidget {
@@ -132,6 +134,50 @@ class FilterFieldSpec {
   final String? hint;
 }
 
+/// Builds the shared `Station (Optional)` dropdown specification reused across
+/// Dashboard, Live Data, Map, Stakeholder views, and Analytics.
+FilterFieldSpec buildStationFilterField({
+  required List<NwdpStation> stations,
+  required String? selectedStationId,
+  required String? selectedDistrict,
+  required ValueChanged<String?> onChanged,
+}) {
+  final hasDistrict = selectedDistrict != null && selectedDistrict.isNotEmpty;
+  final nameCounts = <String, int>{};
+  for (final s in stations) {
+    final key = s.station.trim().toLowerCase();
+    nameCounts[key] = (nameCounts[key] ?? 0) + 1;
+  }
+
+  return FilterFieldSpec(
+    label: 'Station (Optional)',
+    value: selectedStationId != null &&
+            stations.any((s) => s.id == selectedStationId)
+        ? selectedStationId
+        : '',
+    hint: 'All Stations',
+    items: [
+      const FilterDropdownItem(value: '', label: 'All Stations'),
+      ...stations.map((s) {
+        final baseName = s.station.isEmpty ? s.id : s.station;
+        final isDuplicate =
+            (nameCounts[s.station.trim().toLowerCase()] ?? 0) > 1;
+        final suffix = isDuplicate
+            ? ' (${s.id})'
+            : (!hasDistrict && s.district.trim().isNotEmpty
+                ? ' (${StakeholderAnalyticsHelper.toTitleCase(s.district)})'
+                : '');
+        return FilterDropdownItem(
+          value: s.id,
+          label: '$baseName$suffix',
+        );
+      }),
+    ],
+    onChanged: (val) =>
+        onChanged((val == null || val.isEmpty) ? null : val),
+  );
+}
+
 /// Responsive State / District / Block-or-Station filter bar.
 /// Stacks compactly on mobile and arranges horizontally on tablet/web.
 class StakeholderFilterBar extends StatelessWidget {
@@ -155,6 +201,28 @@ class StakeholderFilterBar extends StatelessWidget {
                 for (int i = 0; i < fields.length; i++) ...[
                   if (i > 0) const SizedBox(height: AppTheme.spacingS),
                   _buildField(context, fields[i]),
+                ],
+              ],
+            );
+          }
+
+          if (!sizeClass.isExpandedOrLarger && fields.length > 3) {
+            return Column(
+              children: [
+                for (int i = 0; i < fields.length; i += 2) ...[
+                  if (i > 0) const SizedBox(height: AppTheme.spacingS),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(child: _buildField(context, fields[i])),
+                      const SizedBox(width: AppTheme.spacingM),
+                      Expanded(
+                        child: i + 1 < fields.length
+                            ? _buildField(context, fields[i + 1])
+                            : const SizedBox.shrink(),
+                      ),
+                    ],
+                  ),
                 ],
               ],
             );

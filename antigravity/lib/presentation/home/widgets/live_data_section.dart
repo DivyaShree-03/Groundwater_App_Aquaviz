@@ -25,6 +25,7 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
   String _selectedState = 'Kerala';
   String? _selectedDistrict;
   String? _selectedBlockCode;
+  String? _selectedStationId;
 
   @override
   Widget build(BuildContext context) {
@@ -69,15 +70,29 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
 
     final readingsBundle = readingsStateAsync.valueOrNull;
     final allReadings = readingsBundle?.readings ?? const <NwdpReading>[];
-    final matchingReadings = StakeholderAnalyticsHelper.filterReadingsByDistrict(
+    final districtReadings = StakeholderAnalyticsHelper.filterReadingsByDistrict(
       allReadings,
       effectiveDistrict,
     );
-    final matchingMetaCount =
-        StakeholderAnalyticsHelper.filterNwdpStationsByDistrict(
+    final districtStations = StakeholderAnalyticsHelper.stationsForDistrict(
       stationsMeta,
       effectiveDistrict,
-    ).length;
+    );
+    final NwdpStation? selectedStation = _selectedStationId != null &&
+            districtStations.any((s) => s.id == _selectedStationId)
+        ? districtStations.firstWhere((s) => s.id == _selectedStationId)
+        : null;
+    final NwdpReading? selectedStationReading =
+        StakeholderAnalyticsHelper.readingForStation(
+      districtReadings,
+      selectedStation,
+    );
+    final matchingReadings = selectedStation != null
+        ? (selectedStationReading != null
+            ? [selectedStationReading]
+            : const <NwdpReading>[])
+        : districtReadings;
+    final matchingMetaCount = selectedStation != null ? 1 : districtStations.length;
 
     final summary = summaryAsync.valueOrNull;
     final bool hasApiError =
@@ -86,12 +101,18 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
         readingsStateAsync.isLoading || summaryAsync.isLoading;
     final bool isRefreshPending = readingsBundle?.isRefreshPending ?? false;
 
-    // Average Groundwater Level:
-    // - State scope uses /summary/{state}.average
-    // - District scope computes mean of filtered latest.gwl values
-    final double? avgGwl = effectiveDistrict == null
-        ? summary?.average
-        : StakeholderAnalyticsHelper.meanLatestGwl(matchingReadings);
+    // Groundwater Level:
+    // - Specific station -> selected station's latest.gwl
+    // - District scope -> mean of filtered latest.gwl values
+    // - State scope -> /summary/{state}.average
+    final double? avgGwl;
+    if (selectedStation != null) {
+      avgGwl = selectedStationReading?.latest?.gwl;
+    } else if (effectiveDistrict != null) {
+      avgGwl = StakeholderAnalyticsHelper.meanLatestGwl(matchingReadings);
+    } else {
+      avgGwl = summary?.average;
+    }
 
     final String waterLevelValue;
     if (isLoading && avgGwl == null) {
@@ -103,11 +124,12 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
     }
 
     // Reporting Stations:
-    // - State scope uses /summary/{state}.stations_with_readings & total_stations
-    // - District scope counts filtered readings with valid latest.gwl vs metadata
     final int? reportingCount;
     final int? totalStationsCount;
-    if (effectiveDistrict == null && summary != null) {
+    if (selectedStation != null && readingsBundle != null) {
+      reportingCount = selectedStationReading?.latest?.gwl != null ? 1 : 0;
+      totalStationsCount = 1;
+    } else if (effectiveDistrict == null && summary != null) {
       reportingCount = summary.stationsWithReadings;
       totalStationsCount = summary.totalStations;
     } else if (readingsBundle != null) {
@@ -169,7 +191,7 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // State / District / Block Dropdowns
+        // State / District / Block / Station (Optional) Dropdowns
         StakeholderFilterBar(
           fields: [
             FilterFieldSpec(
@@ -184,6 +206,7 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
                   _selectedState = val;
                   _selectedDistrict = null;
                   _selectedBlockCode = null;
+                  _selectedStationId = null;
                 });
               },
             ),
@@ -200,6 +223,7 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
                   _selectedDistrict =
                       (val == null || val.isEmpty) ? null : val;
                   _selectedBlockCode = null;
+                  _selectedStationId = null;
                 });
               },
             ),
@@ -232,6 +256,16 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
                     }
                   : (_) {},
             ),
+            buildStationFilterField(
+              stations: districtStations,
+              selectedStationId: selectedStation?.id,
+              selectedDistrict: effectiveDistrict,
+              onChanged: (stationId) {
+                setState(() {
+                  _selectedStationId = stationId;
+                });
+              },
+            ),
           ],
         ),
         const SizedBox(height: AppTheme.spacingM),
@@ -259,14 +293,18 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
           builder: (context, sizeClass) {
             final kpis = [
               StakeholderKpiCard(
-                label: 'Average Groundwater Level',
+                label: selectedStation != null
+                    ? 'Latest Groundwater Level'
+                    : 'Average Groundwater Level',
                 value: waterLevelValue,
                 subtitle: avgGwl != null
-                    ? (effectiveBlock != null
-                        ? '${effectiveDistrict ?? effectiveState} mean (${effectiveBlock.displayName}: ${effectiveBlock.normalizedCategory})'
-                        : effectiveDistrict != null
-                            ? '$effectiveDistrict district mean'
-                            : '$effectiveState state summary mean')
+                    ? (selectedStation != null
+                        ? '${selectedStation.station.isEmpty ? selectedStation.id : selectedStation.station} (${StakeholderAnalyticsHelper.toTitleCase(selectedStation.district)})'
+                        : effectiveBlock != null
+                            ? '${effectiveDistrict ?? effectiveState} mean (${effectiveBlock.displayName}: ${effectiveBlock.normalizedCategory})'
+                            : effectiveDistrict != null
+                                ? '$effectiveDistrict district mean'
+                                : '$effectiveState state summary mean')
                     : (isRefreshPending
                         ? 'Refresh pending'
                         : 'Data unavailable'),
@@ -328,6 +366,8 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
                   : '—',
               isAvailable: hasObservations,
               isRefreshPending: isRefreshPending,
+              selectedStation: selectedStation,
+              selectedReading: selectedStationReading,
             );
             final rechargeCard = _buildRechargeCard(context);
 
@@ -374,9 +414,20 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
     required String stationCount,
     required bool isAvailable,
     required bool isRefreshPending,
+    NwdpStation? selectedStation,
+    NwdpReading? selectedReading,
   }) {
     final theme = Theme.of(context);
     final primary = theme.colorScheme.primary;
+    final prev = selectedReading?.previous;
+    final delta = selectedReading?.changeVsPrevious;
+    final prevValueText = prev?.gwl != null ? '${prev!.gwl!.toStringAsFixed(2)} m bgl' : '—';
+    final prevSub = prev?.rawTimestamp.isNotEmpty == true
+        ? 'Observed ${prev!.rawTimestamp}'
+        : 'Previous observation unavailable';
+    final deltaText = delta != null
+        ? '${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)} m'
+        : '—';
 
     return CustomCard(
       padding: EdgeInsets.zero,
@@ -434,7 +485,9 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
               children: [
                 ReadableText(
                   child: Text(
-                    'Observed NWDP groundwater indicators for the selected state or district.',
+                    selectedStation != null
+                        ? 'Observed NWDP groundwater indicators for ${selectedStation.station.isEmpty ? selectedStation.id : selectedStation.station}.'
+                        : 'Observed NWDP groundwater indicators for the selected state or district.',
                     style: theme.textTheme.bodySmall,
                   ),
                 ),
@@ -442,12 +495,42 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
                 _IndicatorRow(
                   icon: Icons.waves,
                   iconColor: primary,
-                  title: 'Average Groundwater Level',
-                  subtitle: 'Mean depth to water level (below ground level)',
+                  title: selectedStation != null
+                      ? 'Latest Groundwater Level'
+                      : 'Average Groundwater Level',
+                  subtitle: selectedStation != null
+                      ? (selectedReading?.latest?.rawTimestamp.isNotEmpty == true
+                          ? 'Latest Observation: ${selectedReading!.latest!.rawTimestamp}'
+                          : 'Latest station reading (below ground level)')
+                      : 'Mean depth to water level (below ground level)',
                   valueText: waterLevelValue,
                   badgeText: isAvailable ? 'Observed' : 'Unavailable',
                   badgeColor: isAvailable ? AppTheme.normalColor : Colors.grey,
                 ),
+                if (selectedStation != null) ...[
+                  const Divider(height: 18),
+                  _IndicatorRow(
+                    icon: Icons.history,
+                    iconColor: theme.colorScheme.secondary,
+                    title: 'Previous Observation',
+                    subtitle: prevSub,
+                    valueText: prevValueText,
+                    badgeText: prev?.gwl != null ? 'Previous' : 'Unavailable',
+                    badgeColor: prev?.gwl != null
+                        ? theme.colorScheme.secondary
+                        : Colors.grey,
+                  ),
+                  const Divider(height: 18),
+                  _IndicatorRow(
+                    icon: Icons.compare_arrows,
+                    iconColor: AppTheme.normalColor,
+                    title: 'Change vs previous reading',
+                    subtitle: 'Latest minus previous groundwater level',
+                    valueText: deltaText,
+                    badgeText: delta != null ? 'Calculated' : 'Unavailable',
+                    badgeColor: delta != null ? primary : Colors.grey,
+                  ),
+                ],
                 const Divider(height: 18),
                 _IndicatorRow(
                   icon: Icons.sensors,

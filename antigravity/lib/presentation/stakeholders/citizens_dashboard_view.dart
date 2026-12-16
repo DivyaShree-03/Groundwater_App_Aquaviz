@@ -29,6 +29,7 @@ class _CitizensDashboardViewState
   String _selectedState = 'Kerala';
   String? _selectedDistrict;
   String? _selectedBlockCode;
+  String? _selectedStationId;
 
   @override
   Widget build(BuildContext context) {
@@ -45,6 +46,8 @@ class _CitizensDashboardViewState
 
     final stationsMetaAsync =
         ref.watch(nwdpStationsByStateProvider(effectiveState));
+    final readingsStateAsync =
+        ref.watch(nwdpStateReadingsWithStatusProvider(effectiveState));
     final stationsMeta = stationsMetaAsync.valueOrNull ?? const <NwdpStation>[];
 
     final districts = StakeholderAnalyticsHelper.districtsFromNwdp(
@@ -67,6 +70,21 @@ class _CitizensDashboardViewState
             districtBlocks.any((b) => b.code == _selectedBlockCode)
         ? districtBlocks.firstWhere((b) => b.code == _selectedBlockCode)
         : null;
+
+    final districtStations = StakeholderAnalyticsHelper.stationsForDistrict(
+      stationsMeta,
+      effectiveDistrict,
+    );
+    final NwdpStation? selectedStation = _selectedStationId != null &&
+            districtStations.any((s) => s.id == _selectedStationId)
+        ? districtStations.firstWhere((s) => s.id == _selectedStationId)
+        : null;
+    final allReadings =
+        readingsStateAsync.valueOrNull?.readings ?? const <NwdpReading>[];
+    final selectedStationReading = StakeholderAnalyticsHelper.readingForStation(
+      allReadings,
+      selectedStation,
+    );
 
     final AsyncValue<NwdpStorageChangeResponse>? storageAsync = isKerala
         ? ref.watch(
@@ -197,6 +215,7 @@ class _CitizensDashboardViewState
                       _selectedState = val;
                       _selectedDistrict = null;
                       _selectedBlockCode = null;
+                      _selectedStationId = null;
                     });
                   },
                 ),
@@ -215,6 +234,7 @@ class _CitizensDashboardViewState
                       _selectedDistrict =
                           (val == null || val.isEmpty) ? null : val;
                       _selectedBlockCode = null;
+                      _selectedStationId = null;
                     });
                   },
                 ),
@@ -243,6 +263,16 @@ class _CitizensDashboardViewState
                         }
                       : (_) {},
                 ),
+                buildStationFilterField(
+                  stations: districtStations,
+                  selectedStationId: selectedStation?.id,
+                  selectedDistrict: effectiveDistrict,
+                  onChanged: (stationId) {
+                    setState(() {
+                      _selectedStationId = stationId;
+                    });
+                  },
+                ),
               ],
             ),
             const SizedBox(height: AppTheme.spacingM),
@@ -261,6 +291,25 @@ class _CitizensDashboardViewState
                     (label: 'Water-Level Change', value: waterLevelChangeText),
                     (label: 'Monitoring Stations', value: monitoringStationsText),
                     (label: 'Latest Observation', value: latestObservationText),
+                    if (selectedStation != null) ...[
+                      (
+                        label: 'Station Latest GWL',
+                        value: selectedStationReading?.latest?.gwl != null
+                            ? '${selectedStationReading!.latest!.gwl!.toStringAsFixed(2)} m'
+                            : '—',
+                      ),
+                      (
+                        label: 'Station Latest Obs.',
+                        value: selectedStationReading?.latest?.timestamp != null
+                            ? DateFormat('dd MMM yyyy, HH:mm')
+                                .format(selectedStationReading!.latest!.timestamp!)
+                            : (selectedStationReading?.latest?.rawTimestamp
+                                        .isNotEmpty ==
+                                    true
+                                ? selectedStationReading!.latest!.rawTimestamp
+                                : '—'),
+                      ),
+                    ],
                   ],
                 );
                 final calculatorsCard = _buildCalculatorsCard(context);

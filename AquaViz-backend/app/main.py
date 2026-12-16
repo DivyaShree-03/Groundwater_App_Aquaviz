@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes.nwdp import router as nwdp_router
+from app.api.routes.forecast import router as forecast_router
 
 from app.services.nwdp_scheduler import nwdp_scheduler
 @asynccontextmanager
@@ -68,3 +69,5 @@ async def health():
 
 # NWDP endpoints
 app.include_router(nwdp_router)
+# Groundwater forecast endpoints
+app.include_router(forecast_router)
