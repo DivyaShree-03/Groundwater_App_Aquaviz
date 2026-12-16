@@ -1,0 +1,70 @@
+
+from contextlib import asynccontextmanager
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+from app.api.routes.nwdp import router as nwdp_router
+
+from app.services.nwdp_scheduler import nwdp_scheduler
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    """
+    Manage AquaViz application startup and shutdown.
+    """
+
+    # STARTUP
+    print("Starting AquaViz backend...")
+
+    # Start NWDP background scheduler.
+    # Initial country-wide refresh runs automatically.
+    nwdp_scheduler.start()
+
+    print("NWDP scheduler started.")
+
+    yield
+
+    # SHUTDOWN
+    print("Shutting down AquaViz backend...")
+
+    await nwdp_scheduler.stop()
+
+    print("NWDP scheduler stopped.")
+
+
+app = FastAPI(
+    title="AquaViz API",
+    description="Groundwater Monitoring and Resource Evaluation",
+    version="1.0.0",
+    lifespan=lifespan,
+)
+
+# Local development CORS for Flutter Web running on port 5173.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+    ],
+    allow_credentials=False,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.get("/")
+async def root():
+    return {
+        "application": "AquaViz",
+        "status": "running",
+    }
+
+
+@app.get("/health")
+async def health():
+    return {
+        "status": "healthy",
+    }
+
+
+# NWDP endpoints
+app.include_router(nwdp_router)

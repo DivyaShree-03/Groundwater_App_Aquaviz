@@ -5,8 +5,9 @@ import 'package:intl/intl.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_frame.dart';
 import '../../core/theme/app_theme.dart';
-import '../../data/datasources/groundwater_remote_data_source.dart';
 import '../../data/datasources/kerala_blocks_data_source.dart';
+import '../../data/models/nwdp_models.dart';
+import '../../data/repositories/nwdp_providers.dart';
 import '../../domain/entities/kerala_block.dart';
 import '../common/widgets/custom_card.dart';
 import 'stakeholder_models.dart';
@@ -28,24 +29,28 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
 
   @override
   Widget build(BuildContext context) {
+    final statesAsync = ref.watch(nwdpStatesProvider);
     final blocksAsync = ref.watch(keralaBlocksProvider);
-    final stationsAsync = ref.watch(liveStationsProvider);
 
     final blocks = blocksAsync.valueOrNull ?? const <KeralaBlock>[];
-    final liveStations = stationsAsync.valueOrNull ??
-        const LiveStationsResult(stations: [], isAvailable: false);
+    final states =
+        StakeholderAnalyticsHelper.statesFromNwdp(statesAsync.valueOrNull);
+    final effectiveState = states.contains(_selectedState)
+        ? _selectedState
+        : (states.isNotEmpty ? states.first : 'Kerala');
+    final isKerala = effectiveState.toLowerCase() == 'kerala';
 
-    final states = StakeholderAnalyticsHelper.availableStates(
-      keralaBlocks: blocks,
-      liveStations: liveStations,
-    );
-    final effectiveState =
-        states.contains(_selectedState) ? _selectedState : (states.isNotEmpty ? states.first : 'Kerala');
+    final stationsMetaAsync =
+        ref.watch(nwdpStationsByStateProvider(effectiveState));
+    final readingsStateAsync =
+        ref.watch(nwdpStateReadingsWithStatusProvider(effectiveState));
+    final summaryAsync = ref.watch(nwdpSummaryByStateProvider(effectiveState));
 
-    final districts = StakeholderAnalyticsHelper.districtsForState(
+    final stationsMeta = stationsMetaAsync.valueOrNull ?? const <NwdpStation>[];
+    final districts = StakeholderAnalyticsHelper.districtsFromNwdp(
       state: effectiveState,
+      stations: stationsMeta,
       keralaBlocks: blocks,
-      liveStations: liveStations,
     );
     final effectiveDistrict =
         _selectedDistrict != null && districts.contains(_selectedDistrict)
@@ -57,17 +62,39 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
       district: effectiveDistrict,
       keralaBlocks: blocks,
     );
-    final effectiveBlock = _selectedBlockCode != null &&
+    final effectiveBlock = isKerala &&
+            _selectedBlockCode != null &&
             districtBlocks.any((b) => b.code == _selectedBlockCode)
         ? districtBlocks.firstWhere((b) => b.code == _selectedBlockCode)
         : null;
 
-    final matchingStations = StakeholderAnalyticsHelper.filterStations(
-      state: effectiveState,
-      district: effectiveDistrict,
-      liveStations: liveStations,
-    );
+    final AsyncValue<NwdpStorageChangeResponse>? storageAsync = isKerala
+        ? ref.watch(
+            nwdpKeralaStorageChangeProvider(
+              effectiveDistrict?.toUpperCase(),
+            ),
+          )
+        : null;
 
+    final readingsBundle = readingsStateAsync.valueOrNull;
+    final allReadings = readingsBundle?.readings ?? const <NwdpReading>[];
+    final matchingReadings = StakeholderAnalyticsHelper.filterReadingsByDistrict(
+      allReadings,
+      effectiveDistrict,
+    );
+    final summary = summaryAsync.valueOrNull;
+    final storageResp = storageAsync?.valueOrNull;
+    final isRefreshPending = readingsBundle?.isRefreshPending ?? false;
+
+    final NwdpStorageBlock? matchedStorageBlock =
+        (effectiveBlock != null && storageResp != null)
+            ? StakeholderAnalyticsHelper.findStorageForBlock(
+                storageResp.data,
+                effectiveBlock,
+              )
+            : null;
+
+    // CGWB assessment classification (static GeoJSON for Kerala)
     final String statusLabel;
     if (effectiveBlock != null) {
       statusLabel = effectiveBlock.normalizedCategory;
@@ -84,25 +111,175 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
       statusLabel = '—';
     }
 
-    final String levelValue;
-    final String lastUpdatedLabel;
-    if (liveStations.isAvailable && matchingStations.isNotEmpty) {
-      final avg = matchingStations
-              .map((s) => s.latestWaterLevel)
-              .reduce((a, b) => a + b) /
-          matchingStations.length;
-      levelValue = '${avg.toStringAsFixed(2)} m';
-      final latestDate = matchingStations
-          .map((s) => s.lastUpdatedAt)
-          .reduce((a, b) => a.isAfter(b) ? a : b);
-      lastUpdatedLabel = DateFormat('dd MMM yyyy').format(latestDate);
+    // Latest Groundwater Level:
+    // - State scope -> summary.average
+    // - District scope -> mean of filtered latest.gwl
+    // - Block scope -> exact latest_gwl only if backend provides it, else '—'
+    final double? latestGwl;
+    final String gwlScopeHint;
+    if (effectiveBlock != null) {
+      latestGwl = matchedStorageBlock?.latestGwl;
+      gwlScopeHint = latestGwl != null
+          ? 'Block latest groundwater level'
+          : 'Block-specific GWL unavailable';
+    } else if (effectiveDistrict != null) {
+      latestGwl = StakeholderAnalyticsHelper.meanLatestGwl(matchingReadings);
+      gwlScopeHint = '$effectiveDistrict district mean (below ground level)';
     } else {
-      levelValue = '— m';
-      lastUpdatedLabel = '—';
+      latestGwl = summary?.average;
+      gwlScopeHint = '$effectiveState state summary mean (below ground level)';
     }
 
-    final String stationCountValue =
-        liveStations.isAvailable ? matchingStations.length.toString() : '—';
+    final String levelValue;
+    if ((readingsStateAsync.isLoading || summaryAsync.isLoading) &&
+        latestGwl == null &&
+        effectiveBlock == null) {
+      levelValue = 'Loading...';
+    } else if (latestGwl != null) {
+      levelValue = '${latestGwl.toStringAsFixed(2)} m';
+    } else {
+      levelValue = '— m';
+    }
+
+    // Storage Change & Water-Level Change (Kerala-only)
+    final String storageValue;
+    final String storageSubtitle;
+    final String levelChangeValue;
+    final String levelChangeSubtitle;
+    final String stationCountValue;
+    final String stationCountSubtitle;
+    final DateTime? lastUpdatedDate;
+
+    if (!isKerala) {
+      storageValue = '— m³';
+      storageSubtitle =
+          'Storage-change data currently available for Kerala only.';
+      levelChangeValue = '—';
+      levelChangeSubtitle =
+          'Storage-change data currently available for Kerala only.';
+      final count = effectiveDistrict == null
+          ? summary?.stationsWithReadings
+          : matchingReadings.where((r) => r.latest?.gwl != null).length;
+      stationCountValue = readingsStateAsync.isLoading && count == null
+          ? '...'
+          : (count != null ? count.toString() : '—');
+      stationCountSubtitle = readingsStateAsync.hasError
+          ? 'Backend/API unavailable'
+          : (isRefreshPending
+              ? 'Loading / refresh pending'
+              : 'Reporting stations in selection');
+      lastUpdatedDate =
+          StakeholderAnalyticsHelper.maxLatestTimestamp(matchingReadings);
+    } else if (storageAsync!.isLoading && storageResp == null) {
+      storageValue = 'Loading...';
+      storageSubtitle = 'Fetching Kerala storage-change data';
+      levelChangeValue = 'Loading...';
+      levelChangeSubtitle = 'Fetching water-level change';
+      stationCountValue = '...';
+      stationCountSubtitle = 'Loading monitoring stations';
+      lastUpdatedDate =
+          StakeholderAnalyticsHelper.maxLatestTimestamp(matchingReadings);
+    } else if (storageAsync.hasError) {
+      storageValue = '— m³';
+      storageSubtitle = 'Backend/API unavailable';
+      levelChangeValue = '—';
+      levelChangeSubtitle = 'Backend/API unavailable';
+      stationCountValue = '—';
+      stationCountSubtitle = 'Backend/API unavailable';
+      lastUpdatedDate =
+          StakeholderAnalyticsHelper.maxLatestTimestamp(matchingReadings);
+    } else {
+      final blocksInScope = storageResp?.data ?? const <NwdpStorageBlock>[];
+      if (effectiveBlock != null) {
+        final rawStorage = matchedStorageBlock?.changeInStorageM3;
+        final rawDeltaH = matchedStorageBlock?.meanLevelChangeM;
+        storageValue = rawStorage != null
+            ? StakeholderAnalyticsHelper.formatStorageMcm(rawStorage)
+            : '— m³';
+        storageSubtitle = rawStorage != null
+            ? 'Change in storage (${effectiveBlock.displayName})'
+            : (isRefreshPending
+                ? 'Loading / refresh pending'
+                : 'No calculation available');
+        levelChangeValue = rawDeltaH != null
+            ? '${rawDeltaH > 0 ? '+' : ''}${rawDeltaH.toStringAsFixed(2)} m'
+            : '—';
+        levelChangeSubtitle = rawDeltaH != null
+            ? 'Mean level change across paired stations'
+            : 'No calculation available';
+        stationCountValue = matchedStorageBlock != null
+            ? matchedStorageBlock.stationCount.toString()
+            : '—';
+        stationCountSubtitle = matchedStorageBlock != null
+            ? 'Stations included in block calculation'
+            : 'Block not mapped in storage output';
+        lastUpdatedDate = matchedStorageBlock?.latestObservation ??
+            StakeholderAnalyticsHelper.maxLatestTimestamp(matchingReadings);
+      } else {
+        final validStorageBlocks = blocksInScope
+            .where((b) => b.changeInStorageM3 != null)
+            .toList();
+        if (validStorageBlocks.isNotEmpty) {
+          final totalM3 = validStorageBlocks
+              .map((b) => b.changeInStorageM3!)
+              .reduce((a, b) => a + b);
+          storageValue = StakeholderAnalyticsHelper.formatStorageMcm(totalM3);
+          storageSubtitle =
+              'Across ${validStorageBlocks.length} calculated block(s)';
+        } else {
+          storageValue = '— m³';
+          storageSubtitle = isRefreshPending
+              ? 'Loading / refresh pending'
+              : 'No calculation available';
+        }
+
+        final validDeltaBlocks = blocksInScope
+            .where((b) => b.meanLevelChangeM != null)
+            .toList();
+        if (validDeltaBlocks.isNotEmpty) {
+          final meanDelta = validDeltaBlocks
+                  .map((b) => b.meanLevelChangeM!)
+                  .reduce((a, b) => a + b) /
+              validDeltaBlocks.length;
+          levelChangeValue =
+              '${meanDelta > 0 ? '+' : ''}${meanDelta.toStringAsFixed(2)} m';
+          levelChangeSubtitle =
+              'Mean Water-Level Change (${validDeltaBlocks.length} blocks)';
+        } else {
+          levelChangeValue = '—';
+          levelChangeSubtitle = 'No calculation available';
+        }
+
+        if (blocksInScope.isNotEmpty) {
+          final sumStations = blocksInScope
+              .map((b) => b.stationCount)
+              .reduce((a, b) => a + b);
+          stationCountValue = sumStations.toString();
+          stationCountSubtitle = 'Mapped monitoring stations in scope';
+        } else {
+          final count = effectiveDistrict == null
+              ? summary?.stationsWithReadings
+              : matchingReadings.where((r) => r.latest?.gwl != null).length;
+          stationCountValue = count != null ? count.toString() : '—';
+          stationCountSubtitle = isRefreshPending
+              ? 'Loading / refresh pending'
+              : 'Reporting stations in scope';
+        }
+
+        DateTime? newestObs;
+        for (final b in blocksInScope) {
+          final obs = b.latestObservation;
+          if (obs == null) continue;
+          if (newestObs == null || obs.isAfter(newestObs)) newestObs = obs;
+        }
+        lastUpdatedDate = newestObs ??
+            StakeholderAnalyticsHelper.maxLatestTimestamp(matchingReadings);
+      }
+    }
+
+    final String lastUpdatedLabel = lastUpdatedDate != null
+        ? DateFormat('dd MMM yyyy, HH:mm').format(lastUpdatedDate)
+        : (isRefreshPending ? 'Refresh pending' : '—');
 
     return SingleChildScrollView(
       child: ContentFrame.wide(
@@ -115,7 +292,7 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
                 FilterFieldSpec(
                   label: 'State',
                   value: effectiveState,
-                  items: (states.isEmpty ? ['Kerala'] : states)
+                  items: states
                       .map((s) => FilterDropdownItem(value: s, label: s))
                       .toList(),
                   onChanged: (val) {
@@ -148,9 +325,12 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
                 FilterFieldSpec(
                   label: 'Block',
                   value: effectiveBlock?.code ?? '',
-                  hint: 'All Blocks',
+                  hint: isKerala ? 'All Blocks' : 'Kerala only',
                   items: [
-                    const FilterDropdownItem(value: '', label: 'All Blocks'),
+                    FilterDropdownItem(
+                      value: '',
+                      label: isKerala ? 'All Blocks' : 'Kerala blocks only',
+                    ),
                     ...districtBlocks.map(
                       (b) => FilterDropdownItem(
                         value: b.code,
@@ -158,24 +338,44 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
                       ),
                     ),
                   ],
-                  onChanged: (val) {
-                    setState(() {
-                      _selectedBlockCode =
-                          (val == null || val.isEmpty) ? null : val;
-                    });
-                  },
+                  onChanged: isKerala
+                      ? (val) {
+                          setState(() {
+                            _selectedBlockCode =
+                                (val == null || val.isEmpty) ? null : val;
+                          });
+                        }
+                      : (_) {},
                 ),
               ],
             ),
+            if (!isKerala) ...[
+              const SizedBox(height: AppTheme.spacingS),
+              const DataUnavailableNotice(
+                icon: Icons.info_outline,
+                title: 'Kerala-only storage-change module',
+                message:
+                    'Storage-change data currently available for Kerala only.',
+              ),
+            ] else if (isRefreshPending && (storageResp?.data.isEmpty ?? true)) ...[
+              const SizedBox(height: AppTheme.spacingS),
+              const DataUnavailableNotice(
+                icon: Icons.hourglass_top_rounded,
+                title: 'Loading / refresh pending',
+                message:
+                    'Backend NWDP refresh for Kerala is pending; block storage figures will populate once telemetry finishes refreshing.',
+              ),
+            ],
             const SizedBox(height: AppTheme.spacingM),
 
-            // Status gauge + Latest Level + Storage Change + Stations
+            // Status gauge + Latest Level + Storage Change + Water-Level Change + Stations
             BreakpointBuilder(
               builder: (context, sizeClass) {
                 final gaugeCard = _buildGaugeLevelCard(
                   context,
                   statusLabel: statusLabel,
                   levelValue: levelValue,
+                  gwlScopeHint: gwlScopeHint,
                   lastUpdatedLabel: lastUpdatedLabel,
                   blockContext: effectiveBlock != null
                       ? '${effectiveBlock.displayName} Block (${effectiveBlock.displayDistrict})'
@@ -183,19 +383,24 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
                 );
                 final storageCard = StakeholderKpiCard(
                   label: 'Storage Change',
-                  value: '— m³',
-                  subtitle:
-                      'Calculated volume change unavailable (no live Δh series)',
+                  value: storageValue,
+                  subtitle: storageSubtitle,
                   icon: Icons.layers_outlined,
                   accentColor: StakeholderRole.farmers.accentColor,
+                  tintBackground: true,
+                );
+                final deltaCard = StakeholderKpiCard(
+                  label: 'Water-Level Change',
+                  value: levelChangeValue,
+                  subtitle: levelChangeSubtitle,
+                  icon: Icons.swap_vert_rounded,
+                  accentColor: Theme.of(context).colorScheme.primary,
                   tintBackground: true,
                 );
                 final stationsCard = StakeholderKpiCard(
                   label: 'Monitoring Stations',
                   value: stationCountValue,
-                  subtitle: liveStations.isAvailable
-                      ? 'Active stations in selection'
-                      : 'Live telemetry service offline',
+                  subtitle: stationCountSubtitle,
                   icon: Icons.sensors,
                   accentColor: StakeholderRole.farmers.accentColor,
                   tintBackground: true,
@@ -210,28 +415,36 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
                         children: [
                           Expanded(child: storageCard),
                           const SizedBox(width: AppTheme.spacingS),
-                          Expanded(child: stationsCard),
+                          Expanded(child: deltaCard),
                         ],
                       ),
+                      const SizedBox(height: AppTheme.spacingS),
+                      stationsCard,
                     ],
                   );
                 }
 
-                return Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                return Column(
                   children: [
-                    Expanded(flex: 3, child: gaugeCard),
-                    const SizedBox(width: AppTheme.spacingM),
-                    Expanded(
-                      flex: 2,
-                      child: Column(
-                        children: [
-                          storageCard,
-                          const SizedBox(height: AppTheme.spacingM),
-                          stationsCard,
-                        ],
-                      ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(flex: 3, child: gaugeCard),
+                        const SizedBox(width: AppTheme.spacingM),
+                        Expanded(
+                          flex: 2,
+                          child: Column(
+                            children: [
+                              storageCard,
+                              const SizedBox(height: AppTheme.spacingM),
+                              deltaCard,
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
+                    const SizedBox(height: AppTheme.spacingM),
+                    stationsCard,
                   ],
                 );
               },
@@ -351,6 +564,7 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
     BuildContext context, {
     required String statusLabel,
     required String levelValue,
+    required String gwlScopeHint,
     required String lastUpdatedLabel,
     required String blockContext,
   }) {
@@ -393,7 +607,7 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
                   ),
                 ),
                 Text(
-                  'below ground level',
+                  gwlScopeHint,
                   style: theme.textTheme.bodySmall,
                 ),
                 const SizedBox(height: 8),

@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.pytest_cache/
+# Local Kerala source files (not required in GitHub)
+Kerala_Blocks_Aquifer_SY.zip
+kerala_blocks.geojson
+# Temporary processing files
+temp_kerala_blocks/
+kerala_station_block_mapping.csv

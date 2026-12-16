@@ -1,0 +1,356 @@
+{
+    "state": "Manipur",
+    "station_candidate_count": 10,
+    "stations": [
+        {
+            "station_id": "NWDP_MAN_7C03631718C1",
+            "station_name": "Bishnupur (WRD Office)",
+            "state": "Manipur",
+            "metadata": {
+                "station_name": "Bishnupur (WRD Office)",
+                "agency": "Manipur",
+                "state": "Manipur",
+                "district": "BISHNUPUR",
+                "latitude": "24.63500000",
+                "longitude": "93.76416667",
+                "tehsil": "BISHNUPUR",
+                "block": "BISHNUPUR",
+                "village": "Maibam",
+                "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+            },
+            "resource_ids": [
+                "5312af76-218f-4730-bdce-512fdf14a521"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bishnupur (WRD Office)",
+                    "agency": "Manipur",
+                    "state": "Manipur",
+                    "district": "BISHNUPUR",
+                    "latitude": "24.63500000",
+                    "longitude": "93.76416667",
+                    "tehsil": "BISHNUPUR",
+                    "block": "BISHNUPUR",
+                    "village": "Maibam",
+                    "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MAN_2EA873FC4C1B",
+            "station_name": "Dolaithabi (WRD Office)",
+            "state": "Manipur",
+            "metadata": {
+                "station_name": "Dolaithabi (WRD Office)",
+                "agency": "Manipur",
+                "state": "Manipur",
+                "district": "IMPHAL EAST",
+                "latitude": "25.00805556",
+                "longitude": "94.02694444",
+                "tehsil": "IMPHAL EAST",
+                "block": "IMPHAL WEST I",
+                "village": "Imphal",
+                "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+            },
+            "resource_ids": [
+                "5312af76-218f-4730-bdce-512fdf14a521"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dolaithabi (WRD Office)",
+                    "agency": "Manipur",
+                    "state": "Manipur",
+                    "district": "IMPHAL EAST",
+                    "latitude": "25.00805556",
+                    "longitude": "94.02694444",
+                    "tehsil": "IMPHAL EAST",
+                    "block": "IMPHAL WEST I",
+                    "village": "Imphal",
+                    "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MAN_5D5ECAFA9AD3",
+            "station_name": "Heinoupok(CGWB)",
+            "state": "Manipur",
+            "metadata": {
+                "station_name": "Heinoupok(CGWB)",
+                "agency": "Manipur",
+                "state": "Manipur",
+                "district": "IMPHAL EAST",
+                "latitude": "24.79111111",
+                "longitude": "93.90055556",
+                "tehsil": "IMPHAL EAST",
+                "block": "IMPHAL WEST I",
+                "village": "Imphal",
+                "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+            },
+            "resource_ids": [
+                "5312af76-218f-4730-bdce-512fdf14a521"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Heinoupok(CGWB)",
+                    "agency": "Manipur",
+                    "state": "Manipur",
+                    "district": "IMPHAL EAST",
+                    "latitude": "24.79111111",
+                    "longitude": "93.90055556",
+                    "tehsil": "IMPHAL EAST",
+                    "block": "IMPHAL WEST I",
+                    "village": "Imphal",
+                    "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MAN_734AD1B124D9",
+            "station_name": "Keirak (WRD Office)",
+            "state": "Manipur",
+            "metadata": {
+                "station_name": "Keirak (WRD Office)",
+                "agency": "Manipur",
+                "state": "Manipur",
+                "district": "THOUBAL",
+                "latitude": "24.51055556",
+                "longitude": "93.96027778",
+                "tehsil": "KAKCHING",
+                "block": "KAKCHING",
+                "village": "Kakching",
+                "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+            },
+            "resource_ids": [
+                "5312af76-218f-4730-bdce-512fdf14a521"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Keirak (WRD Office)",
+                    "agency": "Manipur",
+                    "state": "Manipur",
+                    "district": "THOUBAL",
+                    "latitude": "24.51055556",
+                    "longitude": "93.96027778",
+                    "tehsil": "KAKCHING",
+                    "block": "KAKCHING",
+                    "village": "Kakching",
+                    "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MAN_B357E2F32E5F",
+            "station_name": "Khongbal Tangkhul Village",
+            "state": "Manipur",
+            "metadata": {
+                "station_name": "Khongbal Tangkhul Village",
+                "agency": "Manipur",
+                "state": "Manipur",
+                "district": "SENAPATI",
+                "latitude": "24.95916667",
+                "longitude": "94.06027778",
+                "tehsil": "KANGPOKPI",
+                "block": "KANGPOKPI",
+                "village": null,
+                "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+            },
+            "resource_ids": [
+                "5312af76-218f-4730-bdce-512fdf14a521"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Khongbal Tangkhul Village",
+                    "agency": "Manipur",
+                    "state": "Manipur",
+                    "district": "SENAPATI",
+                    "latitude": "24.95916667",
+                    "longitude": "94.06027778",
+                    "tehsil": "KANGPOKPI",
+                    "block": "KANGPOKPI",
+                    "village": null,
+                    "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MAN_9C7E4F310629",
+            "station_name": "Lamphel (WRD Office)",
+            "state": "Manipur",
+            "metadata": {
+                "station_name": "Lamphel (WRD Office)",
+                "agency": "Manipur",
+                "state": "Manipur",
+                "district": "IMPHAL EAST",
+                "latitude": "24.48583333",
+                "longitude": "93.54388889",
+                "tehsil": "IMPHAL EAST",
+                "block": "IMPHAL WEST I",
+                "village": "Imphal",
+                "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+            },
+            "resource_ids": [
+                "5312af76-218f-4730-bdce-512fdf14a521"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Lamphel (WRD Office)",
+                    "agency": "Manipur",
+                    "state": "Manipur",
+                    "district": "IMPHAL EAST",
+                    "latitude": "24.48583333",
+                    "longitude": "93.54388889",
+                    "tehsil": "IMPHAL EAST",
+                    "block": "IMPHAL WEST I",
+                    "village": "Imphal",
+                    "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MAN_EFFC4892A650",
+            "station_name": "Manipur University(CGWB)",
+            "state": "Manipur",
+            "metadata": {
+                "station_name": "Manipur University(CGWB)",
+                "agency": "Manipur",
+                "state": "Manipur",
+                "district": "IMPHAL EAST",
+                "latitude": "24.75416667",
+                "longitude": "93.92694444",
+                "tehsil": "IMPHAL EAST",
+                "block": "IMPHAL WEST I",
+                "village": "Imphal",
+                "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+            },
+            "resource_ids": [
+                "5312af76-218f-4730-bdce-512fdf14a521"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Manipur University(CGWB)",
+                    "agency": "Manipur",
+                    "state": "Manipur",
+                    "district": "IMPHAL EAST",
+                    "latitude": "24.75416667",
+                    "longitude": "93.92694444",
+                    "tehsil": "IMPHAL EAST",
+                    "block": "IMPHAL WEST I",
+                    "village": "Imphal",
+                    "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MAN_23EFC136F3EA",
+            "station_name": "Ningthoukhong (LLI Project WRD Office)",
+            "state": "Manipur",
+            "metadata": {
+                "station_name": "Ningthoukhong (LLI Project WRD Office)",
+                "agency": "Manipur",
+                "state": "Manipur",
+                "district": "BISHNUPUR",
+                "latitude": "24.34555556",
+                "longitude": "93.45277778",
+                "tehsil": "BISHNUPUR",
+                "block": "BISHNUPUR",
+                "village": "Maibam",
+                "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+            },
+            "resource_ids": [
+                "5312af76-218f-4730-bdce-512fdf14a521"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Ningthoukhong (LLI Project WRD Office)",
+                    "agency": "Manipur",
+                    "state": "Manipur",
+                    "district": "BISHNUPUR",
+                    "latitude": "24.34555556",
+                    "longitude": "93.45277778",
+                    "tehsil": "BISHNUPUR",
+                    "block": "BISHNUPUR",
+                    "village": "Maibam",
+                    "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MAN_4BF2C9AED406",
+            "station_name": "Shamurou (CGWB)",
+            "state": "Manipur",
+            "metadata": {
+                "station_name": "Shamurou (CGWB)",
+                "agency": "Manipur",
+                "state": "Manipur",
+                "district": "IMPHAL EAST",
+                "latitude": "24.69555556",
+                "longitude": "93.90666667",
+                "tehsil": "IMPHAL EAST",
+                "block": "IMPHAL WEST I",
+                "village": "Imphal",
+                "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+            },
+            "resource_ids": [
+                "5312af76-218f-4730-bdce-512fdf14a521"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Shamurou (CGWB)",
+                    "agency": "Manipur",
+                    "state": "Manipur",
+                    "district": "IMPHAL EAST",
+                    "latitude": "24.69555556",
+                    "longitude": "93.90666667",
+                    "tehsil": "IMPHAL EAST",
+                    "block": "IMPHAL WEST I",
+                    "village": "Imphal",
+                    "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MAN_4FC3A229891B",
+            "station_name": "Thoubal (WRD Office)",
+            "state": "Manipur",
+            "metadata": {
+                "station_name": "Thoubal (WRD Office)",
+                "agency": "Manipur",
+                "state": "Manipur",
+                "district": "THOUBAL",
+                "latitude": "24.62888889",
+                "longitude": "94.01194444",
+                "tehsil": "THOUBAL",
+                "block": "THOUBAL",
+                "village": "Wangbol",
+                "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+            },
+            "resource_ids": [
+                "5312af76-218f-4730-bdce-512fdf14a521"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Thoubal (WRD Office)",
+                    "agency": "Manipur",
+                    "state": "Manipur",
+                    "district": "THOUBAL",
+                    "latitude": "24.62888889",
+                    "longitude": "94.01194444",
+                    "tehsil": "THOUBAL",
+                    "block": "THOUBAL",
+                    "village": "Wangbol",
+                    "resource_id": "5312af76-218f-4730-bdce-512fdf14a521"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        }
+    ]
+}

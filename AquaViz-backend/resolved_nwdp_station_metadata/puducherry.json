@@ -1,0 +1,893 @@
+{
+    "state": "Puducherry",
+    "station_candidate_count": 25,
+    "stations": [
+        {
+            "station_id": "NWDP_PUD_52A7B4E5E4F6",
+            "station_name": "Abishegapakkam Ariyankuppam",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "Abishegapakkam Ariyankuppam",
+                "agency": "Puducherry",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.86152500",
+                "longitude": "79.78081667",
+                "tehsil": "Puducherry",
+                "block": "Manaveli",
+                "village": "ABISHEKAPAKKAM(M.W)",
+                "resource_id": "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+            },
+            "resource_ids": [
+                "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Abishegapakkam Ariyankuppam",
+                    "agency": "Puducherry",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.86152500",
+                    "longitude": "79.78081667",
+                    "tehsil": "Puducherry",
+                    "block": "Manaveli",
+                    "village": "ABISHEKAPAKKAM(M.W)",
+                    "resource_id": "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_0875310AE1D2",
+            "station_name": "Bahour Bahour",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "Bahour Bahour",
+                "agency": "Puducherry",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.80585833",
+                "longitude": "79.74838889",
+                "tehsil": "Bahour",
+                "block": "Bahour",
+                "village": "Bahour",
+                "resource_id": "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+            },
+            "resource_ids": [
+                "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bahour Bahour",
+                    "agency": "Puducherry",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.80585833",
+                    "longitude": "79.74838889",
+                    "tehsil": "Bahour",
+                    "block": "Bahour",
+                    "village": "Bahour",
+                    "resource_id": "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_7FBB90C604AB",
+            "station_name": "Embalam Nettapakkam",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "Embalam Nettapakkam",
+                "agency": "Puducherry",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.86638889",
+                "longitude": "79.72859444",
+                "tehsil": "Bahour",
+                "block": "Nettapakkam",
+                "village": "EMBALAM",
+                "resource_id": "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+            },
+            "resource_ids": [
+                "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Embalam Nettapakkam",
+                    "agency": "Puducherry",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.86638889",
+                    "longitude": "79.72859444",
+                    "tehsil": "Bahour",
+                    "block": "Nettapakkam",
+                    "village": "EMBALAM",
+                    "resource_id": "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_7DE878B88628",
+            "station_name": "KARAI KOVILPATHU",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "KARAI KOVILPATHU",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Karaikal",
+                "latitude": "10.98242000",
+                "longitude": "79.82070000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "KARAI KOVILPATHU",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Karaikal",
+                    "latitude": "10.98242000",
+                    "longitude": "79.82070000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_7BB3E0712E36",
+            "station_name": "KARUVADUKUPPAM_1",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "KARUVADUKUPPAM_1",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.97230400",
+                "longitude": "79.81321200",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "KARUVADUKUPPAM_1",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.97230400",
+                    "longitude": "79.81321200",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_51E18C3DD99C",
+            "station_name": "KARUVADUKUPPAM_2",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "KARUVADUKUPPAM_2",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.97230400",
+                "longitude": "79.81321200",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "KARUVADUKUPPAM_2",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.97230400",
+                    "longitude": "79.81321200",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_79E291D1DD49",
+            "station_name": "Kunichampattu Mannadipet",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "Kunichampattu Mannadipet",
+                "agency": "Puducherry",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "12.00456389",
+                "longitude": "79.62940833",
+                "tehsil": "Villiyanur",
+                "block": "Mannadipet",
+                "village": "Kunichampet",
+                "resource_id": "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+            },
+            "resource_ids": [
+                "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kunichampattu Mannadipet",
+                    "agency": "Puducherry",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "12.00456389",
+                    "longitude": "79.62940833",
+                    "tehsil": "Villiyanur",
+                    "block": "Mannadipet",
+                    "village": "Kunichampet",
+                    "resource_id": "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_D24320149D3B",
+            "station_name": "MANAMEDU_1",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "MANAMEDU_1",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.80883400",
+                "longitude": "79.68706000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "MANAMEDU_1",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.80883400",
+                    "longitude": "79.68706000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_6D0958188705",
+            "station_name": "MANAMEDU_2",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "MANAMEDU_2",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.80883400",
+                "longitude": "79.68706000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "MANAMEDU_2",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.80883400",
+                    "longitude": "79.68706000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_AB8F4A36C890",
+            "station_name": "Manapattu EW_1",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "Manapattu EW_1",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.79920000",
+                "longitude": "79.77470000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Manapattu EW_1",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.79920000",
+                    "longitude": "79.77470000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_1EC850F51AE8",
+            "station_name": "Manapattu OW_1",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "Manapattu OW_1",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.79920000",
+                "longitude": "79.77470000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Manapattu OW_1",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.79920000",
+                    "longitude": "79.77470000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_D6EB82130A8C",
+            "station_name": "Mangalam1_1",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "Mangalam1_1",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.92560000",
+                "longitude": "79.73610000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mangalam1_1",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.92560000",
+                    "longitude": "79.73610000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_F12D0D04957A",
+            "station_name": "Mangalam2_1",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "Mangalam2_1",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.89220000",
+                "longitude": "79.73610000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mangalam2_1",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.89220000",
+                    "longitude": "79.73610000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_D5A29B5D1F50",
+            "station_name": "Mangalam3_1",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "Mangalam3_1",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.89220000",
+                "longitude": "79.73610000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mangalam3_1",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.89220000",
+                    "longitude": "79.73610000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_EAC803D00133",
+            "station_name": "Mangalam4_1",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "Mangalam4_1",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.89220000",
+                "longitude": "79.73610000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mangalam4_1",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.89220000",
+                    "longitude": "79.73610000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_B27123520D26",
+            "station_name": "Mangalam5_1",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "Mangalam5_1",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.89220000",
+                "longitude": "79.73610000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mangalam5_1",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.89220000",
+                    "longitude": "79.73610000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_10C77C74543F",
+            "station_name": "Mettupalayam Olugaret",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "Mettupalayam Olugaret",
+                "agency": "Puducherry",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.94776667",
+                "longitude": "79.78753611",
+                "tehsil": "Olugaret",
+                "block": "Olugaret",
+                "village": "Mettupalayam",
+                "resource_id": "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+            },
+            "resource_ids": [
+                "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mettupalayam Olugaret",
+                    "agency": "Puducherry",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.94776667",
+                    "longitude": "79.78753611",
+                    "tehsil": "Olugaret",
+                    "block": "Olugaret",
+                    "village": "Mettupalayam",
+                    "resource_id": "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_36994D01F3D1",
+            "station_name": "Nonankuppam Ariyankuppam",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "Nonankuppam Ariyankuppam",
+                "agency": "Puducherry",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.88631111",
+                "longitude": "79.80073056",
+                "tehsil": "Puducherry",
+                "block": "Ariyankuppam",
+                "village": "Nonankuppam",
+                "resource_id": "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+            },
+            "resource_ids": [
+                "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Nonankuppam Ariyankuppam",
+                    "agency": "Puducherry",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.88631111",
+                    "longitude": "79.80073056",
+                    "tehsil": "Puducherry",
+                    "block": "Ariyankuppam",
+                    "village": "Nonankuppam",
+                    "resource_id": "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_0EA07105E6C8",
+            "station_name": "PILLAICHAVADI",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "PILLAICHAVADI",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "12.01464400",
+                "longitude": "79.85024400",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "PILLAICHAVADI",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "12.01464400",
+                    "longitude": "79.85024400",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_882239078E50",
+            "station_name": "Pillayarkuppam Villiyanur",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "Pillayarkuppam Villiyanur",
+                "agency": "Puducherry",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.95790000",
+                "longitude": "79.70471111",
+                "tehsil": "Villiyanur",
+                "block": "Villiyanur",
+                "village": "PILLAIYARKUPPAM(K.W)",
+                "resource_id": "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+            },
+            "resource_ids": [
+                "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Pillayarkuppam Villiyanur",
+                    "agency": "Puducherry",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.95790000",
+                    "longitude": "79.70471111",
+                    "tehsil": "Villiyanur",
+                    "block": "Villiyanur",
+                    "village": "PILLAIYARKUPPAM(K.W)",
+                    "resource_id": "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_6A14480A1C0A",
+            "station_name": "THENOOR_1",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "THENOOR_1",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Karaikal",
+                "latitude": "10.92936200",
+                "longitude": "79.78375200",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "THENOOR_1",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Karaikal",
+                    "latitude": "10.92936200",
+                    "longitude": "79.78375200",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_19860EB9398B",
+            "station_name": "Thirukanchi Villiyanur",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "Thirukanchi Villiyanur",
+                "agency": "Puducherry",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.88873889",
+                "longitude": "79.76126667",
+                "tehsil": "Villiyanur",
+                "block": "Villiyanur",
+                "village": "THIRUKANJI",
+                "resource_id": "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+            },
+            "resource_ids": [
+                "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Thirukanchi Villiyanur",
+                    "agency": "Puducherry",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.88873889",
+                    "longitude": "79.76126667",
+                    "tehsil": "Villiyanur",
+                    "block": "Villiyanur",
+                    "village": "THIRUKANJI",
+                    "resource_id": "380d1e4d-7271-4c0e-953e-fe53e7f848a5"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_246BF9E0A953",
+            "station_name": "THIRVETTAKUDY",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "THIRVETTAKUDY",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Karaikal",
+                "latitude": "10.99307500",
+                "longitude": "79.84106500",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "THIRVETTAKUDY",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Karaikal",
+                    "latitude": "10.99307500",
+                    "longitude": "79.84106500",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                },
+                {
+                    "station_name": "THIRVETTAKUDY",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Karaikal",
+                    "latitude": "10.99339100",
+                    "longitude": "79.84329200",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "POSSIBLE_DUPLICATE_GROUP"
+        },
+        {
+            "station_id": "NWDP_PUD_556675D0C66A",
+            "station_name": "THIRVETTAKUDY_1",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "THIRVETTAKUDY_1",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Karaikal",
+                "latitude": "10.99415800",
+                "longitude": "79.85146700",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "THIRVETTAKUDY_1",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Karaikal",
+                    "latitude": "10.99415800",
+                    "longitude": "79.85146700",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_PUD_9B13C8D95096",
+            "station_name": "VILLIANUR_1",
+            "state": "Puducherry",
+            "metadata": {
+                "station_name": "VILLIANUR_1",
+                "agency": "CGWB",
+                "state": "Puducherry",
+                "district": "Puducherry",
+                "latitude": "11.90922100",
+                "longitude": "79.75112700",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+            },
+            "resource_ids": [
+                "c234c878-5111-459c-b425-b3baa4a0c08c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "VILLIANUR_1",
+                    "agency": "CGWB",
+                    "state": "Puducherry",
+                    "district": "Puducherry",
+                    "latitude": "11.90922100",
+                    "longitude": "79.75112700",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c234c878-5111-459c-b425-b3baa4a0c08c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        }
+    ]
+}

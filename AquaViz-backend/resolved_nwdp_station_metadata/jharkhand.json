@@ -1,0 +1,671 @@
+{
+    "state": "Jharkhand",
+    "station_candidate_count": 19,
+    "stations": [
+        {
+            "station_id": "NWDP_JHA_DD69B263962A",
+            "station_name": "AMD Campus",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "AMD Campus",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "EAST  SINGHBHUM (Jamshedpur)",
+                "latitude": "22.75638333",
+                "longitude": "86.20128889",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "AMD Campus",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "EAST  SINGHBHUM (Jamshedpur)",
+                    "latitude": "22.75638333",
+                    "longitude": "86.20128889",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_72DE7ACA08FB",
+            "station_name": "BIT extension Campus Lalpur",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "BIT extension Campus Lalpur",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "RANCHI",
+                "latitude": "23.37170000",
+                "longitude": "85.34000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "BIT extension Campus Lalpur",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "RANCHI",
+                    "latitude": "23.37170000",
+                    "longitude": "85.34000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_C87AE4C9A116",
+            "station_name": "Brambey_1",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "Brambey_1",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "RANCHI",
+                "latitude": "23.42888889",
+                "longitude": "85.14555556",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Brambey_1",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "RANCHI",
+                    "latitude": "23.42888889",
+                    "longitude": "85.14555556",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_D99962F80DBF",
+            "station_name": "Chainpur_3",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "Chainpur_3",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "GUMLA",
+                "latitude": "23.13769444",
+                "longitude": "84.23925000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chainpur_3",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "GUMLA",
+                    "latitude": "23.13769444",
+                    "longitude": "84.23925000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_14E851E56F21",
+            "station_name": "Chitarpur_3",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "Chitarpur_3",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "RAMGARH",
+                "latitude": "23.56944444",
+                "longitude": "85.66111111",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chitarpur_3",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "RAMGARH",
+                    "latitude": "23.56944444",
+                    "longitude": "85.66111111",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_4B71EA144FB6",
+            "station_name": "DWSD Burha Kokhra",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "DWSD Burha Kokhra",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "RAMGARH",
+                "latitude": "23.68722222",
+                "longitude": "85.34083333",
+                "tehsil": "Ramgarh",
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "DWSD Burha Kokhra",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "RAMGARH",
+                    "latitude": "23.68722222",
+                    "longitude": "85.34083333",
+                    "tehsil": "Ramgarh",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_65ABF816BCEF",
+            "station_name": "Harhadkander_1",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "Harhadkander_1",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "RAMGARH",
+                "latitude": "23.60805556",
+                "longitude": "85.53944444",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Harhadkander_1",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "RAMGARH",
+                    "latitude": "23.60805556",
+                    "longitude": "85.53944444",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_959E4E5B1456",
+            "station_name": "Imd Campus",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "Imd Campus",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "RANCHI",
+                "latitude": "23.32216745",
+                "longitude": "85.31985554",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Imd Campus",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "RANCHI",
+                    "latitude": "23.32216745",
+                    "longitude": "85.31985554",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_2C3BCF4CDE3C",
+            "station_name": "Jamchuan KGBAVK",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "Jamchuan KGBAVK",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "RANCHI",
+                "latitude": "23.39583333",
+                "longitude": "85.37194444",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jamchuan KGBAVK",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "RANCHI",
+                    "latitude": "23.39583333",
+                    "longitude": "85.37194444",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_6E062E286000",
+            "station_name": "JNV, Jhikpani",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "JNV, Jhikpani",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "WEST SINGHBHUM (Chaibasa)",
+                "latitude": "22.40700000",
+                "longitude": "85.76300000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "JNV, Jhikpani",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "WEST SINGHBHUM (Chaibasa)",
+                    "latitude": "22.40700000",
+                    "longitude": "85.76300000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_AEB4926908D5",
+            "station_name": "Kamaldih",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "Kamaldih",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "BOKARO",
+                "latitude": "23.60826710",
+                "longitude": "86.18281660",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kamaldih",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "BOKARO",
+                    "latitude": "23.60826710",
+                    "longitude": "86.18281660",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_D2FCCD533264",
+            "station_name": "Kanke, S +2 High School",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "Kanke, S +2 High School",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "RANCHI",
+                "latitude": "23.43453700",
+                "longitude": "85.32137600",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kanke, S +2 High School",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "RANCHI",
+                    "latitude": "23.43453700",
+                    "longitude": "85.32137600",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_34467A2BF7A0",
+            "station_name": "Khura Kalan",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "Khura Kalan",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "PALAMAU",
+                "latitude": "24.07754000",
+                "longitude": "83.89252000",
+                "tehsil": "Chainpur",
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Khura Kalan",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "PALAMAU",
+                    "latitude": "24.07754000",
+                    "longitude": "83.89252000",
+                    "tehsil": "Chainpur",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_8409BB125D05",
+            "station_name": "Laharnga",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "Laharnga",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "CHATRA",
+                "latitude": "23.79402778",
+                "longitude": "85.02322222",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Laharnga",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "CHATRA",
+                    "latitude": "23.79402778",
+                    "longitude": "85.02322222",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_3260D5C3E9B5",
+            "station_name": "Mahilong Forest Nur_1",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "Mahilong Forest Nur_1",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "RANCHI",
+                "latitude": "23.38972222",
+                "longitude": "85.38861111",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mahilong Forest Nur_1",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "RANCHI",
+                    "latitude": "23.38972222",
+                    "longitude": "85.38861111",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_44E2CF9548F3",
+            "station_name": "Margomunda",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "Margomunda",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "DEOGHAR",
+                "latitude": "24.16825000",
+                "longitude": "86.57611111",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Margomunda",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "DEOGHAR",
+                    "latitude": "24.16825000",
+                    "longitude": "86.57611111",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_7A2A80BC749C",
+            "station_name": "Military Farm Namkom_1",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "Military Farm Namkom_1",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "RANCHI",
+                "latitude": "23.30638889",
+                "longitude": "85.37194444",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Military Farm Namkom_1",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "RANCHI",
+                    "latitude": "23.30638889",
+                    "longitude": "85.37194444",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_AF7C3FDDC63B",
+            "station_name": "Ranchi College_1",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "Ranchi College_1",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "RANCHI",
+                "latitude": "23.39194444",
+                "longitude": "85.32611111",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Ranchi College_1",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "RANCHI",
+                    "latitude": "23.39194444",
+                    "longitude": "85.32611111",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JHA_2D723599553E",
+            "station_name": "Shyamali,Mecon colony",
+            "state": "Jharkhand",
+            "metadata": {
+                "station_name": "Shyamali,Mecon colony",
+                "agency": "CGWB",
+                "state": "Jharkhand",
+                "district": "RANCHI",
+                "latitude": "23.38611111",
+                "longitude": "85.35388889",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            },
+            "resource_ids": [
+                "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Shyamali,Mecon colony",
+                    "agency": "CGWB",
+                    "state": "Jharkhand",
+                    "district": "RANCHI",
+                    "latitude": "23.38611111",
+                    "longitude": "85.35388889",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "83339d36-e9b1-4734-8604-b5c5727e5e6e"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        }
+    ]
+}

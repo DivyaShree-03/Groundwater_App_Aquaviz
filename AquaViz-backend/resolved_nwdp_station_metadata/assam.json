@@ -1,0 +1,2386 @@
+{
+    "state": "Assam",
+    "station_candidate_count": 68,
+    "stations": [
+        {
+            "station_id": "NWDP_ASS_E571EE3DB881",
+            "station_name": "2 No.Sonarigaon",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "2 No.Sonarigaon",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "JORHAT",
+                "latitude": "26.75000000",
+                "longitude": "94.19000000",
+                "tehsil": "Jorhat",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "2 No.Sonarigaon",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "JORHAT",
+                    "latitude": "26.75000000",
+                    "longitude": "94.19000000",
+                    "tehsil": "Jorhat",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_DB422440CAF9",
+            "station_name": "Alaicherra-V",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Alaicherra-V",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "HAILAKANDI",
+                "latitude": "24.37000000",
+                "longitude": "92.55000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Alaicherra-V",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "HAILAKANDI",
+                    "latitude": "24.37000000",
+                    "longitude": "92.55000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_148860A6BD8C",
+            "station_name": "Aolaguri",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Aolaguri",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "BONGAIGAON",
+                "latitude": "26.41900000",
+                "longitude": "90.77900000",
+                "tehsil": "Bongaigaon",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Aolaguri",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "BONGAIGAON",
+                    "latitude": "26.41900000",
+                    "longitude": "90.77900000",
+                    "tehsil": "Bongaigaon",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_3F7FD38E9E6B",
+            "station_name": "Bakuwa_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Bakuwa_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Baksa",
+                "latitude": "26.67100000",
+                "longitude": "91.23800000",
+                "tehsil": "Baksa",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bakuwa_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Baksa",
+                    "latitude": "26.67100000",
+                    "longitude": "91.23800000",
+                    "tehsil": "Baksa",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_974E42FE38C6",
+            "station_name": "Balijuri Karbi Gaon",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Balijuri Karbi Gaon",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "NAGAON",
+                "latitude": "26.33000000",
+                "longitude": "92.85000000",
+                "tehsil": "Barhampur",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Balijuri Karbi Gaon",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "NAGAON",
+                    "latitude": "26.33000000",
+                    "longitude": "92.85000000",
+                    "tehsil": "Barhampur",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_138BC50CFEF3",
+            "station_name": "Barikadonga",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Barikadonga",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Baksa",
+                "latitude": "26.70500000",
+                "longitude": "91.46600000",
+                "tehsil": "Baksa",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Barikadonga",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Baksa",
+                    "latitude": "26.70500000",
+                    "longitude": "91.46600000",
+                    "tehsil": "Baksa",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_1A5AD74BC5CC",
+            "station_name": "Basanaghat_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Basanaghat_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "MARIGAON",
+                "latitude": "26.25000000",
+                "longitude": "92.31000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Basanaghat_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "MARIGAON",
+                    "latitude": "26.25000000",
+                    "longitude": "92.31000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_7D33EE465E18",
+            "station_name": "Bengenahati",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Bengenahati",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Baksa",
+                "latitude": "26.52180000",
+                "longitude": "91.72630000",
+                "tehsil": "Baksa",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bengenahati",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Baksa",
+                    "latitude": "26.52180000",
+                    "longitude": "91.72630000",
+                    "tehsil": "Baksa",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_FC5C2B6D95E3",
+            "station_name": "Bhabanipur_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Bhabanipur_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Baksa",
+                "latitude": "26.70400000",
+                "longitude": "91.39400000",
+                "tehsil": "Baksa",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bhabanipur_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Baksa",
+                    "latitude": "26.70400000",
+                    "longitude": "91.39400000",
+                    "tehsil": "Baksa",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_E725FE139EDE",
+            "station_name": "Bhakatpara_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Bhakatpara_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "DARRANG",
+                "latitude": "26.54100000",
+                "longitude": "91.09440000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bhakatpara_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "DARRANG",
+                    "latitude": "26.54100000",
+                    "longitude": "91.09440000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_D74763D17ED9",
+            "station_name": "Bhebla Boropara",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Bhebla Boropara",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Baksa",
+                "latitude": "26.64700000",
+                "longitude": "91.24000000",
+                "tehsil": "Baksa",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bhebla Boropara",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Baksa",
+                    "latitude": "26.64700000",
+                    "longitude": "91.24000000",
+                    "tehsil": "Baksa",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_A70E00325AB3",
+            "station_name": "Bholabari",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Bholabari",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Udalguri",
+                "latitude": "26.58740000",
+                "longitude": "91.94390000",
+                "tehsil": "Udalguri",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bholabari",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Udalguri",
+                    "latitude": "26.58740000",
+                    "longitude": "91.94390000",
+                    "tehsil": "Udalguri",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_597567274F6E",
+            "station_name": "Boalipara OW",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Boalipara OW",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "HAILAKANDI",
+                "latitude": "24.71200000",
+                "longitude": "92.56900000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Boalipara OW",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "HAILAKANDI",
+                    "latitude": "24.71200000",
+                    "longitude": "92.56900000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_02D59954943C",
+            "station_name": "CGWB, Betkuchi",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "CGWB, Betkuchi",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "KAMRUP",
+                "latitude": "26.11444444",
+                "longitude": "91.72250000",
+                "tehsil": "Bejera",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "CGWB, Betkuchi",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "KAMRUP",
+                    "latitude": "26.11444444",
+                    "longitude": "91.72250000",
+                    "tehsil": "Bejera",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_71A06FF75DBE",
+            "station_name": "Chandardinga_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Chandardinga_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "DHUBRI",
+                "latitude": "26.19000000",
+                "longitude": "90.36000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chandardinga_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "DHUBRI",
+                    "latitude": "26.19000000",
+                    "longitude": "90.36000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_A4AD010EDF8C",
+            "station_name": "Chengeli Pathar",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Chengeli Pathar",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "DHEMAJI",
+                "latitude": "27.43900000",
+                "longitude": "94.52500000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chengeli Pathar",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "DHEMAJI",
+                    "latitude": "27.43900000",
+                    "longitude": "94.52500000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_814465551C37",
+            "station_name": "Dakhin Dongar gaon",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Dakhin Dongar gaon",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Baksa",
+                "latitude": "26.67600000",
+                "longitude": "91.66900000",
+                "tehsil": "Baksa",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dakhin Dongar gaon",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Baksa",
+                    "latitude": "26.67600000",
+                    "longitude": "91.66900000",
+                    "tehsil": "Baksa",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_8DCDF430ED14",
+            "station_name": "Dalgaon_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Dalgaon_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "DARRANG",
+                "latitude": "26.57060000",
+                "longitude": "92.19590000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dalgaon_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "DARRANG",
+                    "latitude": "26.57060000",
+                    "longitude": "92.19590000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_30A8B5FEBC0E",
+            "station_name": "Dalgoma",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Dalgoma",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "GOALPARA",
+                "latitude": "26.10500000",
+                "longitude": "90.78400000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dalgoma",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "GOALPARA",
+                    "latitude": "26.10500000",
+                    "longitude": "90.78400000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_49299AE9A975",
+            "station_name": "DGM",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "DGM",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Kamrup Metropolitan",
+                "latitude": "26.13484040",
+                "longitude": "91.75814810",
+                "tehsil": "Bejera",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "DGM",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Kamrup Metropolitan",
+                    "latitude": "26.13484040",
+                    "longitude": "91.75814810",
+                    "tehsil": "Bejera",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_B5A0011D15B6",
+            "station_name": "Dhula_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Dhula_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "DARRANG",
+                "latitude": "26.48600000",
+                "longitude": "92.09810000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dhula_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "DARRANG",
+                    "latitude": "26.48600000",
+                    "longitude": "92.09810000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_23CB84346F15",
+            "station_name": "Dhupguri_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Dhupguri_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "KAMRUP",
+                "latitude": "25.89305556",
+                "longitude": "91.21916667",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dhupguri_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "KAMRUP",
+                    "latitude": "25.89305556",
+                    "longitude": "91.21916667",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_64DD841B1C44",
+            "station_name": "Digheli",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Digheli",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "GOALPARA",
+                "latitude": "25.98500000",
+                "longitude": "91.06100000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Digheli",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "GOALPARA",
+                    "latitude": "25.98500000",
+                    "longitude": "91.06100000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_9CB85BA618C2",
+            "station_name": "Dimakuchi_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Dimakuchi_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Udalguri",
+                "latitude": "26.74070000",
+                "longitude": "91.81730000",
+                "tehsil": "Udalguri",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dimakuchi_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Udalguri",
+                    "latitude": "26.74070000",
+                    "longitude": "91.81730000",
+                    "tehsil": "Udalguri",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_B293BBEFACEE",
+            "station_name": "Dipila",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Dipila",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "DARRANG",
+                "latitude": "26.45990000",
+                "longitude": "91.85880000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dipila",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "DARRANG",
+                    "latitude": "26.45990000",
+                    "longitude": "91.85880000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_BF0489D9DA51",
+            "station_name": "Donka Bay",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Donka Bay",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "KARBI ANGLONG",
+                "latitude": "26.00277800",
+                "longitude": "93.41140000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Donka Bay",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "KARBI ANGLONG",
+                    "latitude": "26.00277800",
+                    "longitude": "93.41140000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_BF917E18F48E",
+            "station_name": "Falimari",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Falimari",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "DHUBRI",
+                "latitude": "26.31000000",
+                "longitude": "90.41000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Falimari",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "DHUBRI",
+                    "latitude": "26.31000000",
+                    "longitude": "90.41000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_B0C4824A92B7",
+            "station_name": "Garbhanga Pwss",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Garbhanga Pwss",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "SIVSAGAR",
+                "latitude": "27.20000000",
+                "longitude": "94.75000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Garbhanga Pwss",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "SIVSAGAR",
+                    "latitude": "27.20000000",
+                    "longitude": "94.75000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_9A5E57712DA1",
+            "station_name": "Garopara",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Garopara",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "KAMRUP",
+                "latitude": "25.97660000",
+                "longitude": "91.50849000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Garopara",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "KAMRUP",
+                    "latitude": "25.97660000",
+                    "longitude": "91.50849000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_9BCAF73682A6",
+            "station_name": "Garvitor Goaltoli",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Garvitor Goaltoli",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "SONITPUR",
+                "latitude": "26.68300000",
+                "longitude": "93.16500000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Garvitor Goaltoli",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "SONITPUR",
+                    "latitude": "26.68300000",
+                    "longitude": "93.16500000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_EDA6187C8C42",
+            "station_name": "Gogamukh_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Gogamukh_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "DHEMAJI",
+                "latitude": "27.43000000",
+                "longitude": "94.32000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Gogamukh_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "DHEMAJI",
+                    "latitude": "27.43000000",
+                    "longitude": "94.32000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_EA89479790A6",
+            "station_name": "Gopal Pur_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Gopal Pur_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "SONITPUR",
+                "latitude": "26.88000000",
+                "longitude": "93.66500000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Gopal Pur_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "SONITPUR",
+                    "latitude": "26.88000000",
+                    "longitude": "93.66500000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_B804033CA132",
+            "station_name": "Gossaichapori",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Gossaichapori",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "LAKHIMPUR",
+                "latitude": "27.21600000",
+                "longitude": "94.32700000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Gossaichapori",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "LAKHIMPUR",
+                    "latitude": "27.21600000",
+                    "longitude": "94.32700000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_DC42844C1F85",
+            "station_name": "Haluwating",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Haluwating",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "SIVSAGAR",
+                "latitude": "26.77600000",
+                "longitude": "94.56600000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Haluwating",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "SIVSAGAR",
+                    "latitude": "26.77600000",
+                    "longitude": "94.56600000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_C0D01C4EB0D5",
+            "station_name": "IIT Guwahati",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "IIT Guwahati",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "KAMRUP",
+                "latitude": "26.18583333",
+                "longitude": "91.69555556",
+                "tehsil": "Bejera",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "IIT Guwahati",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "KAMRUP",
+                    "latitude": "26.18583333",
+                    "longitude": "91.69555556",
+                    "tehsil": "Bejera",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_0590C501154E",
+            "station_name": "Jagibhakatgaon_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Jagibhakatgaon_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "MARIGAON",
+                "latitude": "26.32000000",
+                "longitude": "92.38000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jagibhakatgaon_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "MARIGAON",
+                    "latitude": "26.32000000",
+                    "longitude": "92.38000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_95A4CADE06CF",
+            "station_name": "Jalukunibari",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Jalukunibari",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "JORHAT",
+                "latitude": "26.64000000",
+                "longitude": "94.18500000",
+                "tehsil": "Jorhat",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jalukunibari",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "JORHAT",
+                    "latitude": "26.64000000",
+                    "longitude": "94.18500000",
+                    "tehsil": "Jorhat",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_8806185C618D",
+            "station_name": "Jambari_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Jambari_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "KAMRUP",
+                "latitude": "26.05611111",
+                "longitude": "91.28569444",
+                "tehsil": "Bongaon",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jambari_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "KAMRUP",
+                    "latitude": "26.05611111",
+                    "longitude": "91.28569444",
+                    "tehsil": "Bongaon",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_20ECEB94B72A",
+            "station_name": "Jarabari Satra",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Jarabari Satra",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "SIVSAGAR",
+                "latitude": "26.86470000",
+                "longitude": "94.68140000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jarabari Satra",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "SIVSAGAR",
+                    "latitude": "26.86470000",
+                    "longitude": "94.68140000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_8DAEEEE93030",
+            "station_name": "Jorabari Satra",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Jorabari Satra",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "SIVSAGAR",
+                "latitude": "26.84500000",
+                "longitude": "94.52300000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jorabari Satra",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "SIVSAGAR",
+                    "latitude": "26.84500000",
+                    "longitude": "94.52300000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_F89168E4B6AB",
+            "station_name": "Kachubari",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Kachubari",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Baksa",
+                "latitude": "26.63587778",
+                "longitude": "91.60888889",
+                "tehsil": "Nagrijuli",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kachubari",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Baksa",
+                    "latitude": "26.63587778",
+                    "longitude": "91.60888889",
+                    "tehsil": "Nagrijuli",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_4E7ADEC3D7E9",
+            "station_name": "Kachubari_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Kachubari_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Baksa",
+                "latitude": "26.64000000",
+                "longitude": "91.61000000",
+                "tehsil": "Baksa",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kachubari_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Baksa",
+                    "latitude": "26.64000000",
+                    "longitude": "91.61000000",
+                    "tehsil": "Baksa",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_81CA651C15A9",
+            "station_name": "Kahikuchi",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Kahikuchi",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "KAMRUP",
+                "latitude": "26.10638889",
+                "longitude": "91.60944444",
+                "tehsil": "Bejera",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kahikuchi",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "KAMRUP",
+                    "latitude": "26.10638889",
+                    "longitude": "91.60944444",
+                    "tehsil": "Bejera",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_5890F12E9256",
+            "station_name": "Katlichara",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Katlichara",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "HAILAKANDI",
+                "latitude": "24.49000000",
+                "longitude": "92.54000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Katlichara",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "HAILAKANDI",
+                    "latitude": "24.49000000",
+                    "longitude": "92.54000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_E9672C3E1ADE",
+            "station_name": "Khairabari",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Khairabari",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Udalguri",
+                "latitude": "26.60000000",
+                "longitude": "91.82000000",
+                "tehsil": "Udalguri",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Khairabari",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Udalguri",
+                    "latitude": "26.60000000",
+                    "longitude": "91.82000000",
+                    "tehsil": "Udalguri",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_95B742B19443",
+            "station_name": "Khaurang",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Khaurang",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Udalguri",
+                "latitude": "26.79250000",
+                "longitude": "92.06550000",
+                "tehsil": "Udalguri",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Khaurang",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Udalguri",
+                    "latitude": "26.79250000",
+                    "longitude": "92.06550000",
+                    "tehsil": "Udalguri",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_9C5355B2013E",
+            "station_name": "Khoirabari",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Khoirabari",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Udalguri",
+                "latitude": "26.59830833",
+                "longitude": "91.81852222",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Khoirabari",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Udalguri",
+                    "latitude": "26.59830833",
+                    "longitude": "91.81852222",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_8234C84F83C7",
+            "station_name": "Madanpur_2",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Madanpur_2",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "KAMRUP",
+                "latitude": "26.30406100",
+                "longitude": "91.76161200",
+                "tehsil": "Bejera",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Madanpur_2",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "KAMRUP",
+                    "latitude": "26.30406100",
+                    "longitude": "91.76161200",
+                    "tehsil": "Bejera",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_12BDA7634E2A",
+            "station_name": "Malibaritari",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Malibaritari",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "DARRANG",
+                "latitude": "26.47090000",
+                "longitude": "91.79380000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Malibaritari",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "DARRANG",
+                    "latitude": "26.47090000",
+                    "longitude": "91.79380000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_B2AF8D85A5DB",
+            "station_name": "Manja_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Manja_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "KARBI ANGLONG",
+                "latitude": "26.96638889",
+                "longitude": "93.43841667",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Manja_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "KARBI ANGLONG",
+                    "latitude": "26.96638889",
+                    "longitude": "93.43841667",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_197E047F99FA",
+            "station_name": "Mazbat",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Mazbat",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Udalguri",
+                "latitude": "26.78680000",
+                "longitude": "92.29340000",
+                "tehsil": "Udalguri",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mazbat",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Udalguri",
+                    "latitude": "26.78680000",
+                    "longitude": "92.29340000",
+                    "tehsil": "Udalguri",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_B8A72499C3B5",
+            "station_name": "N Lakhimpur",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "N Lakhimpur",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "LAKHIMPUR",
+                "latitude": "27.24000000",
+                "longitude": "94.11000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "N Lakhimpur",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "LAKHIMPUR",
+                    "latitude": "27.24000000",
+                    "longitude": "94.11000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_4A72A99FE5F5",
+            "station_name": "Nagajanka",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Nagajanka",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "JORHAT",
+                "latitude": "26.77800000",
+                "longitude": "94.20000000",
+                "tehsil": "Jorhat",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Nagajanka",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "JORHAT",
+                    "latitude": "26.77800000",
+                    "longitude": "94.20000000",
+                    "tehsil": "Jorhat",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_F992A8E9693A",
+            "station_name": "Nishangram",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Nishangram",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "GOALPARA",
+                "latitude": "25.91848333",
+                "longitude": "90.76200000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Nishangram",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "GOALPARA",
+                    "latitude": "25.91848333",
+                    "longitude": "90.76200000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_754CBA916A81",
+            "station_name": "Nityanada_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Nityanada_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "BARPETA",
+                "latitude": "26.55000000",
+                "longitude": "91.21000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Nityanada_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "BARPETA",
+                    "latitude": "26.55000000",
+                    "longitude": "91.21000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_D10E25D7AA62",
+            "station_name": "Panigaon_2",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Panigaon_2",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "SONITPUR",
+                "latitude": "26.75250000",
+                "longitude": "92.92500000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Panigaon_2",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "SONITPUR",
+                    "latitude": "26.75250000",
+                    "longitude": "92.92500000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_6DEEEE7D1815",
+            "station_name": "Patacharkuchi_2",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Patacharkuchi_2",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "BARPETA",
+                "latitude": "26.50700000",
+                "longitude": "91.24000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Patacharkuchi_2",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "BARPETA",
+                    "latitude": "26.50700000",
+                    "longitude": "91.24000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_5E1902622A92",
+            "station_name": "Ranikhamar",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Ranikhamar",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "KAMRUP",
+                "latitude": "25.85300000",
+                "longitude": "91.37036111",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Ranikhamar",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "KAMRUP",
+                    "latitude": "25.85300000",
+                    "longitude": "91.37036111",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_BFE183F6B947",
+            "station_name": "Sarpamari",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Sarpamari",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "DHUBRI",
+                "latitude": "26.23000000",
+                "longitude": "90.37000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sarpamari",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "DHUBRI",
+                    "latitude": "26.23000000",
+                    "longitude": "90.37000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_BFB30AC8F33F",
+            "station_name": "Saukuchi",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Saukuchi",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Kamrup Metropolitan",
+                "latitude": "26.11749840",
+                "longitude": "91.76642070",
+                "tehsil": "Bejera",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Saukuchi",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Kamrup Metropolitan",
+                    "latitude": "26.11749840",
+                    "longitude": "91.76642070",
+                    "tehsil": "Bejera",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_268D27F5886C",
+            "station_name": "Silbori (Phase-II)",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Silbori (Phase-II)",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "DARRANG",
+                "latitude": "26.60988889",
+                "longitude": "92.29238889",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Silbori (Phase-II)",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "DARRANG",
+                    "latitude": "26.60988889",
+                    "longitude": "92.29238889",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_BBAD3DC981E2",
+            "station_name": "Silbori_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Silbori_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "DARRANG",
+                "latitude": "26.61000000",
+                "longitude": "92.29000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Silbori_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "DARRANG",
+                    "latitude": "26.61000000",
+                    "longitude": "92.29000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_7D1E71AA2353",
+            "station_name": "Silsako_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Silsako_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Kamrup Metropolitan",
+                "latitude": "26.14500000",
+                "longitude": "91.81800000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Silsako_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Kamrup Metropolitan",
+                    "latitude": "26.14500000",
+                    "longitude": "91.81800000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_6D57AC93C21E",
+            "station_name": "Sonamukhi_3",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Sonamukhi_3",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "DHUBRI",
+                "latitude": "26.20720000",
+                "longitude": "90.29550000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sonamukhi_3",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "DHUBRI",
+                    "latitude": "26.20720000",
+                    "longitude": "90.29550000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_E245D727B6F3",
+            "station_name": "Sonari Chapori",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Sonari Chapori",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "LAKHIMPUR",
+                "latitude": "27.14500000",
+                "longitude": "94.35000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sonari Chapori",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "LAKHIMPUR",
+                    "latitude": "27.14500000",
+                    "longitude": "94.35000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_9A2269E15712",
+            "station_name": "Tangabari",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Tangabari",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Baksa",
+                "latitude": "26.62200000",
+                "longitude": "91.09900000",
+                "tehsil": "Baksa",
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tangabari",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Baksa",
+                    "latitude": "26.62200000",
+                    "longitude": "91.09900000",
+                    "tehsil": "Baksa",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_F1EB680AB669",
+            "station_name": "Tetalia Bori",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Tetalia Bori",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "Kamrup Metropolitan",
+                "latitude": "26.13197500",
+                "longitude": "91.67444444",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tetalia Bori",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "Kamrup Metropolitan",
+                    "latitude": "26.13197500",
+                    "longitude": "91.67444444",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ASS_9B27F9AD201F",
+            "station_name": "Tolakbari_1",
+            "state": "Assam",
+            "metadata": {
+                "station_name": "Tolakbari_1",
+                "agency": "CGWB",
+                "state": "Assam",
+                "district": "SONITPUR",
+                "latitude": "26.70000000",
+                "longitude": "92.95000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            },
+            "resource_ids": [
+                "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tolakbari_1",
+                    "agency": "CGWB",
+                    "state": "Assam",
+                    "district": "SONITPUR",
+                    "latitude": "26.70000000",
+                    "longitude": "92.95000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c471dcb8-c968-45af-b69d-0e8fc0e1b3ee"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        }
+    ]
+}

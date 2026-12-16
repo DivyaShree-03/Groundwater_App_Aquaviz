@@ -1,0 +1,146 @@
+{
+    "state": "Arunachal Pradesh",
+    "station_candidate_count": 4,
+    "stations": [
+        {
+            "station_id": "NWDP_ARU_EEA92D4468AB",
+            "station_name": "Adi Ningroo-1",
+            "state": "Arunachal Pradesh",
+            "metadata": {
+                "station_name": "Adi Ningroo-1",
+                "agency": "CGWB",
+                "state": "Arunachal Pradesh",
+                "district": "Namsai",
+                "latitude": "27.63560000",
+                "longitude": "95.90020000",
+                "tehsil": "Namsai",
+                "block": null,
+                "village": null,
+                "resource_id": "6cb9710f-b898-401c-8f08-ed3955621c15"
+            },
+            "resource_ids": [
+                "6cb9710f-b898-401c-8f08-ed3955621c15"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Adi Ningroo-1",
+                    "agency": "CGWB",
+                    "state": "Arunachal Pradesh",
+                    "district": "Namsai",
+                    "latitude": "27.63560000",
+                    "longitude": "95.90020000",
+                    "tehsil": "Namsai",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6cb9710f-b898-401c-8f08-ed3955621c15"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ARU_5F7B5CF0ECE3",
+            "station_name": "Adi Ningroo-2",
+            "state": "Arunachal Pradesh",
+            "metadata": {
+                "station_name": "Adi Ningroo-2",
+                "agency": "CGWB",
+                "state": "Arunachal Pradesh",
+                "district": "Namsai",
+                "latitude": "27.63710000",
+                "longitude": "95.90110000",
+                "tehsil": "Namsai",
+                "block": null,
+                "village": null,
+                "resource_id": "6cb9710f-b898-401c-8f08-ed3955621c15"
+            },
+            "resource_ids": [
+                "6cb9710f-b898-401c-8f08-ed3955621c15"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Adi Ningroo-2",
+                    "agency": "CGWB",
+                    "state": "Arunachal Pradesh",
+                    "district": "Namsai",
+                    "latitude": "27.63710000",
+                    "longitude": "95.90110000",
+                    "tehsil": "Namsai",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6cb9710f-b898-401c-8f08-ed3955621c15"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ARU_1730C63DB236",
+            "station_name": "Namsai_1",
+            "state": "Arunachal Pradesh",
+            "metadata": {
+                "station_name": "Namsai_1",
+                "agency": "CGWB",
+                "state": "Arunachal Pradesh",
+                "district": "Namsai",
+                "latitude": "27.66710000",
+                "longitude": "95.88000000",
+                "tehsil": "Namsai",
+                "block": null,
+                "village": null,
+                "resource_id": "6cb9710f-b898-401c-8f08-ed3955621c15"
+            },
+            "resource_ids": [
+                "6cb9710f-b898-401c-8f08-ed3955621c15"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Namsai_1",
+                    "agency": "CGWB",
+                    "state": "Arunachal Pradesh",
+                    "district": "Namsai",
+                    "latitude": "27.66710000",
+                    "longitude": "95.88000000",
+                    "tehsil": "Namsai",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6cb9710f-b898-401c-8f08-ed3955621c15"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_ARU_8445A1AD48A4",
+            "station_name": "Wingko_1",
+            "state": "Arunachal Pradesh",
+            "metadata": {
+                "station_name": "Wingko_1",
+                "agency": "CGWB",
+                "state": "Arunachal Pradesh",
+                "district": "Namsai",
+                "latitude": "27.63010000",
+                "longitude": "95.94940000",
+                "tehsil": "Namsai",
+                "block": null,
+                "village": null,
+                "resource_id": "6cb9710f-b898-401c-8f08-ed3955621c15"
+            },
+            "resource_ids": [
+                "6cb9710f-b898-401c-8f08-ed3955621c15"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Wingko_1",
+                    "agency": "CGWB",
+                    "state": "Arunachal Pradesh",
+                    "district": "Namsai",
+                    "latitude": "27.63010000",
+                    "longitude": "95.94940000",
+                    "tehsil": "Namsai",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6cb9710f-b898-401c-8f08-ed3955621c15"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        }
+    ]
+}

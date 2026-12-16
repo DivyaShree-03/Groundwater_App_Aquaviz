@@ -6,10 +6,10 @@ import 'package:intl/intl.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/layout/content_frame.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../data/datasources/groundwater_remote_data_source.dart';
 import '../../../data/datasources/kerala_blocks_data_source.dart';
+import '../../../data/models/nwdp_models.dart';
+import '../../../data/repositories/nwdp_providers.dart';
 import '../../../domain/entities/kerala_block.dart';
-import '../../../domain/entities/station.dart';
 import '../../common/widgets/custom_card.dart';
 import '../../stakeholders/stakeholder_providers.dart';
 import '../../stakeholders/widgets/stakeholder_common_widgets.dart';
@@ -28,26 +28,30 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
 
   @override
   Widget build(BuildContext context) {
+    final statesAsync = ref.watch(nwdpStatesProvider);
     final blocksAsync = ref.watch(keralaBlocksProvider);
-    final stationsAsync = ref.watch(liveStationsProvider);
-
     final blocks = blocksAsync.valueOrNull ?? const <KeralaBlock>[];
-    final liveStations = stationsAsync.valueOrNull ??
-        const LiveStationsResult(stations: [], isAvailable: false);
 
-    final states = StakeholderAnalyticsHelper.availableStates(
-      keralaBlocks: blocks,
-      liveStations: liveStations,
+    final states = StakeholderAnalyticsHelper.statesFromNwdp(
+      statesAsync.valueOrNull,
     );
     final effectiveState = states.contains(_selectedState)
         ? _selectedState
         : (states.isNotEmpty ? states.first : 'Kerala');
 
-    final districts = StakeholderAnalyticsHelper.districtsForState(
+    final stationsMetaAsync =
+        ref.watch(nwdpStationsByStateProvider(effectiveState));
+    final readingsStateAsync =
+        ref.watch(nwdpStateReadingsWithStatusProvider(effectiveState));
+    final summaryAsync = ref.watch(nwdpSummaryByStateProvider(effectiveState));
+
+    final stationsMeta = stationsMetaAsync.valueOrNull ?? const <NwdpStation>[];
+    final districts = StakeholderAnalyticsHelper.districtsFromNwdp(
       state: effectiveState,
+      stations: stationsMeta,
       keralaBlocks: blocks,
-      liveStations: liveStations,
     );
+
     final effectiveDistrict =
         _selectedDistrict != null && districts.contains(_selectedDistrict)
             ? _selectedDistrict
@@ -63,53 +67,115 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
         ? districtBlocks.firstWhere((b) => b.code == _selectedBlockCode)
         : null;
 
-    final matchingStations = StakeholderAnalyticsHelper.filterStations(
-      state: effectiveState,
-      district: effectiveDistrict,
-      liveStations: liveStations,
+    final readingsBundle = readingsStateAsync.valueOrNull;
+    final allReadings = readingsBundle?.readings ?? const <NwdpReading>[];
+    final matchingReadings = StakeholderAnalyticsHelper.filterReadingsByDistrict(
+      allReadings,
+      effectiveDistrict,
     );
+    final matchingMetaCount =
+        StakeholderAnalyticsHelper.filterNwdpStationsByDistrict(
+      stationsMeta,
+      effectiveDistrict,
+    ).length;
 
-    final rechargeAsync = ref.watch(
-      provisionalRechargeProvider(
-        (state: effectiveState, district: effectiveDistrict),
-      ),
-    );
+    final summary = summaryAsync.valueOrNull;
+    final bool hasApiError =
+        readingsStateAsync.hasError && summaryAsync.hasError;
+    final bool isLoading =
+        readingsStateAsync.isLoading || summaryAsync.isLoading;
+    final bool isRefreshPending = readingsBundle?.isRefreshPending ?? false;
+
+    // Average Groundwater Level:
+    // - State scope uses /summary/{state}.average
+    // - District scope computes mean of filtered latest.gwl values
+    final double? avgGwl = effectiveDistrict == null
+        ? summary?.average
+        : StakeholderAnalyticsHelper.meanLatestGwl(matchingReadings);
 
     final String waterLevelValue;
-    final String freshnessValue;
-    final String freshnessSub;
-    if (liveStations.isAvailable && matchingStations.isNotEmpty) {
-      final avg = matchingStations
-              .map((s) => s.latestWaterLevel)
-              .reduce((a, b) => a + b) /
-          matchingStations.length;
-      waterLevelValue = '${avg.toStringAsFixed(2)} m bgl';
-      final latestDate = matchingStations
-          .map((s) => s.lastUpdatedAt)
-          .reduce((a, b) => a.isAfter(b) ? a : b);
-      final diff = DateTime.now().difference(latestDate);
-      freshnessValue = diff.inHours < 24 ? 'Near real-time' : '${diff.inDays}d old';
-      freshnessSub =
-          'Last received: ${DateFormat('dd MMM, HH:mm').format(latestDate)}';
+    if (isLoading && avgGwl == null) {
+      waterLevelValue = 'Loading...';
+    } else if (avgGwl != null) {
+      waterLevelValue = '${avgGwl.toStringAsFixed(2)} m bgl';
     } else {
       waterLevelValue = '—';
-      freshnessValue = '—';
-      freshnessSub = 'Data unavailable';
+    }
+
+    // Reporting Stations:
+    // - State scope uses /summary/{state}.stations_with_readings & total_stations
+    // - District scope counts filtered readings with valid latest.gwl vs metadata
+    final int? reportingCount;
+    final int? totalStationsCount;
+    if (effectiveDistrict == null && summary != null) {
+      reportingCount = summary.stationsWithReadings;
+      totalStationsCount = summary.totalStations;
+    } else if (readingsBundle != null) {
+      reportingCount =
+          matchingReadings.where((r) => r.latest?.gwl != null).length;
+      totalStationsCount =
+          matchingMetaCount > 0 ? matchingMetaCount : matchingReadings.length;
+    } else {
+      reportingCount = null;
+      totalStationsCount = null;
+    }
+
+    final String reportingKpiValue;
+    final String reportingKpiSub;
+    if (hasApiError) {
+      reportingKpiValue = '—';
+      reportingKpiSub = 'Backend/API unavailable';
+    } else if (isLoading && reportingCount == null) {
+      reportingKpiValue = 'Loading...';
+      reportingKpiSub = 'Fetching station telemetry';
+    } else if (isRefreshPending) {
+      reportingKpiValue = '—';
+      reportingKpiSub = 'Loading / refresh pending';
+    } else if (reportingCount != null) {
+      reportingKpiValue = reportingCount.toString();
+      reportingKpiSub = totalStationsCount != null && totalStationsCount > 0
+          ? 'of $totalStationsCount total stations'
+          : 'Stations with readings';
+    } else {
+      reportingKpiValue = '—';
+      reportingKpiSub = 'No reading available';
+    }
+
+    final DateTime? latestObs =
+        StakeholderAnalyticsHelper.maxLatestTimestamp(matchingReadings);
+    final String observationValue;
+    final String observationSub;
+    if (latestObs != null) {
+      observationValue = DateFormat('dd MMM yyyy, HH:mm').format(latestObs);
+      observationSub = effectiveDistrict == null
+          ? '$effectiveState scope'
+          : '$effectiveDistrict district';
+    } else if (isLoading) {
+      observationValue = 'Loading...';
+      observationSub = 'Checking latest observation';
+    } else if (isRefreshPending) {
+      observationValue = 'Pending';
+      observationSub = 'Refresh pending for $effectiveState';
+    } else {
+      observationValue = '—';
+      observationSub = hasApiError ? 'Backend/API unavailable' : 'No observation';
     }
 
     final theme = Theme.of(context);
     final primary = theme.colorScheme.primary;
+    final bool hasObservations =
+        !hasApiError && (reportingCount ?? 0) > 0 && avgGwl != null;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // State / District / Block Dropdowns (shared stakeholder components)
+        // State / District / Block Dropdowns
         StakeholderFilterBar(
           fields: [
             FilterFieldSpec(
               label: 'State',
               value: effectiveState,
-              items: (states.isEmpty ? ['Kerala'] : states)
+              items: states
                   .map((s) => FilterDropdownItem(value: s, label: s))
                   .toList(),
               onChanged: (val) {
@@ -140,9 +206,16 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
             FilterFieldSpec(
               label: 'Block',
               value: effectiveBlock?.code ?? '',
-              hint: 'All Blocks',
+              hint: effectiveState.toLowerCase() == 'kerala'
+                  ? 'All Blocks'
+                  : 'Kerala only',
               items: [
-                const FilterDropdownItem(value: '', label: 'All Blocks'),
+                FilterDropdownItem(
+                  value: '',
+                  label: effectiveState.toLowerCase() == 'kerala'
+                      ? 'All Blocks'
+                      : 'Kerala blocks only',
+                ),
                 ...districtBlocks.map(
                   (b) => FilterDropdownItem(
                     value: b.code,
@@ -150,47 +223,67 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
                   ),
                 ),
               ],
-              onChanged: (val) {
-                setState(() {
-                  _selectedBlockCode =
-                      (val == null || val.isEmpty) ? null : val;
-                });
-              },
+              onChanged: effectiveState.toLowerCase() == 'kerala'
+                  ? (val) {
+                      setState(() {
+                        _selectedBlockCode =
+                            (val == null || val.isEmpty) ? null : val;
+                      });
+                    }
+                  : (_) {},
             ),
           ],
         ),
         const SizedBox(height: AppTheme.spacingM),
 
-        // 3 Top KPI Cards (Rainfall & Evapotranspiration removed)
+        if (isRefreshPending && !hasApiError) ...[
+          DataUnavailableNotice(
+            icon: Icons.hourglass_top_rounded,
+            title: 'Loading / refresh pending',
+            message:
+                'The backend is currently refreshing NWDP state caches. $effectiveState readings will populate once its scheduled refresh completes.',
+          ),
+          const SizedBox(height: AppTheme.spacingM),
+        ] else if (hasApiError) ...[
+          const DataUnavailableNotice(
+            icon: Icons.cloud_off_outlined,
+            title: 'Backend/API unavailable',
+            message:
+                'Could not reach the NWDP groundwater API. Start the backend service and pull to refresh.',
+          ),
+          const SizedBox(height: AppTheme.spacingM),
+        ],
+
+        // 3 Top KPI Cards
         BreakpointBuilder(
           builder: (context, sizeClass) {
             final kpis = [
               StakeholderKpiCard(
-                label: 'Latest Water Level',
+                label: 'Average Groundwater Level',
                 value: waterLevelValue,
-                subtitle: liveStations.isAvailable
+                subtitle: avgGwl != null
                     ? (effectiveBlock != null
-                        ? '${effectiveBlock.displayName} (${effectiveBlock.normalizedCategory})'
-                        : 'Average below ground level')
-                    : 'Data unavailable',
+                        ? '${effectiveDistrict ?? effectiveState} mean (${effectiveBlock.displayName}: ${effectiveBlock.normalizedCategory})'
+                        : effectiveDistrict != null
+                            ? '$effectiveDistrict district mean'
+                            : '$effectiveState state summary mean')
+                    : (isRefreshPending
+                        ? 'Refresh pending'
+                        : 'Data unavailable'),
                 icon: Icons.waves,
                 accentColor: primary,
               ),
               StakeholderKpiCard(
                 label: 'Reporting Stations',
-                value: liveStations.isAvailable
-                    ? matchingStations.length.toString()
-                    : '—',
-                subtitle: liveStations.isAvailable
-                    ? '${matchingStations.length} operational'
-                    : 'Data unavailable',
+                value: reportingKpiValue,
+                subtitle: reportingKpiSub,
                 icon: Icons.sensors,
                 accentColor: AppTheme.normalColor,
               ),
               StakeholderKpiCard(
-                label: 'Data Freshness',
-                value: freshnessValue,
-                subtitle: freshnessSub,
+                label: 'Latest observation',
+                value: observationValue,
+                subtitle: observationSub,
                 icon: Icons.access_time,
                 accentColor: theme.colorScheme.secondary,
               ),
@@ -230,13 +323,13 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
             final analysisCard = _buildAnalysisCard(
               context,
               waterLevelValue: waterLevelValue,
-              stationCount: liveStations.isAvailable
-                  ? '${matchingStations.length} / ${matchingStations.length}'
+              stationCount: reportingCount != null && totalStationsCount != null
+                  ? '$reportingCount / $totalStationsCount'
                   : '—',
-              isAvailable: liveStations.isAvailable,
+              isAvailable: hasObservations,
+              isRefreshPending: isRefreshPending,
             );
-            final rechargeCard =
-                _buildRechargeCard(context, rechargeAsync);
+            final rechargeCard = _buildRechargeCard(context);
 
             if (!sizeClass.isExpandedOrLarger) {
               return Column(
@@ -265,8 +358,11 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
         // Recent Station Readings Table
         _buildRecentReadingsCard(
           context,
-          liveStations: liveStations,
-          matchingStations: matchingStations,
+          readings: matchingReadings,
+          isLoading: readingsStateAsync.isLoading,
+          hasError: readingsStateAsync.hasError,
+          isRefreshPending: isRefreshPending,
+          effectiveState: effectiveState,
         ),
       ],
     );
@@ -277,6 +373,7 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
     required String waterLevelValue,
     required String stationCount,
     required bool isAvailable,
+    required bool isRefreshPending,
   }) {
     final theme = Theme.of(context);
     final primary = theme.colorScheme.primary;
@@ -318,7 +415,9 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Text(
-                    isAvailable ? 'Live Monitoring' : 'Offline',
+                    isAvailable
+                        ? 'NWDP Active'
+                        : (isRefreshPending ? 'Pending' : 'Unavailable'),
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: isAvailable ? AppTheme.normalColor : Colors.grey[700],
                       fontWeight: FontWeight.bold,
@@ -335,7 +434,7 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
               children: [
                 ReadableText(
                   child: Text(
-                    'Current, observed indicators from reporting stations in the selected area.',
+                    'Observed NWDP groundwater indicators for the selected state or district.',
                     style: theme.textTheme.bodySmall,
                   ),
                 ),
@@ -343,20 +442,20 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
                 _IndicatorRow(
                   icon: Icons.waves,
                   iconColor: primary,
-                  title: 'Latest Water Level',
-                  subtitle: 'Current groundwater level (below ground level)',
+                  title: 'Average Groundwater Level',
+                  subtitle: 'Mean depth to water level (below ground level)',
                   valueText: waterLevelValue,
                   badgeText: isAvailable ? 'Observed' : 'Unavailable',
                   badgeColor: isAvailable ? AppTheme.normalColor : Colors.grey,
                 ),
-                const Divider(height: 20),
+                const Divider(height: 18),
                 _IndicatorRow(
                   icon: Icons.sensors,
                   iconColor: AppTheme.normalColor,
                   title: 'Reporting Stations',
-                  subtitle: 'Total stations sending live data',
+                  subtitle: 'Stations with valid NWDP readings',
                   valueText: stationCount,
-                  badgeText: isAvailable ? 'Operational' : 'Unavailable',
+                  badgeText: isAvailable ? 'Reporting' : 'Unavailable',
                   badgeColor: isAvailable ? AppTheme.normalColor : Colors.grey,
                 ),
               ],
@@ -367,22 +466,9 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
     );
   }
 
-  Widget _buildRechargeCard(
-    BuildContext context,
-    AsyncValue<RechargeEstimationResult> rechargeAsync,
-  ) {
+  Widget _buildRechargeCard(BuildContext context) {
     final theme = Theme.of(context);
     final primary = theme.colorScheme.primary;
-    final res = rechargeAsync.valueOrNull;
-
-    final String rateValue;
-    if (rechargeAsync.isLoading) {
-      rateValue = 'Loading...';
-    } else if (res != null && res.isAvailable && res.rechargeRate != null) {
-      rateValue = '${res.rechargeRate} ${res.unit ?? ''}';
-    } else {
-      rateValue = '—';
-    }
 
     return CustomCard(
       padding: EdgeInsets.zero,
@@ -421,9 +507,9 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Text(
-                    'Model-Derived',
+                    'Unavailable',
                     style: theme.textTheme.labelSmall?.copyWith(
-                      color: primary,
+                      color: Colors.grey[700],
                       fontWeight: FontWeight.bold,
                     ),
                   ),
@@ -438,29 +524,29 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
               children: [
                 ReadableText(
                   child: Text(
-                    'Estimated groundwater recharge based on a hydrological groundwater balance (HGB) model. Provisional / model-derived rate, not field-measured.',
+                    'No groundwater recharge estimation endpoint is exposed by the current NWDP backend.',
                     style: theme.textTheme.bodySmall,
                   ),
                 ),
                 const SizedBox(height: AppTheme.spacingM),
-                _SimpleMetricLine(
+                const _SimpleMetricLine(
                   icon: Icons.water_drop_outlined,
                   title: 'Recharge Rate',
-                  subtitle: 'Estimated groundwater recharge',
-                  value: rateValue,
+                  subtitle: 'Endpoint not available',
+                  value: '—',
                 ),
                 const Divider(height: 18),
                 const _SimpleMetricLine(
                   icon: Icons.calendar_today_outlined,
                   title: 'Seasonal Context',
-                  subtitle: 'Current hydrological season',
+                  subtitle: 'Endpoint not available',
                   value: '—',
                 ),
                 const Divider(height: 18),
                 const _SimpleMetricLine(
                   icon: Icons.verified_outlined,
                   title: 'Estimate Confidence',
-                  subtitle: 'Model reliability for current period',
+                  subtitle: 'Endpoint not available',
                   value: '—',
                 ),
               ],
@@ -473,11 +559,14 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
 
   Widget _buildRecentReadingsCard(
     BuildContext context, {
-    required LiveStationsResult liveStations,
-    required List<Station> matchingStations,
+    required List<NwdpReading> readings,
+    required bool isLoading,
+    required bool hasError,
+    required bool isRefreshPending,
+    required String effectiveState,
   }) {
     final theme = Theme.of(context);
-    final rows = matchingStations.take(6).toList();
+    final rows = readings.take(8).toList();
 
     return CustomCard(
       child: Column(
@@ -503,16 +592,28 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
             ],
           ),
           const SizedBox(height: AppTheme.spacingS),
-          if (!liveStations.isAvailable)
+          if (isLoading && rows.isEmpty)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 24),
+              child: Center(child: CircularProgressIndicator()),
+            )
+          else if (hasError)
             const DataUnavailableNotice(
-              title: 'Data unavailable',
+              title: 'Backend/API unavailable',
               message:
-                  'Live station reading endpoint is not connected yet. Real readings will appear automatically once backend integration is active.',
+                  'Could not fetch station readings from `/api/v1/nwdp/readings`.',
+            )
+          else if (isRefreshPending)
+            DataUnavailableNotice(
+              icon: Icons.hourglass_top_rounded,
+              title: 'Loading / refresh pending',
+              message:
+                  'Waiting for backend NWDP cache refresh for $effectiveState.',
             )
           else if (rows.isEmpty)
             const DataUnavailableNotice(
-              title: 'No matching stations',
-              message: 'No stations match the selected State / District.',
+              title: 'No reading available',
+              message: 'No NWDP readings available for the selected State / District.',
             )
           else
             SingleChildScrollView(
@@ -524,19 +625,32 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
                 dataRowMaxHeight: 48,
                 columns: const [
                   DataColumn(label: Text('Station Name')),
-                  DataColumn(label: Text('Groundwater Level (m bgl)')),
+                  DataColumn(label: Text('Latest GWL (m)')),
+                  DataColumn(label: Text('Change vs previous reading')),
                   DataColumn(label: Text('Observation Time')),
                   DataColumn(label: Text('Status')),
                 ],
-                rows: rows.map((s) {
+                rows: rows.map((r) {
+                  final gwl = r.latest?.gwl;
+                  final delta = r.changeVsPrevious;
+                  final ts = r.latest?.timestamp;
+                  final deltaText = delta == null
+                      ? '—'
+                      : '${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)} m';
+                  final obsText = ts != null
+                      ? DateFormat('dd MMM yyyy, HH:mm').format(ts)
+                      : (r.latest?.rawTimestamp.isNotEmpty == true
+                          ? r.latest!.rawTimestamp
+                          : '—');
                   return DataRow(
                     cells: [
-                      DataCell(Text(s.name)),
-                      DataCell(Text(s.latestWaterLevel.toStringAsFixed(2))),
+                      DataCell(Text(r.station.isEmpty ? r.id : r.station)),
                       DataCell(
-                        Text(DateFormat('dd MMM yyyy, HH:mm').format(s.lastUpdatedAt)),
+                        Text(gwl != null ? gwl.toStringAsFixed(2) : '—'),
                       ),
-                      DataCell(Text(s.status)),
+                      DataCell(Text(deltaText)),
+                      DataCell(Text(obsText)),
+                      DataCell(Text(classifyGwlStatus(gwl))),
                     ],
                   );
                 }).toList(),

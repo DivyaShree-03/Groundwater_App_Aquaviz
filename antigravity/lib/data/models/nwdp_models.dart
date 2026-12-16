@@ -1,0 +1,409 @@
+import '../../domain/entities/station.dart';
+
+/// Safe numeric and timestamp parsing helpers for NWDP API responses.
+double? parseNwdpDouble(dynamic value) {
+  if (value == null) return null;
+  if (value is num) {
+    final d = value.toDouble();
+    return d.isFinite ? d : null;
+  }
+  final parsed = double.tryParse(value.toString().trim());
+  if (parsed == null || !parsed.isFinite) return null;
+  return parsed;
+}
+
+int parseNwdpInt(dynamic value, {int fallback = 0}) {
+  if (value == null) return fallback;
+  if (value is int) return value;
+  if (value is num) return value.toInt();
+  return int.tryParse(value.toString().trim()) ?? fallback;
+}
+
+DateTime? parseNwdpTimestamp(dynamic value) {
+  if (value == null) return null;
+  final raw = value.toString().trim();
+  if (raw.isEmpty) return null;
+  final direct = DateTime.tryParse(raw);
+  if (direct != null) return direct;
+  // Handle "YYYY-MM-DD HH:MM" or "YYYY-MM-DD HH:MM:SS"
+  final normalized = raw.replaceFirst(' ', 'T');
+  return DateTime.tryParse(normalized);
+}
+
+/// Preserves existing frontend station status thresholds based on absolute
+/// depth to water level (m bgl). Returns `'unavailable'` when [gwl] is null.
+String classifyGwlStatus(double? gwl) {
+  if (gwl == null) return 'unavailable';
+  final absLevel = gwl.abs();
+  if (absLevel > 40) return 'over-exploitation';
+  if (absLevel > 20) return 'critical';
+  if (absLevel > 10) return 'semi critical';
+  return 'safe';
+}
+
+class NwdpStatesResponse {
+  const NwdpStatesResponse({
+    required this.source,
+    required this.totalStates,
+    required this.states,
+  });
+
+  final String source;
+  final int totalStates;
+  final List<String> states;
+
+  factory NwdpStatesResponse.fromJson(Map<String, dynamic> json) {
+    final rawStates = json['states'] as List<dynamic>? ?? const [];
+    final states = rawStates
+        .map((e) => e.toString().trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
+    return NwdpStatesResponse(
+      source: (json['source'] ?? 'NWDP').toString(),
+      totalStates: parseNwdpInt(json['total_states'], fallback: states.length),
+      states: states,
+    );
+  }
+}
+
+class NwdpStation {
+  const NwdpStation({
+    required this.id,
+    required this.station,
+    required this.state,
+    required this.district,
+    this.latitude,
+    this.longitude,
+    this.agency,
+    this.tehsil,
+    this.block,
+    this.village,
+  });
+
+  final String id;
+  final String station;
+  final String state;
+  final String district;
+  final double? latitude;
+  final double? longitude;
+  final String? agency;
+  final String? tehsil;
+  final String? block;
+  final String? village;
+
+  bool get hasCoordinates => latitude != null && longitude != null;
+
+  factory NwdpStation.fromJson(Map<String, dynamic> json) {
+    String? optionalString(dynamic v) {
+      if (v == null) return null;
+      final s = v.toString().trim();
+      return s.isEmpty ? null : s;
+    }
+
+    return NwdpStation(
+      id: (json['id'] ?? '').toString().trim(),
+      station: (json['station'] ?? '').toString().trim(),
+      state: (json['state'] ?? '').toString().trim(),
+      district: (json['district'] ?? '').toString().trim(),
+      latitude: parseNwdpDouble(json['lat']),
+      longitude: parseNwdpDouble(json['long']),
+      agency: optionalString(json['agency']),
+      tehsil: optionalString(json['tehsil']),
+      block: optionalString(json['block']),
+      village: optionalString(json['village']),
+    );
+  }
+}
+
+class NwdpObservation {
+  const NwdpObservation({
+    this.gwl,
+    required this.rawTimestamp,
+    this.timestamp,
+  });
+
+  final double? gwl;
+  final String rawTimestamp;
+  final DateTime? timestamp;
+
+  factory NwdpObservation.fromJson(Map<String, dynamic> json) {
+    final rawTs = (json['timestamp'] ?? '').toString().trim();
+    return NwdpObservation(
+      gwl: parseNwdpDouble(json['gwl']),
+      rawTimestamp: rawTs,
+      timestamp: parseNwdpTimestamp(rawTs),
+    );
+  }
+}
+
+class NwdpReading {
+  const NwdpReading({
+    required this.id,
+    required this.station,
+    required this.state,
+    required this.district,
+    this.latitude,
+    this.longitude,
+    this.latest,
+    this.previous,
+  });
+
+  final String id;
+  final String station;
+  final String state;
+  final String district;
+  final double? latitude;
+  final double? longitude;
+  final NwdpObservation? latest;
+  final NwdpObservation? previous;
+
+  bool get hasCoordinates => latitude != null && longitude != null;
+
+  double? get changeVsPrevious {
+    final curr = latest?.gwl;
+    final prev = previous?.gwl;
+    if (curr == null || prev == null) return null;
+    return curr - prev;
+  }
+
+  factory NwdpReading.fromJson(Map<String, dynamic> json) {
+    final latestRaw = json['latest'];
+    final prevRaw = json['previous'];
+    return NwdpReading(
+      id: (json['id'] ?? '').toString().trim(),
+      station: (json['station'] ?? '').toString().trim(),
+      state: (json['state'] ?? '').toString().trim(),
+      district: (json['district'] ?? '').toString().trim(),
+      latitude: parseNwdpDouble(json['lat']),
+      longitude: parseNwdpDouble(json['long']),
+      latest: latestRaw is Map<String, dynamic>
+          ? NwdpObservation.fromJson(latestRaw)
+          : null,
+      previous: prevRaw is Map<String, dynamic>
+          ? NwdpObservation.fromJson(prevRaw)
+          : null,
+    );
+  }
+
+  /// Converts to a [Station] entity only when a real [latest?.gwl],
+  /// coordinates, and timestamp exist. Returns `null` if required runtime
+  /// fields are missing so no fabricated zero coordinates or levels appear.
+  Station? toStationOrNull() {
+    final lat = latitude;
+    final lng = longitude;
+    final gwl = latest?.gwl;
+    final ts = latest?.timestamp;
+    if (lat == null || lng == null || gwl == null || ts == null) {
+      return null;
+    }
+    return Station(
+      id: id,
+      name: station.isEmpty ? id : station,
+      code: id,
+      latitude: lat,
+      longitude: lng,
+      state: state,
+      district: district,
+      basin: null,
+      status: classifyGwlStatus(gwl),
+      lastUpdatedAt: ts,
+      latestWaterLevel: gwl,
+    );
+  }
+}
+
+class NwdpSummary {
+  const NwdpSummary({
+    required this.source,
+    required this.state,
+    required this.totalStations,
+    required this.stationsWithReadings,
+    required this.stationsWithoutReadings,
+    this.average,
+    this.minimum,
+    this.maximum,
+  });
+
+  final String source;
+  final String state;
+  final int totalStations;
+  final int stationsWithReadings;
+  final int stationsWithoutReadings;
+  final double? average;
+  final double? minimum;
+  final double? maximum;
+
+  factory NwdpSummary.fromJson(Map<String, dynamic> json) {
+    final summary = json['summary'] as Map<String, dynamic>? ?? const {};
+    return NwdpSummary(
+      source: (json['source'] ?? 'NWDP').toString(),
+      state: (json['state'] ?? '').toString(),
+      totalStations: parseNwdpInt(summary['total_stations']),
+      stationsWithReadings: parseNwdpInt(summary['stations_with_readings']),
+      stationsWithoutReadings:
+          parseNwdpInt(summary['stations_without_readings']),
+      average: parseNwdpDouble(summary['average']),
+      minimum: parseNwdpDouble(summary['minimum']),
+      maximum: parseNwdpDouble(summary['maximum']),
+    );
+  }
+}
+
+class NwdpStorageBlock {
+  const NwdpStorageBlock({
+    required this.blockId,
+    required this.blockName,
+    required this.district,
+    this.meanLevelChangeM,
+    this.specificYield,
+    this.blockAreaM2,
+    this.changeInStorageM3,
+    required this.stationCount,
+    this.rawLatestObservation,
+    this.latestObservation,
+    this.rawOldestPreviousObservation,
+    this.oldestPreviousObservation,
+    this.latestGwl,
+  });
+
+  final String blockId;
+  final String blockName;
+  final String district;
+  final double? meanLevelChangeM;
+  final double? specificYield;
+  final double? blockAreaM2;
+  final double? changeInStorageM3;
+  final int stationCount;
+  final String? rawLatestObservation;
+  final DateTime? latestObservation;
+  final String? rawOldestPreviousObservation;
+  final DateTime? oldestPreviousObservation;
+  final double? latestGwl;
+
+  double? get changeInStorageMcm =>
+      changeInStorageM3 != null ? changeInStorageM3! / 1e6 : null;
+
+  factory NwdpStorageBlock.fromJson(Map<String, dynamic> json) {
+    final rawLatest = json['latest_observation']?.toString().trim();
+    final rawOldestPrev =
+        json['oldest_previous_observation']?.toString().trim();
+    return NwdpStorageBlock(
+      blockId: (json['block_id'] ?? '').toString().trim(),
+      blockName: (json['block_name'] ?? '').toString().trim(),
+      district: (json['district'] ?? '').toString().trim(),
+      meanLevelChangeM: parseNwdpDouble(json['mean_level_change_m']),
+      specificYield: parseNwdpDouble(json['specific_yield']),
+      blockAreaM2: parseNwdpDouble(json['block_area_m2']),
+      changeInStorageM3: parseNwdpDouble(json['change_in_storage_m3']),
+      stationCount: parseNwdpInt(json['station_count']),
+      rawLatestObservation:
+          rawLatest == null || rawLatest.isEmpty ? null : rawLatest,
+      latestObservation: parseNwdpTimestamp(rawLatest),
+      rawOldestPreviousObservation:
+          rawOldestPrev == null || rawOldestPrev.isEmpty ? null : rawOldestPrev,
+      oldestPreviousObservation: parseNwdpTimestamp(rawOldestPrev),
+      latestGwl: parseNwdpDouble(json['latest_gwl']),
+    );
+  }
+}
+
+class NwdpStorageChangeResponse {
+  const NwdpStorageChangeResponse({
+    required this.state,
+    this.district,
+    required this.totalBlocks,
+    required this.data,
+  });
+
+  final String state;
+  final String? district;
+  final int totalBlocks;
+  final List<NwdpStorageBlock> data;
+
+  factory NwdpStorageChangeResponse.fromJson(Map<String, dynamic> json) {
+    final rawList = json['data'] as List<dynamic>? ?? const [];
+    final items = rawList
+        .whereType<Map<String, dynamic>>()
+        .map(NwdpStorageBlock.fromJson)
+        .toList();
+    final rawDistrict = json['district']?.toString().trim();
+    return NwdpStorageChangeResponse(
+      state: (json['state'] ?? 'Kerala').toString(),
+      district: rawDistrict == null || rawDistrict.isEmpty ? null : rawDistrict,
+      totalBlocks: parseNwdpInt(json['total_blocks'], fallback: items.length),
+      data: items,
+    );
+  }
+}
+
+class NwdpStateCacheStatus {
+  const NwdpStateCacheStatus({
+    required this.status,
+    required this.totalStations,
+    required this.successfulReadingsThisRefresh,
+    required this.cachedStationCount,
+    this.rawCacheUpdatedAt,
+    this.cacheUpdatedAt,
+  });
+
+  final String status;
+  final int totalStations;
+  final int successfulReadingsThisRefresh;
+  final int cachedStationCount;
+  final String? rawCacheUpdatedAt;
+  final DateTime? cacheUpdatedAt;
+
+  factory NwdpStateCacheStatus.fromJson(Map<String, dynamic> json) {
+    final rawUpdated = json['cache_updated_at']?.toString().trim();
+    return NwdpStateCacheStatus(
+      status: (json['status'] ?? '').toString().trim(),
+      totalStations: parseNwdpInt(json['total_stations']),
+      successfulReadingsThisRefresh:
+          parseNwdpInt(json['successful_readings_this_refresh']),
+      cachedStationCount: parseNwdpInt(json['cached_station_count']),
+      rawCacheUpdatedAt:
+          rawUpdated == null || rawUpdated.isEmpty ? null : rawUpdated,
+      cacheUpdatedAt: parseNwdpTimestamp(rawUpdated),
+    );
+  }
+}
+
+class NwdpStatus {
+  const NwdpStatus({
+    required this.source,
+    required this.cache,
+  });
+
+  final String source;
+  final Map<String, NwdpStateCacheStatus> cache;
+
+  NwdpStateCacheStatus? statusForState(String stateName) {
+    final target = stateName.trim().toLowerCase();
+    for (final entry in cache.entries) {
+      if (entry.key.trim().toLowerCase() == target) {
+        return entry.value;
+      }
+    }
+    return null;
+  }
+
+  /// True when the backend has not finished populating [stateName] yet.
+  bool isRefreshPendingFor(String stateName) {
+    return statusForState(stateName) == null;
+  }
+
+  factory NwdpStatus.fromJson(Map<String, dynamic> json) {
+    final rawCache = json['cache'] as Map<String, dynamic>? ?? const {};
+    final parsed = <String, NwdpStateCacheStatus>{};
+    for (final entry in rawCache.entries) {
+      if (entry.value is Map<String, dynamic>) {
+        parsed[entry.key] =
+            NwdpStateCacheStatus.fromJson(entry.value as Map<String, dynamic>);
+      }
+    }
+    return NwdpStatus(
+      source: (json['source'] ?? 'NWDP').toString(),
+      cache: parsed,
+    );
+  }
+}

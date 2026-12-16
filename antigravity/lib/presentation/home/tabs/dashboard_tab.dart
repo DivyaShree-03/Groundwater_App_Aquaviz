@@ -9,8 +9,9 @@ import 'package:latlong2/latlong.dart';
 import '../../../core/layout/breakpoints.dart';
 import '../../../core/layout/content_frame.dart';
 import '../../../core/theme/app_theme.dart';
-import '../../../data/datasources/groundwater_remote_data_source.dart';
 import '../../../data/datasources/kerala_blocks_data_source.dart';
+import '../../../data/models/nwdp_models.dart';
+import '../../../data/repositories/nwdp_providers.dart';
 import '../../../domain/entities/kerala_block.dart';
 import '../../../domain/entities/station.dart';
 import '../../common/widgets/custom_card.dart';
@@ -40,24 +41,30 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
 
   @override
   Widget build(BuildContext context) {
+    final statesAsync = ref.watch(nwdpStatesProvider);
     final blocksAsync = ref.watch(keralaBlocksProvider);
-    final stationsAsync = ref.watch(liveStationsProvider);
     final mapStationsAsync = ref.watch(app_map.mapControllerProvider);
 
     final blocks = blocksAsync.valueOrNull ?? const <KeralaBlock>[];
-    final liveStations = stationsAsync.valueOrNull ??
-        const LiveStationsResult(stations: [], isAvailable: false);
     final mapStations = mapStationsAsync.valueOrNull ?? const <Station>[];
 
-    // Show Kerala only in State filter, reusing shared stakeholder filter helpers.
-    const List<String> states = ['Kerala'];
+    final states =
+        StakeholderAnalyticsHelper.statesFromNwdp(statesAsync.valueOrNull);
     final effectiveState =
         states.contains(_selectedState) ? _selectedState : 'Kerala';
+    final isKerala = effectiveState.toLowerCase() == 'kerala';
 
-    final districts = StakeholderAnalyticsHelper.districtsForState(
+    final stationsMetaAsync =
+        ref.watch(nwdpStationsByStateProvider(effectiveState));
+    final readingsStateAsync =
+        ref.watch(nwdpStateReadingsWithStatusProvider(effectiveState));
+    final summaryAsync = ref.watch(nwdpSummaryByStateProvider(effectiveState));
+
+    final stationsMeta = stationsMetaAsync.valueOrNull ?? const <NwdpStation>[];
+    final districts = StakeholderAnalyticsHelper.districtsFromNwdp(
       state: effectiveState,
+      stations: stationsMeta,
       keralaBlocks: blocks,
-      liveStations: liveStations,
     );
     final effectiveDistrict =
         _selectedDistrict != null && districts.contains(_selectedDistrict)
@@ -75,31 +82,51 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
       blockCode: _selectedBlockCode,
       keralaBlocks: blocks,
     );
-    final effectiveBlock = _selectedBlockCode != null &&
+    final effectiveBlock = isKerala &&
+            _selectedBlockCode != null &&
             districtBlocks.any((b) => b.code == _selectedBlockCode)
         ? districtBlocks.firstWhere((b) => b.code == _selectedBlockCode)
         : null;
 
-    final matchingStations = StakeholderAnalyticsHelper.filterStations(
-      state: effectiveState,
-      district: effectiveDistrict,
-      liveStations: liveStations,
+    final readingsBundle = readingsStateAsync.valueOrNull;
+    final allReadings = readingsBundle?.readings ?? const <NwdpReading>[];
+    final matchingReadings = StakeholderAnalyticsHelper.filterReadingsByDistrict(
+      allReadings,
+      effectiveDistrict,
     );
+    final matchingMeta = StakeholderAnalyticsHelper.filterNwdpStationsByDistrict(
+      stationsMeta,
+      effectiveDistrict,
+    );
+    final summary = summaryAsync.valueOrNull;
+    final isRefreshPending = readingsBundle?.isRefreshPending ?? false;
+    final hasApiError = readingsStateAsync.hasError && summaryAsync.hasError;
 
-    final visibleMapStations = effectiveDistrict == null
-        ? mapStations
-        : mapStations
-            .where((s) =>
-                s.state.trim().toLowerCase() == effectiveState.toLowerCase() &&
-                s.district.trim().toLowerCase() ==
-                    effectiveDistrict.toLowerCase())
-            .toList();
+    final readingMapStations = matchingReadings
+        .map((r) => r.toStationOrNull())
+        .whereType<Station>()
+        .toList();
+    final visibleMapStations = readingMapStations.isNotEmpty
+        ? readingMapStations
+        : (effectiveDistrict == null
+            ? mapStations
+            : mapStations
+                .where((s) =>
+                    s.state.trim().toLowerCase() ==
+                        effectiveState.toLowerCase() &&
+                    s.district.trim().toLowerCase() ==
+                        effectiveDistrict.toLowerCase())
+                .toList());
 
     final theme = Theme.of(context);
 
     return RefreshIndicator(
       onRefresh: () async {
-        ref.invalidate(liveStationsProvider);
+        ref.invalidate(nwdpStatesProvider);
+        ref.invalidate(nwdpStatusProvider);
+        ref.invalidate(nwdpStationsByStateProvider(effectiveState));
+        ref.invalidate(nwdpStateReadingsWithStatusProvider(effectiveState));
+        ref.invalidate(nwdpSummaryByStateProvider(effectiveState));
         ref.invalidate(app_map.mapControllerProvider);
         await ref.read(homeControllerProvider.notifier).refresh();
       },
@@ -110,11 +137,11 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 1. Welcome Banner (Image 2: "Welcome" only, no username)
+              // 1. Welcome Banner ("Welcome" only, no username)
               _buildWelcomeBanner(context),
               const SizedBox(height: AppTheme.spacingM),
 
-              // 2. State (Kerala) / District / Block Filters + Clear filters
+              // 2. State / District / Block Filters + Clear filters
               _buildFilterSection(
                 context,
                 states: states,
@@ -129,12 +156,18 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
               // 3. 4 KPI Summary Cards
               _buildKpiRow(
                 context,
-                liveStations: liveStations,
-                matchingStations: matchingStations,
+                statesCount: states.length,
+                districtsCount: districts.length,
+                summary: summary,
+                matchingReadings: matchingReadings,
+                matchingMetaCount: matchingMeta.length,
+                isLoading: readingsStateAsync.isLoading || summaryAsync.isLoading,
+                hasError: hasApiError,
+                isRefreshPending: isRefreshPending,
               ),
               const SizedBox(height: AppTheme.spacingM),
 
-              // 4. Interactive Map Card (entire section clickable) + ATTENTION Card
+              // 4. Interactive Map Card + ATTENTION Card
               BreakpointBuilder(
                 builder: (context, sizeClass) {
                   final mapCard = _buildClickableMapCard(
@@ -147,10 +180,15 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
                   );
                   final attentionCard = _buildAttentionCard(
                     context,
-                    liveStations: liveStations,
-                    matchingStations: matchingStations,
+                    summary: summary,
+                    matchingReadings: matchingReadings,
+                    matchingMetaCount: matchingMeta.length,
                     filteredBlocks: filteredBlocks,
-                    hasBlockDataset: effectiveState.toLowerCase() == 'kerala',
+                    hasBlockDataset: isKerala,
+                    isRefreshPending: isRefreshPending,
+                    hasError: hasApiError,
+                    isLoading:
+                        readingsStateAsync.isLoading || summaryAsync.isLoading,
                   );
 
                   if (!sizeClass.isExpandedOrLarger) {
@@ -178,8 +216,11 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
               // 5. Recent Monitoring Data Card
               _buildRecentMonitoringCard(
                 context,
-                liveStations: liveStations,
-                matchingStations: matchingStations,
+                effectiveState: effectiveState,
+                readings: matchingReadings,
+                isLoading: readingsStateAsync.isLoading,
+                hasError: readingsStateAsync.hasError,
+                isRefreshPending: isRefreshPending,
               ),
               const SizedBox(height: AppTheme.spacingM),
             ],
@@ -362,59 +403,73 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
 
   Widget _buildKpiRow(
     BuildContext context, {
-    required LiveStationsResult liveStations,
-    required List<Station> matchingStations,
+    required int statesCount,
+    required int districtsCount,
+    required NwdpSummary? summary,
+    required List<NwdpReading> matchingReadings,
+    required int matchingMetaCount,
+    required bool isLoading,
+    required bool hasError,
+    required bool isRefreshPending,
   }) {
     final now = DateTime.now();
-    final staleCount = liveStations.isAvailable
-        ? matchingStations
-            .where((s) => now.difference(s.lastUpdatedAt).inDays > 7)
-            .length
-        : 0;
+    final bool isStateScope = matchingMetaCount == 0 ||
+        (summary != null && matchingMetaCount == summary.totalStations);
+    final int? reportingStations = isStateScope && summary != null
+        ? summary.stationsWithReadings
+        : (!isLoading && !hasError
+            ? matchingReadings.where((r) => r.latest?.gwl != null).length
+            : null);
+    final int? missingStations = isStateScope && summary != null
+        ? summary.stationsWithoutReadings
+        : (reportingStations != null && matchingMetaCount > 0
+            ? (matchingMetaCount - reportingStations).clamp(0, matchingMetaCount)
+            : null);
 
-    final stateCount = liveStations.isAvailable
-        ? matchingStations
-            .map((s) => s.state.trim())
-            .where((s) => s.isNotEmpty)
-            .toSet()
-            .length
-        : 0;
-    final districtCount = liveStations.isAvailable
-        ? matchingStations
-            .map((s) => s.district.trim())
-            .where((d) => d.isNotEmpty)
-            .toSet()
-            .length
-        : 0;
+    final staleCount = matchingReadings
+        .where((r) =>
+            r.latest?.timestamp != null &&
+            now.difference(r.latest!.timestamp!).inDays > 7)
+        .length;
 
+    final DateTime? latestObs =
+        StakeholderAnalyticsHelper.maxLatestTimestamp(matchingReadings);
     String resolvedDate = '—';
-    String resolvedTime = 'Data unavailable';
-    if (liveStations.isAvailable && matchingStations.isNotEmpty) {
-      final latest = matchingStations
-          .map((s) => s.lastUpdatedAt)
-          .reduce((a, b) => a.isAfter(b) ? a : b);
-      resolvedDate = DateFormat('dd MMM yyyy').format(latest);
-      resolvedTime = DateFormat('HH:mm').format(latest);
+    String resolvedTime = hasError
+        ? 'Backend/API unavailable'
+        : (isRefreshPending ? 'Refresh pending' : 'No observation');
+    if (latestObs != null) {
+      resolvedDate = DateFormat('dd MMM yyyy').format(latestObs);
+      resolvedTime = DateFormat('HH:mm').format(latestObs);
+    } else if (isLoading) {
+      resolvedDate = '...';
+      resolvedTime = 'Loading';
     }
 
     final kpis = [
       StakeholderKpiCard(
         label: 'REPORTING STATIONS',
-        value: liveStations.isAvailable
-            ? matchingStations.length.toString()
-            : '—',
-        subtitle: liveStations.isAvailable
-            ? 'Latest reporting cycle'
-            : 'Data unavailable',
+        value: isLoading && reportingStations == null
+            ? '...'
+            : (isRefreshPending
+                ? 'Pending'
+                : (reportingStations != null && !hasError
+                    ? reportingStations.toString()
+                    : '—')),
+        subtitle: hasError
+            ? 'Backend/API unavailable'
+            : (isRefreshPending
+                ? 'Loading / refresh pending'
+                : 'NWDP reporting cycle'),
         icon: Icons.sensors,
         accentColor: Theme.of(context).colorScheme.primary,
       ),
       StakeholderKpiCard(
         label: 'GEOGRAPHIC COVERAGE',
-        value: liveStations.isAvailable ? '$stateCount States' : '—',
-        subtitle: liveStations.isAvailable
-            ? '$districtCount Districts'
-            : 'Data unavailable',
+        value: statesCount > 0 ? '$statesCount States' : '—',
+        subtitle: districtsCount > 0
+            ? '$districtsCount Districts'
+            : 'Loading districts',
         icon: Icons.location_on_outlined,
         accentColor: AppTheme.normalColor,
       ),
@@ -427,10 +482,18 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
       ),
       StakeholderKpiCard(
         label: 'DATA GAPS',
-        value: liveStations.isAvailable ? '$staleCount Stations' : '—',
-        subtitle: liveStations.isAvailable
-            ? 'Missing / stale observations'
-            : 'Data unavailable',
+        value: hasError
+            ? '—'
+            : (isRefreshPending
+                ? 'Pending'
+                : (missingStations != null
+                    ? '${missingStations + staleCount} Stations'
+                    : '—')),
+        subtitle: hasError
+            ? 'Backend/API unavailable'
+            : (isRefreshPending
+                ? 'Refresh pending'
+                : 'Missing or >7d stale'),
         icon: Icons.warning_amber_rounded,
         accentColor: AppTheme.warningColor,
       ),
@@ -721,18 +784,37 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
 
   Widget _buildAttentionCard(
     BuildContext context, {
-    required LiveStationsResult liveStations,
-    required List<Station> matchingStations,
+    required NwdpSummary? summary,
+    required List<NwdpReading> matchingReadings,
+    required int matchingMetaCount,
     required List<KeralaBlock> filteredBlocks,
     required bool hasBlockDataset,
+    required bool isRefreshPending,
+    required bool hasError,
+    required bool isLoading,
   }) {
     final theme = Theme.of(context);
     final now = DateTime.now();
-    final staleCount = liveStations.isAvailable
-        ? matchingStations
-            .where((s) => now.difference(s.lastUpdatedAt).inDays > 7)
-            .length
-        : 0;
+    final staleCount = matchingReadings
+        .where((r) =>
+            r.latest?.timestamp != null &&
+            now.difference(r.latest!.timestamp!).inDays > 7)
+        .length;
+
+    final int? reporting = summary != null &&
+            (matchingMetaCount == 0 ||
+                matchingMetaCount == summary.totalStations)
+        ? summary.stationsWithReadings
+        : (!isLoading && !hasError
+            ? matchingReadings.where((r) => r.latest?.gwl != null).length
+            : null);
+    final int? missingCount = summary != null &&
+            (matchingMetaCount == 0 ||
+                matchingMetaCount == summary.totalStations)
+        ? summary.stationsWithoutReadings
+        : (reporting != null && matchingMetaCount > 0
+            ? (matchingMetaCount - reporting).clamp(0, matchingMetaCount)
+            : null);
 
     final counts = StakeholderAnalyticsHelper.classifyBlocks(filteredBlocks);
     final criticalText = hasBlockDataset && filteredBlocks.isNotEmpty
@@ -774,17 +856,27 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
           const SizedBox(height: 8),
           _AttentionTile(
             icon: Icons.sensors_off_outlined,
-            title: liveStations.isAvailable ? '0 stations' : '—',
-            subtitle: liveStations.isAvailable
-                ? 'No recent observation'
-                : 'Live telemetry unavailable',
+            title: hasError
+                ? '—'
+                : (isRefreshPending
+                    ? 'Pending'
+                    : (missingCount != null
+                        ? '$missingCount stations'
+                        : '—')),
+            subtitle: hasError
+                ? 'Backend/API unavailable'
+                : (isRefreshPending
+                    ? 'Loading / refresh pending'
+                    : 'Stations without readings'),
             color: theme.colorScheme.primary,
           ),
           const SizedBox(height: 8),
           _AttentionTile(
             icon: Icons.schedule,
-            title: liveStations.isAvailable ? '$staleCount stations' : '—',
-            subtitle: 'Observation older than expected',
+            title: !hasError && !isRefreshPending && matchingReadings.isNotEmpty
+                ? '$staleCount stations'
+                : '—',
+            subtitle: 'Observation older than 7 days',
             color: theme.colorScheme.secondary,
           ),
           const SizedBox(height: 14),
@@ -822,11 +914,14 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
 
   Widget _buildRecentMonitoringCard(
     BuildContext context, {
-    required LiveStationsResult liveStations,
-    required List<Station> matchingStations,
+    required String effectiveState,
+    required List<NwdpReading> readings,
+    required bool isLoading,
+    required bool hasError,
+    required bool isRefreshPending,
   }) {
     final theme = Theme.of(context);
-    final rows = matchingStations.take(5).toList();
+    final rows = readings.take(5).toList();
 
     return CustomCard(
       child: Column(
@@ -853,15 +948,27 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
             ],
           ),
           const SizedBox(height: AppTheme.spacingS),
-          if (!liveStations.isAvailable)
+          if (isLoading && rows.isEmpty)
+            const Padding(
+              padding: EdgeInsets.symmetric(vertical: 24),
+              child: Center(child: CircularProgressIndicator()),
+            )
+          else if (hasError)
             const DataUnavailableNotice(
-              title: 'Data unavailable',
+              title: 'Backend/API unavailable',
               message:
-                  'Live station readings are not connected yet. Real station observations will appear here once backend integration is active.',
+                  'Could not reach `/api/v1/nwdp/readings`. Ensure the FastAPI backend is running on http://127.0.0.1:8000.',
+            )
+          else if (isRefreshPending)
+            DataUnavailableNotice(
+              icon: Icons.hourglass_top_rounded,
+              title: 'Loading / refresh pending',
+              message:
+                  'NWDP scheduler is refreshing $effectiveState readings. Observations will populate automatically when ready.',
             )
           else if (rows.isEmpty)
             const DataUnavailableNotice(
-              title: 'No matching stations',
+              title: 'No reading available',
               message: 'No stations match the current State / District filter.',
             )
           else
@@ -875,22 +982,30 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
                 columns: const [
                   DataColumn(label: Text('Station')),
                   DataColumn(label: Text('District')),
-                  DataColumn(label: Text('Groundwater level')),
+                  DataColumn(label: Text('Latest GWL (m)')),
+                  DataColumn(label: Text('Change vs previous reading')),
                   DataColumn(label: Text('Observation')),
                 ],
-                rows: rows.map((s) {
+                rows: rows.map((r) {
+                  final gwl = r.latest?.gwl;
+                  final delta = r.changeVsPrevious;
+                  final ts = r.latest?.timestamp;
                   return DataRow(
                     cells: [
-                      DataCell(Text(s.name)),
-                      DataCell(Text('${s.district}, ${s.state}')),
+                      DataCell(Text(r.station.isEmpty ? r.id : r.station)),
+                      DataCell(Text('${r.district}, ${r.state}')),
                       DataCell(
-                        Text('${s.latestWaterLevel.toStringAsFixed(1)} m'),
+                        Text(gwl != null ? '${gwl.toStringAsFixed(2)} m' : '—'),
                       ),
                       DataCell(
-                        Text(
-                          DateFormat('dd MMM yyyy, HH:mm')
-                              .format(s.lastUpdatedAt),
-                        ),
+                        Text(delta != null
+                            ? '${delta > 0 ? '+' : ''}${delta.toStringAsFixed(2)} m'
+                            : '—'),
+                      ),
+                      DataCell(
+                        Text(ts != null
+                            ? DateFormat('dd MMM yyyy, HH:mm').format(ts)
+                            : (r.latest?.rawTimestamp ?? '—')),
                       ),
                     ],
                   );

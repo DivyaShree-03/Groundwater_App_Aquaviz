@@ -1,7 +1,9 @@
 class AppConfig {
   static const String appName = 'NOVA';
-  static const String apiBaseUrl =
-      'https://api.antigravity.gov.in/v1'; // Placeholder
+  static const String apiBaseUrl = String.fromEnvironment(
+    'API_BASE_URL',
+    defaultValue: 'http://127.0.0.1:8000',
+  );
 
   // Timeouts
   static const int connectTimeout = 30000;
@@ -12,5 +14,5 @@ class AppConfig {
 
   // Feature Flags
   static const bool enableLogging = true;
-  static const bool useMockData = true;
+  static const bool useMockData = false;
 }

@@ -1,0 +1,1651 @@
+{
+    "state": "Delhi",
+    "station_candidate_count": 47,
+    "stations": [
+        {
+            "station_id": "NWDP_DEL_2C87D3965B7B",
+            "station_name": "Bakoli Deep Pz",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Bakoli Deep Pz",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH",
+                "latitude": "28.81530000",
+                "longitude": "77.15170000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bakoli Deep Pz",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH",
+                    "latitude": "28.81530000",
+                    "longitude": "77.15170000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_BA9800396538",
+            "station_name": "Bakolishallow",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Bakolishallow",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH",
+                "latitude": "28.81530000",
+                "longitude": "77.15170000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bakolishallow",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH",
+                    "latitude": "28.81530000",
+                    "longitude": "77.15170000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_EB72569F1479",
+            "station_name": "Bawana DJB WTP_1",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Bawana DJB WTP_1",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH",
+                "latitude": "28.82330000",
+                "longitude": "77.05360000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bawana DJB WTP_1",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH",
+                    "latitude": "28.82330000",
+                    "longitude": "77.05360000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_9FB913F81E4A",
+            "station_name": "Burari OJB Ex. Eng Office",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Burari OJB Ex. Eng Office",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "CENTRAL",
+                "latitude": "28.73320000",
+                "longitude": "77.19740000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Burari OJB Ex. Eng Office",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "CENTRAL",
+                    "latitude": "28.73320000",
+                    "longitude": "77.19740000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_012EB4572BFF",
+            "station_name": "Coronation Pillar",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Coronation Pillar",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH",
+                "latitude": "28.72450000",
+                "longitude": "77.19250000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Coronation Pillar",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH",
+                    "latitude": "28.72450000",
+                    "longitude": "77.19250000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_51A23B405909",
+            "station_name": "Daryapur Khurd_1",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Daryapur Khurd_1",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "SOUTH WEST",
+                "latitude": "28.53420000",
+                "longitude": "76.90860000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Daryapur Khurd_1",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "SOUTH WEST",
+                    "latitude": "28.53420000",
+                    "longitude": "76.90860000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_850807F0F078",
+            "station_name": "gazipur crossing pz",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "gazipur crossing pz",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "EAST",
+                "latitude": "28.62805600",
+                "longitude": "77.31805600",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "gazipur crossing pz",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "EAST",
+                    "latitude": "28.62805600",
+                    "longitude": "77.31805600",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_F83E77416B39",
+            "station_name": "Janakpuri Pz_1",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Janakpuri Pz_1",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "WEST",
+                "latitude": "28.63000000",
+                "longitude": "77.09138889",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Janakpuri Pz_1",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "WEST",
+                    "latitude": "28.63000000",
+                    "longitude": "77.09138889",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_311093BFDBD7",
+            "station_name": "Kabulline Pz",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Kabulline Pz",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.59220000",
+                "longitude": "77.12750000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kabulline Pz",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.59220000",
+                    "longitude": "77.12750000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_FF78ED3221B2",
+            "station_name": "Keshopur DJB WTP",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Keshopur DJB WTP",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "WEST",
+                "latitude": "28.65250000",
+                "longitude": "77.08638889",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Keshopur DJB WTP",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "WEST",
+                    "latitude": "28.65250000",
+                    "longitude": "77.08638889",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_62EB231410C6",
+            "station_name": "Kewal Park",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Kewal Park",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH",
+                "latitude": "28.71850000",
+                "longitude": "77.18120000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kewal Park",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH",
+                    "latitude": "28.71850000",
+                    "longitude": "77.18120000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_E43E6D16D8EC",
+            "station_name": "Khera Kalan Pz_1",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Khera Kalan Pz_1",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH",
+                "latitude": "28.76940000",
+                "longitude": "77.11810000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Khera Kalan Pz_1",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH",
+                    "latitude": "28.76940000",
+                    "longitude": "77.11810000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_29128392D748",
+            "station_name": "Lalita Park (Pz)",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Lalita Park (Pz)",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "Nazul Land",
+                "latitude": "28.63250000",
+                "longitude": "77.27170000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Lalita Park (Pz)",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "Nazul Land",
+                    "latitude": "28.63250000",
+                    "longitude": "77.27170000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_5B8863B3430C",
+            "station_name": "LodhiGarden (Deep)",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "LodhiGarden (Deep)",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.59030000",
+                "longitude": "77.21640000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "LodhiGarden (Deep)",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.59030000",
+                    "longitude": "77.21640000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_2789FF048BC8",
+            "station_name": "LodhiGarden(5hallow)",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "LodhiGarden(5hallow)",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.59030000",
+                "longitude": "77.21640000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "LodhiGarden(5hallow)",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.59030000",
+                    "longitude": "77.21640000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_3BE74D6BB104",
+            "station_name": "Majara Dabas_1",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Majara Dabas_1",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH WEST",
+                "latitude": "28.75560000",
+                "longitude": "77.00580000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Majara Dabas_1",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH WEST",
+                    "latitude": "28.75560000",
+                    "longitude": "77.00580000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_7A94102D259B",
+            "station_name": "Narela DJB WTP",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Narela DJB WTP",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH",
+                "latitude": "28.83666667",
+                "longitude": "77.13444444",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Narela DJB WTP",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH",
+                    "latitude": "28.83666667",
+                    "longitude": "77.13444444",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_03DC25E56D70",
+            "station_name": "New Delhi Daurala Daurala",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "New Delhi Daurala Daurala",
+                "agency": "Delhi SW GW",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.51071500",
+                "longitude": "76.89452600",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            },
+            "resource_ids": [
+                "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "New Delhi Daurala Daurala",
+                    "agency": "Delhi SW GW",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.51071500",
+                    "longitude": "76.89452600",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_B157948B821E",
+            "station_name": "New Delhi DSIIDC DSIIDC",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "New Delhi DSIIDC DSIIDC",
+                "agency": "Delhi SW GW",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.81055600",
+                "longitude": "77.08194700",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            },
+            "resource_ids": [
+                "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "New Delhi DSIIDC DSIIDC",
+                    "agency": "Delhi SW GW",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.81055600",
+                    "longitude": "77.08194700",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_C40645B25893",
+            "station_name": "New Delhi Hiranki Hiranki 11500",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "New Delhi Hiranki Hiranki 11500",
+                "agency": "Delhi SW GW",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.79972500",
+                "longitude": "77.86305400",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            },
+            "resource_ids": [
+                "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "New Delhi Hiranki Hiranki 11500",
+                    "agency": "Delhi SW GW",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.79972500",
+                    "longitude": "77.86305400",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_B6FE80A36906",
+            "station_name": "New Delhi Hiranki Hiranki 12500",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "New Delhi Hiranki Hiranki 12500",
+                "agency": "Delhi SW GW",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.77582900",
+                "longitude": "77.20469200",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            },
+            "resource_ids": [
+                "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "New Delhi Hiranki Hiranki 12500",
+                    "agency": "Delhi SW GW",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.77582900",
+                    "longitude": "77.20469200",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_B1367A1E6A6A",
+            "station_name": "New Delhi Hiranki Hiranki 16000",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "New Delhi Hiranki Hiranki 16000",
+                "agency": "Delhi SW GW",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.79055500",
+                "longitude": "77.46277800",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            },
+            "resource_ids": [
+                "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "New Delhi Hiranki Hiranki 16000",
+                    "agency": "Delhi SW GW",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.79055500",
+                    "longitude": "77.46277800",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_F3794B317BBA",
+            "station_name": "New Delhi Jagatpur Jagatpur RD1450",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "New Delhi Jagatpur Jagatpur RD1450",
+                "agency": "Delhi SW GW",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.74320000",
+                "longitude": "77.71380000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            },
+            "resource_ids": [
+                "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "New Delhi Jagatpur Jagatpur RD1450",
+                    "agency": "Delhi SW GW",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.74320000",
+                    "longitude": "77.71380000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_48D351293818",
+            "station_name": "New Delhi Jagatpur Jagatpur RD3750",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "New Delhi Jagatpur Jagatpur RD3750",
+                "agency": "Delhi SW GW",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.69777700",
+                "longitude": "77.66555800",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            },
+            "resource_ids": [
+                "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "New Delhi Jagatpur Jagatpur RD3750",
+                    "agency": "Delhi SW GW",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.69777700",
+                    "longitude": "77.66555800",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_F4AAC718FA75",
+            "station_name": "New Delhi Khera Khurd Khera Khurd",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "New Delhi Khera Khurd Khera Khurd",
+                "agency": "Delhi SW GW",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.78139000",
+                "longitude": "77.09555600",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            },
+            "resource_ids": [
+                "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "New Delhi Khera Khurd Khera Khurd",
+                    "agency": "Delhi SW GW",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.78139000",
+                    "longitude": "77.09555600",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_F3B11D38C0BC",
+            "station_name": "New Delhi Libaspur Libaspur",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "New Delhi Libaspur Libaspur",
+                "agency": "Delhi SW GW",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.75192600",
+                "longitude": "77.15118700",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            },
+            "resource_ids": [
+                "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "New Delhi Libaspur Libaspur",
+                    "agency": "Delhi SW GW",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.75192600",
+                    "longitude": "77.15118700",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_3AF2E5D49482",
+            "station_name": "New Delhi Mundella kalan Mundella kalan",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "New Delhi Mundella kalan Mundella kalan",
+                "agency": "Delhi SW GW",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.61083500",
+                "longitude": "76.89472200",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            },
+            "resource_ids": [
+                "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "New Delhi Mundella kalan Mundella kalan",
+                    "agency": "Delhi SW GW",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.61083500",
+                    "longitude": "76.89472200",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_1CCF592B794F",
+            "station_name": "New Delhi Mungeshpur Mungeshpur",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "New Delhi Mungeshpur Mungeshpur",
+                "agency": "Delhi SW GW",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.51627700",
+                "longitude": "77.06095800",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            },
+            "resource_ids": [
+                "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "New Delhi Mungeshpur Mungeshpur",
+                    "agency": "Delhi SW GW",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.51627700",
+                    "longitude": "77.06095800",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_ADBAC5AC434C",
+            "station_name": "New Delhi Nangli Sarkrawati",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "New Delhi Nangli Sarkrawati",
+                "agency": "Delhi SW GW",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.61916700",
+                "longitude": "77.00027500",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            },
+            "resource_ids": [
+                "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "New Delhi Nangli Sarkrawati",
+                    "agency": "Delhi SW GW",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.61916700",
+                    "longitude": "77.00027500",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_FED683E748AA",
+            "station_name": "New Delhi Salahpur Salahpur",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "New Delhi Salahpur Salahpur",
+                "agency": "Delhi SW GW",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.51611100",
+                "longitude": "77.06083800",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            },
+            "resource_ids": [
+                "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "New Delhi Salahpur Salahpur",
+                    "agency": "Delhi SW GW",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.51611100",
+                    "longitude": "77.06083800",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_F4A2F339F848",
+            "station_name": "New Delhi Sultanpur Dabas",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "New Delhi Sultanpur Dabas",
+                "agency": "Delhi SW GW",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.76527800",
+                "longitude": "77.03805400",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            },
+            "resource_ids": [
+                "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "New Delhi Sultanpur Dabas",
+                    "agency": "Delhi SW GW",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.76527800",
+                    "longitude": "77.03805400",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "2a2d44ff-831c-4e44-a97e-3a7271e5a0de"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_7877BD7DADEA",
+            "station_name": "Nizampur_3",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Nizampur_3",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH WEST",
+                "latitude": "28.71940000",
+                "longitude": "76.96670000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Nizampur_3",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH WEST",
+                    "latitude": "28.71940000",
+                    "longitude": "76.96670000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_FA46040192A4",
+            "station_name": "PUSA (NRL) Pz",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "PUSA (NRL) Pz",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "WEST",
+                "latitude": "28.63920000",
+                "longitude": "77.16220000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "PUSA (NRL) Pz",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "WEST",
+                    "latitude": "28.63920000",
+                    "longitude": "77.16220000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_A7CBE6E9C142",
+            "station_name": "Qatlupur_2",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Qatlupur_2",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH",
+                "latitude": "28.84120300",
+                "longitude": "77.02559800",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Qatlupur_2",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH",
+                    "latitude": "28.84120300",
+                    "longitude": "77.02559800",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_DF7C01A36A3A",
+            "station_name": "Rohini Sector 1Pz",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Rohini Sector 1Pz",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH WEST",
+                "latitude": "28.70280000",
+                "longitude": "77.09810000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Rohini Sector 1Pz",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH WEST",
+                    "latitude": "28.70280000",
+                    "longitude": "77.09810000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_2AFE109DDFD8",
+            "station_name": "Rohini, Sector-23",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Rohini, Sector-23",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH WEST",
+                "latitude": "28.72390000",
+                "longitude": "77.07110000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Rohini, Sector-23",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH WEST",
+                    "latitude": "28.72390000",
+                    "longitude": "77.07110000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_A3F4A57AB66A",
+            "station_name": "Sandesh Vihar Pz_1",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Sandesh Vihar Pz_1",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH WEST",
+                "latitude": "28.69500000",
+                "longitude": "77.14610000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sandesh Vihar Pz_1",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH WEST",
+                    "latitude": "28.69500000",
+                    "longitude": "77.14610000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_EDF788EE112C",
+            "station_name": "Sanjay Van Pz_1",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Sanjay Van Pz_1",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH WEST",
+                "latitude": "28.69030000",
+                "longitude": "77.14190000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sanjay Van Pz_1",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH WEST",
+                    "latitude": "28.69030000",
+                    "longitude": "77.14190000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_C388E778947B",
+            "station_name": "Shikarpur Deep Pz",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Shikarpur Deep Pz",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "SOUTH WEST",
+                "latitude": "28.52440000",
+                "longitude": "76.95330000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Shikarpur Deep Pz",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "SOUTH WEST",
+                    "latitude": "28.52440000",
+                    "longitude": "76.95330000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_341934742A80",
+            "station_name": "Shikarpur Shallow Pz",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Shikarpur Shallow Pz",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "SOUTH WEST",
+                "latitude": "28.52470000",
+                "longitude": "76.95330000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Shikarpur Shallow Pz",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "SOUTH WEST",
+                    "latitude": "28.52470000",
+                    "longitude": "76.95330000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_3CE773A85380",
+            "station_name": "Sonia Vihar_1",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Sonia Vihar_1",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH EAST",
+                "latitude": "28.70780000",
+                "longitude": "77.24900000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sonia Vihar_1",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH EAST",
+                    "latitude": "28.70780000",
+                    "longitude": "77.24900000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_57369ACD9700",
+            "station_name": "Sunder Nursery Pz",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Sunder Nursery Pz",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NEW DELHI",
+                "latitude": "28.59610000",
+                "longitude": "77.24500000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sunder Nursery Pz",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NEW DELHI",
+                    "latitude": "28.59610000",
+                    "longitude": "77.24500000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_C7333C5317A2",
+            "station_name": "Tiggipur Deep Pz_1",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Tiggipur Deep Pz_1",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH",
+                "latitude": "28.81470000",
+                "longitude": "77.19720000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tiggipur Deep Pz_1",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH",
+                    "latitude": "28.81470000",
+                    "longitude": "77.19720000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_FADDC87E15BE",
+            "station_name": "Tiggipur Shallow Pz_1",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Tiggipur Shallow Pz_1",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "NORTH",
+                "latitude": "28.81470000",
+                "longitude": "77.19750000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tiggipur Shallow Pz_1",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "NORTH",
+                    "latitude": "28.81470000",
+                    "longitude": "77.19750000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_0D3198D0C02B",
+            "station_name": "Tikri Kalan Pz_1",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Tikri Kalan Pz_1",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "WEST",
+                "latitude": "28.68330000",
+                "longitude": "76.96940000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tikri Kalan Pz_1",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "WEST",
+                    "latitude": "28.68330000",
+                    "longitude": "76.96940000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_B29B30591EB8",
+            "station_name": "Ujwah Pz",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "Ujwah Pz",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "SOUTH WEST",
+                "latitude": "28.57670000",
+                "longitude": "76.91420000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Ujwah Pz",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "SOUTH WEST",
+                    "latitude": "28.57670000",
+                    "longitude": "76.91420000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_DEL_79550A02C6DB",
+            "station_name": "vivek vihar(Pz)_1",
+            "state": "Delhi",
+            "metadata": {
+                "station_name": "vivek vihar(Pz)_1",
+                "agency": "CGWB",
+                "state": "Delhi",
+                "district": "Shahdara",
+                "latitude": "28.67083330",
+                "longitude": "77.31305556",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            },
+            "resource_ids": [
+                "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "vivek vihar(Pz)_1",
+                    "agency": "CGWB",
+                    "state": "Delhi",
+                    "district": "Shahdara",
+                    "latitude": "28.67083330",
+                    "longitude": "77.31305556",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "4fad50b3-1bce-43e0-a794-ffaf57d2a139"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        }
+    ]
+}

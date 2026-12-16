@@ -1,0 +1,1336 @@
+{
+    "state": "Goa",
+    "station_candidate_count": 38,
+    "stations": [
+        {
+            "station_id": "NWDP_GOA_40BCEA54DA4C",
+            "station_name": "Adavapal_2",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Adavapal_2",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.63750000",
+                "longitude": "73.90830000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Adavapal_2",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.63750000",
+                    "longitude": "73.90830000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_314BA09E8B01",
+            "station_name": "Ajosi_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Ajosi_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.44170000",
+                "longitude": "73.90560000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Ajosi_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.44170000",
+                    "longitude": "73.90560000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_2DF2041F8B47",
+            "station_name": "Aldona_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Aldona_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.59170000",
+                "longitude": "73.87780000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Aldona_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.59170000",
+                    "longitude": "73.87780000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_9DB914338A7B",
+            "station_name": "Aropora_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Aropora_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.56670000",
+                "longitude": "73.76670000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Aropora_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.56670000",
+                    "longitude": "73.76670000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_3485F3F0F596",
+            "station_name": "Asapur_3",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Asapur_3",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.73890000",
+                "longitude": "73.90420000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Asapur_3",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.73890000",
+                    "longitude": "73.90420000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_614D62731FF0",
+            "station_name": "Betki_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Betki_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.66250000",
+                "longitude": "73.98890000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Betki_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.66250000",
+                    "longitude": "73.98890000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_91DF2A06C538",
+            "station_name": "Cavelosim_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Cavelosim_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "15.18330000",
+                "longitude": "73.94830000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Cavelosim_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "15.18330000",
+                    "longitude": "73.94830000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_6170B13BBDCA",
+            "station_name": "Chandavar_2",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Chandavar_2",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "15.25670000",
+                "longitude": "74.05500000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chandavar_2",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "15.25670000",
+                    "longitude": "74.05500000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_5A81890DC990",
+            "station_name": "Chandel_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Chandel_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.73240000",
+                "longitude": "73.89990000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chandel_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.73240000",
+                    "longitude": "73.89990000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_C4453F30806B",
+            "station_name": "Chinchinim_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Chinchinim_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "15.20500000",
+                "longitude": "73.97830000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chinchinim_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "15.20500000",
+                    "longitude": "73.97830000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_68F3C4434929",
+            "station_name": "Columba",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Columba",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "15.14820000",
+                "longitude": "74.13120000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Columba",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "15.14820000",
+                    "longitude": "74.13120000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_D6EC6DF572FA",
+            "station_name": "Colvale_2",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Colvale_2",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.64310000",
+                "longitude": "73.84170000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Colvale_2",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.64310000",
+                    "longitude": "73.84170000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_EF272C361C67",
+            "station_name": "Dabel_2",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Dabel_2",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "14.98830000",
+                "longitude": "74.14500000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dabel_2",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "14.98830000",
+                    "longitude": "74.14500000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_B5377FCC9E85",
+            "station_name": "Kirl Pirna_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Kirl Pirna_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.64720000",
+                "longitude": "73.89860000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kirl Pirna_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.64720000",
+                    "longitude": "73.89860000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_C1941DBE79C2",
+            "station_name": "Madakai_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Madakai_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.41390000",
+                "longitude": "73.93890000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Madakai_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.41390000",
+                    "longitude": "73.93890000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_A4BEE9595C58",
+            "station_name": "Madgaon",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Madgaon",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "15.26740000",
+                "longitude": "73.95760000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Madgaon",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "15.26740000",
+                    "longitude": "73.95760000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_76D8E80B7784",
+            "station_name": "Manora Rai_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Manora Rai_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "15.30420000",
+                "longitude": "73.96810000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Manora Rai_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "15.30420000",
+                    "longitude": "73.96810000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_F2BDA8F9B65A",
+            "station_name": "Mayam_2",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Mayam_2",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.57780000",
+                "longitude": "73.91810000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mayam_2",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.57780000",
+                    "longitude": "73.91810000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_7F41F1AA220F",
+            "station_name": "Meidawada_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Meidawada_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "15.34830000",
+                "longitude": "74.26330000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Meidawada_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "15.34830000",
+                    "longitude": "74.26330000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_8D3BF94331BB",
+            "station_name": "Mola_2",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Mola_2",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.49580000",
+                "longitude": "73.83190000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mola_2",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.49580000",
+                    "longitude": "73.83190000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_4283B541945C",
+            "station_name": "Molem_2",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Molem_2",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "15.37580000",
+                "longitude": "74.23030000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Molem_2",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "15.37580000",
+                    "longitude": "74.23030000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_439493542D9F",
+            "station_name": "Morjum_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Morjum_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.63500000",
+                "longitude": "73.73830000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Morjum_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.63500000",
+                    "longitude": "73.73830000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_1CD91D2B61B4",
+            "station_name": "Morlem_2",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Morlem_2",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "15.59670000",
+                "longitude": "74.04670000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Morlem_2",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "15.59670000",
+                    "longitude": "74.04670000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_73B9E9D79FE1",
+            "station_name": "Nanoda_2",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Nanoda_2",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "15.57830000",
+                "longitude": "74.20670000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Nanoda_2",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "15.57830000",
+                    "longitude": "74.20670000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_61CADE9D2568",
+            "station_name": "Narve_2",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Narve_2",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.55280000",
+                "longitude": "73.92640000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Narve_2",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.55280000",
+                    "longitude": "73.92640000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_DBABD943F329",
+            "station_name": "Old Goa",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Old Goa",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.49630000",
+                "longitude": "73.91530000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Old Goa",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.49630000",
+                    "longitude": "73.91530000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_56ED4192FC8D",
+            "station_name": "Paddi Quiescend_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Paddi Quiescend_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "15.16670000",
+                "longitude": "74.05000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Paddi Quiescend_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "15.16670000",
+                    "longitude": "74.05000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_7D3D9A1A7013",
+            "station_name": "Ponquini_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Ponquini_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "14.96670000",
+                "longitude": "74.08830000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Ponquini_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "14.96670000",
+                    "longitude": "74.08830000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_F46B8EAE7652",
+            "station_name": "Saligao",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Saligao",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.53400000",
+                "longitude": "73.79260000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Saligao",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.53400000",
+                    "longitude": "73.79260000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_932C822B900D",
+            "station_name": "Sanqulim_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Sanqulim_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.31170000",
+                "longitude": "74.15330000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sanqulim_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.31170000",
+                    "longitude": "74.15330000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_506C52C5A4B3",
+            "station_name": "Sawantwada_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Sawantwada_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.70000000",
+                "longitude": "73.75830000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sawantwada_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.70000000",
+                    "longitude": "73.75830000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_1CB7AAB4DE8B",
+            "station_name": "Severdem_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Severdem_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "15.52670000",
+                "longitude": "74.17330000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Severdem_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "15.52670000",
+                    "longitude": "74.17330000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_150A1936BA0C",
+            "station_name": "Silolieum_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Silolieum_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.61390000",
+                "longitude": "73.76940000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Silolieum_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.61390000",
+                    "longitude": "73.76940000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_1E50BDFD50C7",
+            "station_name": "Thane_2",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Thane_2",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "15.60330000",
+                "longitude": "74.14170000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Thane_2",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "15.60330000",
+                    "longitude": "74.14170000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_4646D9565819",
+            "station_name": "Tivim_1",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Tivim_1",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.62500000",
+                "longitude": "73.85970000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tivim_1",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.62500000",
+                    "longitude": "73.85970000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_E6F3BDBCB738",
+            "station_name": "Varkhand_2",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Varkhand_2",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "NORTH GOA",
+                "latitude": "15.72500000",
+                "longitude": "73.83610000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Varkhand_2",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "NORTH GOA",
+                    "latitude": "15.72500000",
+                    "longitude": "73.83610000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_BF156C6B88D4",
+            "station_name": "Verna_3",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Verna_3",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "15.35420000",
+                "longitude": "73.92500000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Verna_3",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "15.35420000",
+                    "longitude": "73.92500000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_GOA_85A645E6ABDE",
+            "station_name": "Yedda_2",
+            "state": "Goa",
+            "metadata": {
+                "station_name": "Yedda_2",
+                "agency": "CGWB",
+                "state": "Goa",
+                "district": "SOUTH GOA",
+                "latitude": "14.99830000",
+                "longitude": "74.19500000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+            },
+            "resource_ids": [
+                "6a4a0630-f612-4d57-b340-51c151ab7562"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Yedda_2",
+                    "agency": "CGWB",
+                    "state": "Goa",
+                    "district": "SOUTH GOA",
+                    "latitude": "14.99830000",
+                    "longitude": "74.19500000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a4a0630-f612-4d57-b340-51c151ab7562"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        }
+    ]
+}

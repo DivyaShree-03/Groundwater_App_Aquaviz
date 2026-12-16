@@ -1,0 +1,216 @@
+{
+    "state": "Tripura",
+    "station_candidate_count": 6,
+    "stations": [
+        {
+            "station_id": "NWDP_TRI_C4D5B74DDCAA",
+            "station_name": "Bodhjanagar",
+            "state": "Tripura",
+            "metadata": {
+                "station_name": "Bodhjanagar",
+                "agency": "CGWB",
+                "state": "Tripura",
+                "district": "WEST TRIPURA",
+                "latitude": "23.88277778",
+                "longitude": "91.36527778",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+            },
+            "resource_ids": [
+                "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bodhjanagar",
+                    "agency": "CGWB",
+                    "state": "Tripura",
+                    "district": "WEST TRIPURA",
+                    "latitude": "23.88277778",
+                    "longitude": "91.36527778",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_TRI_91E95A08446C",
+            "station_name": "Chakmaghat_1",
+            "state": "Tripura",
+            "metadata": {
+                "station_name": "Chakmaghat_1",
+                "agency": "CGWB",
+                "state": "Tripura",
+                "district": "Khowai",
+                "latitude": "23.83500000",
+                "longitude": "91.67583333",
+                "tehsil": "Khowai",
+                "block": null,
+                "village": null,
+                "resource_id": "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+            },
+            "resource_ids": [
+                "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chakmaghat_1",
+                    "agency": "CGWB",
+                    "state": "Tripura",
+                    "district": "Khowai",
+                    "latitude": "23.83500000",
+                    "longitude": "91.67583333",
+                    "tehsil": "Khowai",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_TRI_28A7F31DEF78",
+            "station_name": "Kanchanpur Court_1",
+            "state": "Tripura",
+            "metadata": {
+                "station_name": "Kanchanpur Court_1",
+                "agency": "CGWB",
+                "state": "Tripura",
+                "district": "NORTH TRIPURA",
+                "latitude": "24.05666667",
+                "longitude": "92.20111111",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+            },
+            "resource_ids": [
+                "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kanchanpur Court_1",
+                    "agency": "CGWB",
+                    "state": "Tripura",
+                    "district": "NORTH TRIPURA",
+                    "latitude": "24.05666667",
+                    "longitude": "92.20111111",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_TRI_2DE104630FB2",
+            "station_name": "Nagicherra_1",
+            "state": "Tripura",
+            "metadata": {
+                "station_name": "Nagicherra_1",
+                "agency": "CGWB",
+                "state": "Tripura",
+                "district": "WEST TRIPURA",
+                "latitude": "23.80361111",
+                "longitude": "91.33027778",
+                "tehsil": "Dukli",
+                "block": null,
+                "village": null,
+                "resource_id": "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+            },
+            "resource_ids": [
+                "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Nagicherra_1",
+                    "agency": "CGWB",
+                    "state": "Tripura",
+                    "district": "WEST TRIPURA",
+                    "latitude": "23.80361111",
+                    "longitude": "91.33027778",
+                    "tehsil": "Dukli",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_TRI_A9DA89E5408F",
+            "station_name": "Rajib Nagar_1",
+            "state": "Tripura",
+            "metadata": {
+                "station_name": "Rajib Nagar_1",
+                "agency": "CGWB",
+                "state": "Tripura",
+                "district": "SOUTH TRIPURA",
+                "latitude": "23.05694444",
+                "longitude": "91.65055556",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+            },
+            "resource_ids": [
+                "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Rajib Nagar_1",
+                    "agency": "CGWB",
+                    "state": "Tripura",
+                    "district": "SOUTH TRIPURA",
+                    "latitude": "23.05694444",
+                    "longitude": "91.65055556",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_TRI_A598A2D971A6",
+            "station_name": "Tuichama_1",
+            "state": "Tripura",
+            "metadata": {
+                "station_name": "Tuichama_1",
+                "agency": "CGWB",
+                "state": "Tripura",
+                "district": "SOUTH TRIPURA",
+                "latitude": "23.03335556",
+                "longitude": "91.68700556",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+            },
+            "resource_ids": [
+                "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tuichama_1",
+                    "agency": "CGWB",
+                    "state": "Tripura",
+                    "district": "SOUTH TRIPURA",
+                    "latitude": "23.03335556",
+                    "longitude": "91.68700556",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "cd023229-a909-4b92-b5e0-5b2f5a34f850"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        }
+    ]
+}

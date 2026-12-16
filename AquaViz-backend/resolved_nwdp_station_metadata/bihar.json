@@ -1,0 +1,776 @@
+{
+    "state": "Bihar",
+    "station_candidate_count": 22,
+    "stations": [
+        {
+            "station_id": "NWDP_BIH_E9BCFDE95357",
+            "station_name": "A.N. College",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "A.N. College",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "PATNA",
+                "latitude": "25.61840000",
+                "longitude": "85.11000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "A.N. College",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "PATNA",
+                    "latitude": "25.61840000",
+                    "longitude": "85.11000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_AE7965CA29B3",
+            "station_name": "Bikram_1",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Bikram_1",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "PATNA",
+                "latitude": "25.44666200",
+                "longitude": "84.85605300",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bikram_1",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "PATNA",
+                    "latitude": "25.44666200",
+                    "longitude": "84.85605300",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_54C44927EFC8",
+            "station_name": "Block Office land",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Block Office land",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "KATIHAR",
+                "latitude": "25.34444000",
+                "longitude": "87.62500000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Block Office land",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "KATIHAR",
+                    "latitude": "25.34444000",
+                    "longitude": "87.62500000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_CFE733992DF5",
+            "station_name": "Chakki_2",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Chakki_2",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "BUXAR",
+                "latitude": "25.63389000",
+                "longitude": "84.20750000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chakki_2",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "BUXAR",
+                    "latitude": "25.63389000",
+                    "longitude": "84.20750000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_FF2074611FD0",
+            "station_name": "Girls High School, Daudnagar",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Girls High School, Daudnagar",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "AURANGABAD",
+                "latitude": "25.03630000",
+                "longitude": "84.41442000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Girls High School, Daudnagar",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "AURANGABAD",
+                    "latitude": "25.03630000",
+                    "longitude": "84.41442000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_DDF07CF05C01",
+            "station_name": "In Govt. High School, Telghi",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "In Govt. High School, Telghi",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "BHAGALPUR",
+                "latitude": "25.35490000",
+                "longitude": "86.98400000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "In Govt. High School, Telghi",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "BHAGALPUR",
+                    "latitude": "25.35490000",
+                    "longitude": "86.98400000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_C28DC26FABAC",
+            "station_name": "Indrasen High School, Jagaria, Chainpur",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Indrasen High School, Jagaria, Chainpur",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "KAIMUR",
+                "latitude": "25.04472000",
+                "longitude": "83.50611000",
+                "tehsil": "Kaimur",
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Indrasen High School, Jagaria, Chainpur",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "KAIMUR",
+                    "latitude": "25.04472000",
+                    "longitude": "83.50611000",
+                    "tehsil": "Kaimur",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_5DF98583C2D4",
+            "station_name": "Iniyar High School)",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Iniyar High School)",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "BEGUSARAI",
+                "latitude": "25.40962000",
+                "longitude": "86.25452800",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Iniyar High School)",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "BEGUSARAI",
+                    "latitude": "25.40962000",
+                    "longitude": "86.25452800",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_0CA038E3B34E",
+            "station_name": "Jawahar Inter Vidyalaya, Samaspur",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Jawahar Inter Vidyalaya, Samaspur",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "KHAGARIA",
+                "latitude": "25.46838000",
+                "longitude": "86.61886000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jawahar Inter Vidyalaya, Samaspur",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "KHAGARIA",
+                    "latitude": "25.46838000",
+                    "longitude": "86.61886000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_D6FE31533A22",
+            "station_name": "Jhalki Singh High School, Sihi, Dulhin Bazar",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Jhalki Singh High School, Sihi, Dulhin Bazar",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "PATNA",
+                "latitude": "25.34972000",
+                "longitude": "84.89417000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jhalki Singh High School, Sihi, Dulhin Bazar",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "PATNA",
+                    "latitude": "25.34972000",
+                    "longitude": "84.89417000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_5092C066F18C",
+            "station_name": "Khagaul I",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Khagaul I",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "PATNA",
+                "latitude": "25.57820200",
+                "longitude": "85.04857100",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Khagaul I",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "PATNA",
+                    "latitude": "25.57820200",
+                    "longitude": "85.04857100",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_1F43A62B02A0",
+            "station_name": "Manjurakha (School)",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Manjurakha (School)",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "AURANGABAD",
+                "latitude": "24.72722000",
+                "longitude": "84.46111000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Manjurakha (School)",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "AURANGABAD",
+                    "latitude": "24.72722000",
+                    "longitude": "84.46111000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_B2BE0877DC42",
+            "station_name": "Masaurhi Block Campus, Masaurhi",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Masaurhi Block Campus, Masaurhi",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "PATNA",
+                "latitude": "25.36146500",
+                "longitude": "85.04054600",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Masaurhi Block Campus, Masaurhi",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "PATNA",
+                    "latitude": "25.36146500",
+                    "longitude": "85.04054600",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_AB0262DC8390",
+            "station_name": "Middle School, Mangbaliya, Rajpur",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Middle School, Mangbaliya, Rajpur",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "ROHTAS",
+                "latitude": "25.08639000",
+                "longitude": "84.23639000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Middle School, Mangbaliya, Rajpur",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "ROHTAS",
+                    "latitude": "25.08639000",
+                    "longitude": "84.23639000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_AFCED57907F2",
+            "station_name": "Minor irrigation campus, Dumraon",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Minor irrigation campus, Dumraon",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "BUXAR",
+                "latitude": "25.55917000",
+                "longitude": "84.14472000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Minor irrigation campus, Dumraon",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "BUXAR",
+                    "latitude": "25.55917000",
+                    "longitude": "84.14472000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_13AB23E40C03",
+            "station_name": "Naubatpur I",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Naubatpur I",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "PATNA",
+                "latitude": "25.50336900",
+                "longitude": "84.96132900",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Naubatpur I",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "PATNA",
+                    "latitude": "25.50336900",
+                    "longitude": "84.96132900",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_06AD4B35949B",
+            "station_name": "Naubatpur Ii",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Naubatpur Ii",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "PATNA",
+                "latitude": "25.50336200",
+                "longitude": "84.96136100",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Naubatpur Ii",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "PATNA",
+                    "latitude": "25.50336200",
+                    "longitude": "84.96136100",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_564B78CB6810",
+            "station_name": "Patna University",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Patna University",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "PATNA",
+                "latitude": "25.61990500",
+                "longitude": "85.17048400",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Patna University",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "PATNA",
+                    "latitude": "25.61990500",
+                    "longitude": "85.17048400",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_BD1F01302BF6",
+            "station_name": "Rajkiya Krit Middle School, Dahrak",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Rajkiya Krit Middle School, Dahrak",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "KAIMUR",
+                "latitude": "25.28700000",
+                "longitude": "83.63800000",
+                "tehsil": "Kaimur",
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Rajkiya Krit Middle School, Dahrak",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "KAIMUR",
+                    "latitude": "25.28700000",
+                    "longitude": "83.63800000",
+                    "tehsil": "Kaimur",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_79060E5A515C",
+            "station_name": "School Campus, Numer",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "School Campus, Numer",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "JAMUI",
+                "latitude": "24.96190000",
+                "longitude": "86.31440000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "School Campus, Numer",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "JAMUI",
+                    "latitude": "24.96190000",
+                    "longitude": "86.31440000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_96EF96610423",
+            "station_name": "Simri I",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Simri I",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "PATNA",
+                "latitude": "25.60650600",
+                "longitude": "84.90508200",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Simri I",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "PATNA",
+                    "latitude": "25.60650600",
+                    "longitude": "84.90508200",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_BIH_B5B8B25EFE29",
+            "station_name": "Uchch Vidyalaya, Baisa",
+            "state": "Bihar",
+            "metadata": {
+                "station_name": "Uchch Vidyalaya, Baisa",
+                "agency": "CGWB",
+                "state": "Bihar",
+                "district": "KHAGARIA",
+                "latitude": "25.35139000",
+                "longitude": "86.72833000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+            },
+            "resource_ids": [
+                "439e1ed2-80d1-4882-b40f-7c7207527000"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Uchch Vidyalaya, Baisa",
+                    "agency": "CGWB",
+                    "state": "Bihar",
+                    "district": "KHAGARIA",
+                    "latitude": "25.35139000",
+                    "longitude": "86.72833000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "439e1ed2-80d1-4882-b40f-7c7207527000"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        }
+    ]
+}

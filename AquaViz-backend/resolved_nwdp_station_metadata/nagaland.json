@@ -1,0 +1,916 @@
+{
+    "state": "Nagaland",
+    "station_candidate_count": 26,
+    "stations": [
+        {
+            "station_id": "NWDP_NAG_7F2D468EC3A8",
+            "station_name": "Baghty G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Baghty G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "WOKHA",
+                "latitude": "26.15444444",
+                "longitude": "94.11555556",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Baghty G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "WOKHA",
+                    "latitude": "26.15444444",
+                    "longitude": "94.11555556",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_31581EA8914D",
+            "station_name": "Bamunpukhri-1",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Bamunpukhri-1",
+                "agency": "CGWB",
+                "state": "Nagaland",
+                "district": "DIMAPUR",
+                "latitude": "25.93000000",
+                "longitude": "93.77000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "d66c54d5-db07-4d24-a751-16443f884228"
+            },
+            "resource_ids": [
+                "d66c54d5-db07-4d24-a751-16443f884228"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bamunpukhri-1",
+                    "agency": "CGWB",
+                    "state": "Nagaland",
+                    "district": "DIMAPUR",
+                    "latitude": "25.93000000",
+                    "longitude": "93.77000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "d66c54d5-db07-4d24-a751-16443f884228"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_E79385BDEB5C",
+            "station_name": "Chathe G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Chathe G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "DIMAPUR",
+                "latitude": "25.86388889",
+                "longitude": "93.78138889",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chathe G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "DIMAPUR",
+                    "latitude": "25.86388889",
+                    "longitude": "93.78138889",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_42C2D7D3E378",
+            "station_name": "Chubi G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Chubi G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "MOKOKCHUNG",
+                "latitude": "26.22416667",
+                "longitude": "94.24111111",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chubi G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "MOKOKCHUNG",
+                    "latitude": "26.22416667",
+                    "longitude": "94.24111111",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_01AD5A921E78",
+            "station_name": "Dhansiri G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Dhansiri G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "DIMAPUR",
+                "latitude": "25.91277778",
+                "longitude": "93.74333333",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dhansiri G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "DIMAPUR",
+                    "latitude": "25.91277778",
+                    "longitude": "93.74333333",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_2509284F5CFB",
+            "station_name": "Dikhu Mokokchung G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Dikhu Mokokchung G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "MOKOKCHUNG",
+                "latitude": "26.15166667",
+                "longitude": "94.32444444",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dikhu Mokokchung G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "MOKOKCHUNG",
+                    "latitude": "26.15166667",
+                    "longitude": "94.32444444",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_1C18FBEB23F4",
+            "station_name": "Doyang Wokha G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Doyang Wokha G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "WOKHA",
+                "latitude": "26.11500000",
+                "longitude": "94.38638889",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Doyang Wokha G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "WOKHA",
+                    "latitude": "26.11500000",
+                    "longitude": "94.38638889",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_FCF019B89A79",
+            "station_name": "Dzu-u G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Dzu-u G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "KOHIMA",
+                "latitude": "25.65535556",
+                "longitude": "94.18691389",
+                "tehsil": "KOHIMA",
+                "block": "KOHIMA",
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dzu-u G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "KOHIMA",
+                    "latitude": "25.65535556",
+                    "longitude": "94.18691389",
+                    "tehsil": "KOHIMA",
+                    "block": "KOHIMA",
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_71962052E262",
+            "station_name": "Dzuza G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Dzuza G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "DIMAPUR",
+                "latitude": "25.90555556",
+                "longitude": "93.96750000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dzuza G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "DIMAPUR",
+                    "latitude": "25.90555556",
+                    "longitude": "93.96750000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_EE65CE6C7E30",
+            "station_name": "Khova G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Khova G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "DIMAPUR",
+                "latitude": "25.78111111",
+                "longitude": "93.72666667",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Khova G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "DIMAPUR",
+                    "latitude": "25.78111111",
+                    "longitude": "93.72666667",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_0A09C6951260",
+            "station_name": "Langlong G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Langlong G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "DIMAPUR",
+                "latitude": "25.80777778",
+                "longitude": "93.63805556",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Langlong G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "DIMAPUR",
+                    "latitude": "25.80777778",
+                    "longitude": "93.63805556",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_260080B4EB3A",
+            "station_name": "Langnyu G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Langnyu G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "TUENSANG",
+                "latitude": "26.25833333",
+                "longitude": "95.08416667",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Langnyu G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "TUENSANG",
+                    "latitude": "26.25833333",
+                    "longitude": "95.08416667",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_075ABD0F780B",
+            "station_name": "Lapa G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Lapa G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "MON",
+                "latitude": "26.92250000",
+                "longitude": "95.05250000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Lapa G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "MON",
+                    "latitude": "26.92250000",
+                    "longitude": "95.05250000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_0FA586CC366C",
+            "station_name": "Mangleu Beisumpuikam G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Mangleu Beisumpuikam G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "DIMAPUR",
+                "latitude": "25.69944444",
+                "longitude": "93.54972222",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mangleu Beisumpuikam G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "DIMAPUR",
+                    "latitude": "25.69944444",
+                    "longitude": "93.54972222",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_4D761690E15E",
+            "station_name": "Meguiki G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Meguiki G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "Peren",
+                "latitude": "25.20169444",
+                "longitude": "93.59944167",
+                "tehsil": "PEREN",
+                "block": "PEREN",
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Meguiki G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "Peren",
+                    "latitude": "25.20169444",
+                    "longitude": "93.59944167",
+                    "tehsil": "PEREN",
+                    "block": "PEREN",
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_B56ECA453D50",
+            "station_name": "Milak G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Milak G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "MOKOKCHUNG",
+                "latitude": "26.66861111",
+                "longitude": "94.64000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Milak G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "MOKOKCHUNG",
+                    "latitude": "26.66861111",
+                    "longitude": "94.64000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_C5F0CC01B35F",
+            "station_name": "Nruk G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Nruk G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "WOKHA",
+                "latitude": "25.99416667",
+                "longitude": "94.05750000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Nruk G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "WOKHA",
+                    "latitude": "25.99416667",
+                    "longitude": "94.05750000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_0373E7C6A447",
+            "station_name": "Seidzu G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Seidzu G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "KOHIMA",
+                "latitude": "25.66351389",
+                "longitude": "94.21840000",
+                "tehsil": "KOHIMA",
+                "block": "KOHIMA",
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Seidzu G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "KOHIMA",
+                    "latitude": "25.66351389",
+                    "longitude": "94.21840000",
+                    "tehsil": "KOHIMA",
+                    "block": "KOHIMA",
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_1F2374311623",
+            "station_name": "Tiru G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Tiru G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "MON",
+                "latitude": "26.86583333",
+                "longitude": "94.90166667",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tiru G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "MON",
+                    "latitude": "26.86583333",
+                    "longitude": "94.90166667",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_DFFCD4605127",
+            "station_name": "Tita G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Tita G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "ZUNHEBOTO",
+                "latitude": "25.96888889",
+                "longitude": "94.63388889",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tita G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "ZUNHEBOTO",
+                    "latitude": "25.96888889",
+                    "longitude": "94.63388889",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_AF25E36BF640",
+            "station_name": "Tizu Laluri G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Tizu Laluri G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "KOHIMA",
+                "latitude": "25.68611111",
+                "longitude": "94.85416667",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tizu Laluri G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "KOHIMA",
+                    "latitude": "25.68611111",
+                    "longitude": "94.85416667",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_A164064876FC",
+            "station_name": "Tsuong G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Tsuong G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "MOKOKCHUNG",
+                "latitude": "26.46861111",
+                "longitude": "94.37916667",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tsuong G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "MOKOKCHUNG",
+                    "latitude": "26.46861111",
+                    "longitude": "94.37916667",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_42932CEBFA8C",
+            "station_name": "Tsurang G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Tsurang G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "MOKOKCHUNG",
+                "latitude": "26.50361111",
+                "longitude": "94.36583333",
+                "tehsil": "TSÜRANGKONG",
+                "block": "TSÜRANGKONG",
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tsurang G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "MOKOKCHUNG",
+                    "latitude": "26.50361111",
+                    "longitude": "94.36583333",
+                    "tehsil": "TSÜRANGKONG",
+                    "block": "TSÜRANGKONG",
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_785FAB7545B2",
+            "station_name": "Tsusuru G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Tsusuru G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "PHEK",
+                "latitude": "25.75638889",
+                "longitude": "94.47527778",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tsusuru G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "PHEK",
+                    "latitude": "25.75638889",
+                    "longitude": "94.47527778",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_3EC9783104D1",
+            "station_name": "Yaye G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Yaye G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "KIPHIRE",
+                "latitude": "26.03361111",
+                "longitude": "94.84555556",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Yaye G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "KIPHIRE",
+                    "latitude": "26.03361111",
+                    "longitude": "94.84555556",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_NAG_24421765B04A",
+            "station_name": "Zungki G&D Station",
+            "state": "Nagaland",
+            "metadata": {
+                "station_name": "Zungki G&D Station",
+                "agency": "Nagaland",
+                "state": "Nagaland",
+                "district": "KIPHIRE",
+                "latitude": "25.80722222",
+                "longitude": "94.77666667",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            },
+            "resource_ids": [
+                "a2b53e95-3611-489e-9468-5b44c1c6879a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Zungki G&D Station",
+                    "agency": "Nagaland",
+                    "state": "Nagaland",
+                    "district": "KIPHIRE",
+                    "latitude": "25.80722222",
+                    "longitude": "94.77666667",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "a2b53e95-3611-489e-9468-5b44c1c6879a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        }
+    ]
+}

@@ -6,6 +6,8 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_map_marker_cluster/flutter_map_marker_cluster.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:nova/data/models/nwdp_models.dart';
+import 'package:nova/data/repositories/nwdp_providers.dart';
 import 'package:nova/domain/entities/station.dart';
 import 'package:nova/presentation/map/map_controller.dart' as app_map;
 import 'package:nova/presentation/map/map_screen.dart';
@@ -61,6 +63,20 @@ void main() {
       ProviderScope(
         overrides: [
           app_map.mapControllerProvider.overrideWith(_FakeMapController.new),
+          nwdpStatesProvider.overrideWith(
+            (ref) async => const NwdpStatesResponse(
+              source: 'NWDP',
+              totalStates: 1,
+              states: ['Kerala'],
+            ),
+          ),
+          nwdpKeralaStorageChangeProvider.overrideWith(
+            (ref, district) async => const NwdpStorageChangeResponse(
+              state: 'Kerala',
+              totalBlocks: 0,
+              data: <NwdpStorageBlock>[],
+            ),
+          ),
         ],
         child: const MaterialApp(home: MapScreen(showAppBar: false)),
       ),
@@ -133,6 +149,20 @@ void main() {
       ProviderScope(
         overrides: [
           app_map.mapControllerProvider.overrideWith(_FakeMapController.new),
+          nwdpStatesProvider.overrideWith(
+            (ref) async => const NwdpStatesResponse(
+              source: 'NWDP',
+              totalStates: 1,
+              states: ['Kerala'],
+            ),
+          ),
+          nwdpKeralaStorageChangeProvider.overrideWith(
+            (ref, district) async => const NwdpStorageChangeResponse(
+              state: 'Kerala',
+              totalBlocks: 0,
+              data: <NwdpStorageBlock>[],
+            ),
+          ),
         ],
         child: const MaterialApp(home: MapScreen(showAppBar: false)),
       ),

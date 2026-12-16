@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_frame.dart';
 import '../../core/theme/app_theme.dart';
-import '../../data/datasources/groundwater_remote_data_source.dart';
 import '../../data/datasources/kerala_blocks_data_source.dart';
+import '../../data/models/nwdp_models.dart';
+import '../../data/repositories/nwdp_providers.dart';
 import '../../domain/entities/kerala_block.dart';
 import '../common/widgets/custom_card.dart';
 import 'stakeholder_models.dart';
@@ -28,25 +30,28 @@ class _PolicymakersDashboardViewState
 
   @override
   Widget build(BuildContext context) {
+    final statesAsync = ref.watch(nwdpStatesProvider);
     final blocksAsync = ref.watch(keralaBlocksProvider);
-    final stationsAsync = ref.watch(liveStationsProvider);
 
     final blocks = blocksAsync.valueOrNull ?? const <KeralaBlock>[];
-    final liveStations = stationsAsync.valueOrNull ??
-        const LiveStationsResult(stations: [], isAvailable: false);
-
-    final states = StakeholderAnalyticsHelper.availableStates(
-      keralaBlocks: blocks,
-      liveStations: liveStations,
-    );
+    final states =
+        StakeholderAnalyticsHelper.statesFromNwdp(statesAsync.valueOrNull);
     final effectiveState = states.contains(_selectedState)
         ? _selectedState
         : (states.isNotEmpty ? states.first : 'Kerala');
+    final isKerala = effectiveState.toLowerCase() == 'kerala';
 
-    final districts = StakeholderAnalyticsHelper.districtsForState(
+    final stationsMetaAsync =
+        ref.watch(nwdpStationsByStateProvider(effectiveState));
+    final readingsStateAsync =
+        ref.watch(nwdpStateReadingsWithStatusProvider(effectiveState));
+    final summaryAsync = ref.watch(nwdpSummaryByStateProvider(effectiveState));
+
+    final stationsMeta = stationsMetaAsync.valueOrNull ?? const <NwdpStation>[];
+    final districts = StakeholderAnalyticsHelper.districtsFromNwdp(
       state: effectiveState,
+      stations: stationsMeta,
       keralaBlocks: blocks,
-      liveStations: liveStations,
     );
     final effectiveDistrict =
         _selectedDistrict != null && districts.contains(_selectedDistrict)
@@ -64,32 +69,103 @@ class _PolicymakersDashboardViewState
       blockCode: _selectedBlockCode,
       keralaBlocks: blocks,
     );
-    final effectiveBlock = _selectedBlockCode != null &&
+    final effectiveBlock = isKerala &&
+            _selectedBlockCode != null &&
             districtBlocks.any((b) => b.code == _selectedBlockCode)
         ? districtBlocks.firstWhere((b) => b.code == _selectedBlockCode)
         : null;
+
+    final AsyncValue<NwdpStorageChangeResponse>? storageAsync = isKerala
+        ? ref.watch(
+            nwdpKeralaStorageChangeProvider(
+              effectiveDistrict?.toUpperCase(),
+            ),
+          )
+        : null;
+
+    final readingsBundle = readingsStateAsync.valueOrNull;
+    final allReadings = readingsBundle?.readings ?? const <NwdpReading>[];
+    final matchingReadings = StakeholderAnalyticsHelper.filterReadingsByDistrict(
+      allReadings,
+      effectiveDistrict,
+    );
+    final summary = summaryAsync.valueOrNull;
+    final isRefreshPending = readingsBundle?.isRefreshPending ?? false;
 
     final counts = StakeholderAnalyticsHelper.classifyBlocks(filteredBlocks);
     final priorityRows =
         StakeholderAnalyticsHelper.districtPriorities(filteredBlocks);
 
-    final matchingStations = StakeholderAnalyticsHelper.filterStations(
-      state: effectiveState,
-      district: effectiveDistrict,
-      liveStations: liveStations,
-    );
+    final storageResp = storageAsync?.valueOrNull;
+    final storageBlocksInScope = (storageResp?.data ?? const <NwdpStorageBlock>[])
+        .where((sb) =>
+            effectiveBlock == null ||
+            sb.blockId.trim().toUpperCase() ==
+                effectiveBlock.code.trim().toUpperCase())
+        .toList();
 
-    final hasBlockData = effectiveState.toLowerCase() == 'kerala' &&
-        blocksAsync.hasValue &&
-        filteredBlocks.isNotEmpty;
+    final hasBlockData =
+        isKerala && blocksAsync.hasValue && filteredBlocks.isNotEmpty;
 
     final String blocksMonitoredValue =
         hasBlockData ? counts.total.toString() : '—';
     final String criticalBlocksValue =
         hasBlockData ? counts.critical.toString() : '—';
-    const String decliningStorageValue = '—'; // Requires live Δh telemetry
-    final String recentStationsValue =
-        liveStations.isAvailable ? matchingStations.length.toString() : '—';
+
+    final String decliningStorageValue;
+    final String decliningStorageSub;
+    if (!isKerala) {
+      decliningStorageValue = '—';
+      decliningStorageSub = 'Kerala storage-change only';
+    } else if (storageAsync!.isLoading && storageResp == null) {
+      decliningStorageValue = '...';
+      decliningStorageSub = 'Loading Kerala storage data';
+    } else if (storageAsync.hasError) {
+      decliningStorageValue = '—';
+      decliningStorageSub = 'Backend/API unavailable';
+    } else {
+      final calculated = storageBlocksInScope
+          .where((b) => b.changeInStorageM3 != null)
+          .toList();
+      if (calculated.isEmpty) {
+        decliningStorageValue = '—';
+        decliningStorageSub = isRefreshPending
+            ? 'Loading / refresh pending'
+            : 'No storage calculation available';
+      } else {
+        final negativeCount =
+            calculated.where((b) => b.changeInStorageM3! < 0).length;
+        decliningStorageValue = negativeCount.toString();
+        decliningStorageSub =
+            'Blocks with negative storage change (${calculated.length} calculated)';
+      }
+    }
+
+    final int? reportingStations = effectiveDistrict == null
+        ? summary?.stationsWithReadings
+        : (readingsBundle != null
+            ? matchingReadings.where((r) => r.latest?.gwl != null).length
+            : null);
+
+    final String recentStationsValue;
+    final String recentStationsSub;
+    if (readingsStateAsync.hasError && summaryAsync.hasError) {
+      recentStationsValue = '—';
+      recentStationsSub = 'Backend/API unavailable';
+    } else if ((readingsStateAsync.isLoading || summaryAsync.isLoading) &&
+        reportingStations == null) {
+      recentStationsValue = '...';
+      recentStationsSub = 'Fetching NWDP stations';
+    } else if (isRefreshPending) {
+      recentStationsValue = '—';
+      recentStationsSub = 'Loading / refresh pending';
+    } else if (reportingStations != null) {
+      recentStationsValue = reportingStations.toString();
+      recentStationsSub = 'NWDP reporting stations';
+    } else {
+      recentStationsValue = '—';
+      recentStationsSub = 'Telemetry offline';
+    }
 
     return SingleChildScrollView(
       child: ContentFrame.wide(
@@ -102,7 +178,7 @@ class _PolicymakersDashboardViewState
                 FilterFieldSpec(
                   label: 'State',
                   value: effectiveState,
-                  items: (states.isEmpty ? ['Kerala'] : states)
+                  items: states
                       .map((s) => FilterDropdownItem(value: s, label: s))
                       .toList(),
                   onChanged: (val) {
@@ -135,9 +211,12 @@ class _PolicymakersDashboardViewState
                 FilterFieldSpec(
                   label: 'Block',
                   value: effectiveBlock?.code ?? '',
-                  hint: 'All Blocks',
+                  hint: isKerala ? 'All Blocks' : 'Kerala only',
                   items: [
-                    const FilterDropdownItem(value: '', label: 'All Blocks'),
+                    FilterDropdownItem(
+                      value: '',
+                      label: isKerala ? 'All Blocks' : 'Kerala blocks only',
+                    ),
                     ...districtBlocks.map(
                       (b) => FilterDropdownItem(
                         value: b.code,
@@ -145,12 +224,14 @@ class _PolicymakersDashboardViewState
                       ),
                     ),
                   ],
-                  onChanged: (val) {
-                    setState(() {
-                      _selectedBlockCode =
-                          (val == null || val.isEmpty) ? null : val;
-                    });
-                  },
+                  onChanged: isKerala
+                      ? (val) {
+                          setState(() {
+                            _selectedBlockCode =
+                                (val == null || val.isEmpty) ? null : val;
+                          });
+                        }
+                      : (_) {},
                 ),
               ],
             ),
@@ -174,10 +255,10 @@ class _PolicymakersDashboardViewState
                     accentColor: AppTheme.criticalColor,
                     tintBackground: true,
                   ),
-                  const StakeholderKpiCard(
+                  StakeholderKpiCard(
                     label: 'Declining storage',
                     value: decliningStorageValue,
-                    subtitle: 'Storage trend Δh unavailable',
+                    subtitle: decliningStorageSub,
                     icon: Icons.trending_down,
                     accentColor: AppTheme.warningColor,
                     tintBackground: true,
@@ -185,9 +266,7 @@ class _PolicymakersDashboardViewState
                   StakeholderKpiCard(
                     label: 'Stations with recent data',
                     value: recentStationsValue,
-                    subtitle: liveStations.isAvailable
-                        ? 'Live telemetry active'
-                        : 'Telemetry offline',
+                    subtitle: recentStationsSub,
                     icon: Icons.sensors,
                     accentColor: AppTheme.normalColor,
                     tintBackground: true,
@@ -235,8 +314,12 @@ class _PolicymakersDashboardViewState
                     _buildDistributionCard(context, counts, hasBlockData);
                 final interventionsCard =
                     _buildInterventionsCard(context, counts, hasBlockData);
-                final tableCard =
-                    _buildPriorityTableCard(context, priorityRows, hasBlockData);
+                final tableCard = _buildPriorityTableCard(
+                  context,
+                  priorityRows,
+                  hasBlockData,
+                  storageBlocksInScope,
+                );
 
                 if (sizeClass.isCompact) {
                   return Column(
@@ -346,9 +429,17 @@ class _PolicymakersDashboardViewState
     BuildContext context,
     List<DistrictPriorityRow> rows,
     bool hasData,
+    List<NwdpStorageBlock> storageBlocks,
   ) {
     final theme = Theme.of(context);
     final displayedRows = rows.take(8).toList();
+
+    final storageByDistrict = <String, List<NwdpStorageBlock>>{};
+    for (final sb in storageBlocks) {
+      final key = sb.district.trim().toLowerCase();
+      if (key.isEmpty) continue;
+      storageByDistrict.putIfAbsent(key, () => []).add(sb);
+    }
 
     return CustomCard(
       child: Column(
@@ -376,21 +467,24 @@ class _PolicymakersDashboardViewState
             const DataUnavailableNotice(
               title: 'No block assessment rows',
               message:
-                  'District priority ranking requires block classification records.',
+                  'District assessment & storage breakdown is currently loaded for Kerala.',
             )
           else
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: DataTable(
-                columnSpacing: 20,
+                columnSpacing: 18,
                 headingRowHeight: 40,
                 dataRowMinHeight: 38,
                 dataRowMaxHeight: 46,
                 columns: const [
                   DataColumn(label: Text('District')),
                   DataColumn(label: Text('Blocks needing\nattention')),
+                  DataColumn(label: Text('Storage Change')),
+                  DataColumn(label: Text('Stations')),
+                  DataColumn(label: Text('Latest Obs.')),
                   DataColumn(label: Text('Trend')),
-                  DataColumn(label: Text('Priority')),
+                  DataColumn(label: Text('CGWB Priority')),
                 ],
                 rows: displayedRows.map((row) {
                   final priorityColor = switch (row.priorityLabel) {
@@ -398,12 +492,46 @@ class _PolicymakersDashboardViewState
                     'Moderate' => AppTheme.warningColor,
                     _ => AppTheme.normalColor,
                   };
+                  final dBlocks = storageByDistrict[
+                          row.district.trim().toLowerCase()] ??
+                      const <NwdpStorageBlock>[];
+                  final calcBlocks = dBlocks
+                      .where((b) => b.changeInStorageM3 != null)
+                      .toList();
+                  final String storageText = calcBlocks.isNotEmpty
+                      ? StakeholderAnalyticsHelper.formatStorageMcm(
+                          calcBlocks
+                              .map((b) => b.changeInStorageM3!)
+                              .reduce((a, b) => a + b),
+                        )
+                      : '—';
+                  final String stCountText = dBlocks.isNotEmpty
+                      ? dBlocks
+                          .map((b) => b.stationCount)
+                          .reduce((a, b) => a + b)
+                          .toString()
+                      : '—';
+                  DateTime? newestObs;
+                  for (final b in dBlocks) {
+                    final obs = b.latestObservation;
+                    if (obs != null &&
+                        (newestObs == null || obs.isAfter(newestObs))) {
+                      newestObs = obs;
+                    }
+                  }
+                  final obsText = newestObs != null
+                      ? DateFormat('dd MMM, HH:mm').format(newestObs)
+                      : '—';
+
                   return DataRow(
                     cells: [
                       DataCell(Text(row.district)),
                       DataCell(
                         Text('${row.attentionBlocks} / ${row.totalBlocks}'),
                       ),
+                      DataCell(Text(storageText)),
+                      DataCell(Text(stCountText)),
+                      DataCell(Text(obsText)),
                       DataCell(Text(row.trendLabel ?? '—')),
                       DataCell(
                         Container(

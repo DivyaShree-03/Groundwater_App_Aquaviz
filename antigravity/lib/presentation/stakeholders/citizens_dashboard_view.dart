@@ -2,12 +2,14 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:intl/intl.dart';
 
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_frame.dart';
 import '../../core/theme/app_theme.dart';
-import '../../data/datasources/groundwater_remote_data_source.dart';
 import '../../data/datasources/kerala_blocks_data_source.dart';
+import '../../data/models/nwdp_models.dart';
+import '../../data/repositories/nwdp_providers.dart';
 import '../../domain/entities/kerala_block.dart';
 import '../common/widgets/custom_card.dart';
 import 'stakeholder_models.dart';
@@ -30,25 +32,25 @@ class _CitizensDashboardViewState
 
   @override
   Widget build(BuildContext context) {
+    final statesAsync = ref.watch(nwdpStatesProvider);
     final blocksAsync = ref.watch(keralaBlocksProvider);
-    final stationsAsync = ref.watch(liveStationsProvider);
 
     final blocks = blocksAsync.valueOrNull ?? const <KeralaBlock>[];
-    final liveStations = stationsAsync.valueOrNull ??
-        const LiveStationsResult(stations: [], isAvailable: false);
-
-    final states = StakeholderAnalyticsHelper.availableStates(
-      keralaBlocks: blocks,
-      liveStations: liveStations,
-    );
+    final states =
+        StakeholderAnalyticsHelper.statesFromNwdp(statesAsync.valueOrNull);
     final effectiveState = states.contains(_selectedState)
         ? _selectedState
         : (states.isNotEmpty ? states.first : 'Kerala');
+    final isKerala = effectiveState.toLowerCase() == 'kerala';
 
-    final districts = StakeholderAnalyticsHelper.districtsForState(
+    final stationsMetaAsync =
+        ref.watch(nwdpStationsByStateProvider(effectiveState));
+    final stationsMeta = stationsMetaAsync.valueOrNull ?? const <NwdpStation>[];
+
+    final districts = StakeholderAnalyticsHelper.districtsFromNwdp(
       state: effectiveState,
+      stations: stationsMeta,
       keralaBlocks: blocks,
-      liveStations: liveStations,
     );
     final effectiveDistrict =
         _selectedDistrict != null && districts.contains(_selectedDistrict)
@@ -60,17 +62,34 @@ class _CitizensDashboardViewState
       district: effectiveDistrict,
       keralaBlocks: blocks,
     );
-    final effectiveBlock = _selectedBlockCode != null &&
+    final effectiveBlock = isKerala &&
+            _selectedBlockCode != null &&
             districtBlocks.any((b) => b.code == _selectedBlockCode)
         ? districtBlocks.firstWhere((b) => b.code == _selectedBlockCode)
         : null;
+
+    final AsyncValue<NwdpStorageChangeResponse>? storageAsync = isKerala
+        ? ref.watch(
+            nwdpKeralaStorageChangeProvider(
+              effectiveDistrict?.toUpperCase(),
+            ),
+          )
+        : null;
+    final storageResp = storageAsync?.valueOrNull;
+    final NwdpStorageBlock? matchedBlock =
+        (effectiveBlock != null && storageResp != null)
+            ? StakeholderAnalyticsHelper.findStorageForBlock(
+                storageResp.data,
+                effectiveBlock,
+              )
+            : null;
 
     final String areaStatusBadge;
     final String areaSummary;
     if (effectiveBlock != null) {
       areaStatusBadge = effectiveBlock.normalizedCategory;
       areaSummary =
-          '${effectiveBlock.displayName} (${effectiveBlock.displayDistrict}) is classified as ${effectiveBlock.normalizedCategory}.';
+          '${effectiveBlock.displayName} (${effectiveBlock.displayDistrict}) is classified as ${effectiveBlock.normalizedCategory} in the CGWB block dataset.';
     } else if (districtBlocks.isNotEmpty) {
       final counts = StakeholderAnalyticsHelper.classifyBlocks(districtBlocks);
       areaStatusBadge = counts.critical > 0
@@ -79,10 +98,83 @@ class _CitizensDashboardViewState
               ? '${counts.semiCritical} Semi-Critical'
               : 'Safe');
       areaSummary =
-          '${counts.safe} Safe, ${counts.semiCritical} Semi-Critical, and ${counts.critical} Critical blocks in ${effectiveDistrict ?? effectiveState}.';
+          '${counts.safe} Safe, ${counts.semiCritical} Semi-Critical, and ${counts.critical} Critical blocks in ${effectiveDistrict ?? effectiveState} (CGWB assessment).';
     } else {
-      areaStatusBadge = '—';
-      areaSummary = 'Groundwater status based on latest available data.';
+      areaStatusBadge = 'Unavailable';
+      areaSummary = isKerala
+          ? 'Groundwater assessment classification based on CGWB block data.'
+          : 'Storage-change and CGWB block assessment currently available for Kerala only.';
+    }
+
+    // Factual storage-change metrics for Kerala
+    final String storageChangeText;
+    final String waterLevelChangeText;
+    final String monitoringStationsText;
+    final String latestObservationText;
+    if (!isKerala) {
+      storageChangeText = '—';
+      waterLevelChangeText = '—';
+      monitoringStationsText = '—';
+      latestObservationText = 'Unavailable';
+    } else if (storageAsync!.isLoading && storageResp == null) {
+      storageChangeText = 'Loading...';
+      waterLevelChangeText = 'Loading...';
+      monitoringStationsText = '...';
+      latestObservationText = 'Loading...';
+    } else if (storageAsync.hasError) {
+      storageChangeText = '—';
+      waterLevelChangeText = '—';
+      monitoringStationsText = '—';
+      latestObservationText = 'Backend/API unavailable';
+    } else if (effectiveBlock != null) {
+      final m3 = matchedBlock?.changeInStorageM3;
+      final dh = matchedBlock?.meanLevelChangeM;
+      storageChangeText = StakeholderAnalyticsHelper.formatStorageMcm(m3);
+      waterLevelChangeText = dh != null
+          ? '${dh > 0 ? '+' : ''}${dh.toStringAsFixed(2)} m'
+          : '—';
+      monitoringStationsText =
+          matchedBlock != null ? matchedBlock.stationCount.toString() : '—';
+      final obs = matchedBlock?.latestObservation;
+      latestObservationText = obs != null
+          ? DateFormat('dd MMM yyyy, HH:mm').format(obs)
+          : 'No observation';
+    } else {
+      final list = storageResp?.data ?? const <NwdpStorageBlock>[];
+      final validStorage =
+          list.where((b) => b.changeInStorageM3 != null).toList();
+      if (validStorage.isNotEmpty) {
+        final totalM3 = validStorage
+            .map((b) => b.changeInStorageM3!)
+            .reduce((a, b) => a + b);
+        storageChangeText = StakeholderAnalyticsHelper.formatStorageMcm(totalM3);
+      } else {
+        storageChangeText = '—';
+      }
+      final validDh = list.where((b) => b.meanLevelChangeM != null).toList();
+      if (validDh.isNotEmpty) {
+        final meanDh = validDh
+                .map((b) => b.meanLevelChangeM!)
+                .reduce((a, b) => a + b) /
+            validDh.length;
+        waterLevelChangeText =
+            '${meanDh > 0 ? '+' : ''}${meanDh.toStringAsFixed(2)} m';
+      } else {
+        waterLevelChangeText = '—';
+      }
+      monitoringStationsText = list.isNotEmpty
+          ? list.map((b) => b.stationCount).reduce((a, b) => a + b).toString()
+          : '—';
+      DateTime? newest;
+      for (final b in list) {
+        final obs = b.latestObservation;
+        if (obs != null && (newest == null || obs.isAfter(newest))) {
+          newest = obs;
+        }
+      }
+      latestObservationText = newest != null
+          ? DateFormat('dd MMM yyyy, HH:mm').format(newest)
+          : 'Unavailable';
     }
 
     return SingleChildScrollView(
@@ -96,7 +188,7 @@ class _CitizensDashboardViewState
                 FilterFieldSpec(
                   label: 'State',
                   value: effectiveState,
-                  items: (states.isEmpty ? ['Kerala'] : states)
+                  items: states
                       .map((s) => FilterDropdownItem(value: s, label: s))
                       .toList(),
                   onChanged: (val) {
@@ -129,9 +221,12 @@ class _CitizensDashboardViewState
                 FilterFieldSpec(
                   label: 'Block',
                   value: effectiveBlock?.code ?? '',
-                  hint: 'Select Block',
+                  hint: isKerala ? 'Select Block' : 'Kerala only',
                   items: [
-                    const FilterDropdownItem(value: '', label: 'All Blocks'),
+                    FilterDropdownItem(
+                      value: '',
+                      label: isKerala ? 'All Blocks' : 'Kerala blocks only',
+                    ),
                     ...districtBlocks.map(
                       (b) => FilterDropdownItem(
                         value: b.code,
@@ -139,18 +234,20 @@ class _CitizensDashboardViewState
                       ),
                     ),
                   ],
-                  onChanged: (val) {
-                    setState(() {
-                      _selectedBlockCode =
-                          (val == null || val.isEmpty) ? null : val;
-                    });
-                  },
+                  onChanged: isKerala
+                      ? (val) {
+                          setState(() {
+                            _selectedBlockCode =
+                                (val == null || val.isEmpty) ? null : val;
+                          });
+                        }
+                      : (_) {},
                 ),
               ],
             ),
             const SizedBox(height: AppTheme.spacingM),
 
-            // Water Situation + Water Calculators
+            // Dynamic Groundwater / Storage Situation + Water Calculators
             BreakpointBuilder(
               builder: (context, sizeClass) {
                 final situationCard = _CitizenInfoCard(
@@ -159,6 +256,12 @@ class _CitizensDashboardViewState
                   title: 'Water Situation in Your Area',
                   badge: areaStatusBadge,
                   description: areaSummary,
+                  metrics: [
+                    (label: 'Storage Change', value: storageChangeText),
+                    (label: 'Water-Level Change', value: waterLevelChangeText),
+                    (label: 'Monitoring Stations', value: monitoringStationsText),
+                    (label: 'Latest Observation', value: latestObservationText),
+                  ],
                 );
                 final calculatorsCard = _buildCalculatorsCard(context);
 
@@ -631,6 +734,7 @@ class _CitizenInfoCard extends StatelessWidget {
     required this.title,
     required this.badge,
     required this.description,
+    this.metrics = const [],
   });
 
   final IconData icon;
@@ -638,58 +742,89 @@ class _CitizenInfoCard extends StatelessWidget {
   final String title;
   final String badge;
   final String description;
+  final List<({String label, String value})> metrics;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return CustomCard(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Container(
-            width: 52,
-            height: 52,
-            decoration: BoxDecoration(
-              color: iconColor.withValues(alpha: 0.12),
-              shape: BoxShape.circle,
-            ),
-            child: Icon(icon, color: iconColor, size: 28),
-          ),
-          const SizedBox(width: AppTheme.spacingM),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  title,
-                  style: theme.textTheme.titleMedium?.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              Container(
+                width: 52,
+                height: 52,
+                decoration: BoxDecoration(
+                  color: iconColor.withValues(alpha: 0.12),
+                  shape: BoxShape.circle,
                 ),
-                const SizedBox(height: 6),
-                Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
-                  decoration: BoxDecoration(
-                    color: iconColor.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  child: Text(
-                    badge,
-                    style: theme.textTheme.labelMedium?.copyWith(
-                      color: iconColor,
-                      fontWeight: FontWeight.bold,
+                child: Icon(icon, color: iconColor, size: 28),
+              ),
+              const SizedBox(width: AppTheme.spacingM),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: theme.textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
+                    const SizedBox(height: 6),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 10, vertical: 3),
+                      decoration: BoxDecoration(
+                        color: iconColor.withValues(alpha: 0.12),
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Text(
+                        badge,
+                        style: theme.textTheme.labelMedium?.copyWith(
+                          color: iconColor,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    ReadableText(
+                      child: Text(description, style: theme.textTheme.bodySmall),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+          if (metrics.isNotEmpty) ...[
+            const Divider(height: 20),
+            Wrap(
+              spacing: 16,
+              runSpacing: 8,
+              children: [
+                for (final m in metrics)
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        m.label,
+                        style: theme.textTheme.labelSmall,
+                      ),
+                      Text(
+                        m.value,
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                const SizedBox(height: 6),
-                ReadableText(
-                  child: Text(description, style: theme.textTheme.bodySmall),
-                ),
               ],
             ),
-          ),
+          ],
         ],
       ),
     );

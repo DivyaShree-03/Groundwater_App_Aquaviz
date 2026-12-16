@@ -1,0 +1,41 @@
+{
+    "state": "Chandigarh",
+    "station_candidate_count": 1,
+    "stations": [
+        {
+            "station_id": "NWDP_CHA_CE7638B31B11",
+            "station_name": "Sector 10 liesure valley",
+            "state": "Chandigarh",
+            "metadata": {
+                "station_name": "Sector 10 liesure valley",
+                "agency": "CGWB",
+                "state": "Chandigarh",
+                "district": "CHANDIGARH",
+                "latitude": "31.30963200",
+                "longitude": "76.76327400",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "0e479a80-ec78-4771-b7f7-7ffaca8dc26a"
+            },
+            "resource_ids": [
+                "0e479a80-ec78-4771-b7f7-7ffaca8dc26a"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sector 10 liesure valley",
+                    "agency": "CGWB",
+                    "state": "Chandigarh",
+                    "district": "CHANDIGARH",
+                    "latitude": "31.30963200",
+                    "longitude": "76.76327400",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "0e479a80-ec78-4771-b7f7-7ffaca8dc26a"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        }
+    ]
+}

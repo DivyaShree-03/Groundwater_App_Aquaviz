@@ -1,0 +1,2631 @@
+{
+    "state": "Uttarakhand",
+    "station_candidate_count": 75,
+    "stations": [
+        {
+            "station_id": "NWDP_UTT_F59FB8A10955",
+            "station_name": "ANJhaSchool",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "ANJhaSchool",
+                "agency": "CGWB",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "28.96250000",
+                "longitude": "79.38850000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            },
+            "resource_ids": [
+                "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "ANJhaSchool",
+                    "agency": "CGWB",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "28.96250000",
+                    "longitude": "79.38850000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_FD407256C8F0",
+            "station_name": "Aurangabad_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Aurangabad_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.98166800",
+                "longitude": "78.01027800",
+                "tehsil": "Haridwar",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Aurangabad_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.98166800",
+                    "longitude": "78.01027800",
+                    "tehsil": "Haridwar",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_717D374F58F8",
+            "station_name": "Bailpadav",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Bailpadav",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Nainital",
+                "latitude": "29.31100000",
+                "longitude": "79.20400000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bailpadav",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Nainital",
+                    "latitude": "29.31100000",
+                    "longitude": "79.20400000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_FFE836B4C8D7",
+            "station_name": "Bairagiwala",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Bairagiwala",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.43000000",
+                "longitude": "77.75300000",
+                "tehsil": "Vikasnagar",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bairagiwala",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.43000000",
+                    "longitude": "77.75300000",
+                    "tehsil": "Vikasnagar",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_0C288540E56A",
+            "station_name": "Bajpur_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Bajpur_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "29.15900000",
+                "longitude": "79.15400000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bajpur_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "29.15900000",
+                    "longitude": "79.15400000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_38C3FA28E2E3",
+            "station_name": "Banjarewala",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Banjarewala",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "30.11666800",
+                "longitude": "77.87638700",
+                "tehsil": "Roorkee",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Banjarewala",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "30.11666800",
+                    "longitude": "77.87638700",
+                    "tehsil": "Roorkee",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_D12BE4264AB0",
+            "station_name": "Bannakhera",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Bannakhera",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "29.24600000",
+                "longitude": "79.16900000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bannakhera",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "29.24600000",
+                    "longitude": "79.16900000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_A3C85A95307E",
+            "station_name": "Bhaldiyana Colony Pathari",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Bhaldiyana Colony Pathari",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.79500000",
+                "longitude": "78.07700000",
+                "tehsil": "Haridwar",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bhaldiyana Colony Pathari",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.79500000",
+                    "longitude": "78.07700000",
+                    "tehsil": "Haridwar",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_53CF30E65AA6",
+            "station_name": "Bijt i",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Bijt i",
+                "agency": "CGWB",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "28.88500000",
+                "longitude": "79.75590000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            },
+            "resource_ids": [
+                "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bijt i",
+                    "agency": "CGWB",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "28.88500000",
+                    "longitude": "79.75590000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_3D2A8E4C3759",
+            "station_name": "Chakluwa",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Chakluwa",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Nainital",
+                "latitude": "29.24900000",
+                "longitude": "79.35800000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chakluwa",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Nainital",
+                    "latitude": "29.24900000",
+                    "longitude": "79.35800000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_C4B96F0D8228",
+            "station_name": "Charubeta",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Charubeta",
+                "agency": "CGWB",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "28.88950000",
+                "longitude": "79.93520000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            },
+            "resource_ids": [
+                "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Charubeta",
+                    "agency": "CGWB",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "28.88950000",
+                    "longitude": "79.93520000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_8643B8C453C4",
+            "station_name": "Chhiderwala",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Chhiderwala",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.08700000",
+                "longitude": "78.18600000",
+                "tehsil": "Dehradun",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chhiderwala",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.08700000",
+                    "longitude": "78.18600000",
+                    "tehsil": "Dehradun",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_AD3DEDE7B621",
+            "station_name": "Chhoi_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Chhoi_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Nainital",
+                "latitude": "29.35400000",
+                "longitude": "79.14600000",
+                "tehsil": "Ramnagar",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chhoi_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Nainital",
+                    "latitude": "29.35400000",
+                    "longitude": "79.14600000",
+                    "tehsil": "Ramnagar",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_D150AE4FD9A0",
+            "station_name": "Chorgaliya",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Chorgaliya",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Nainital",
+                "latitude": "29.10500000",
+                "longitude": "79.69400000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chorgaliya",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Nainital",
+                    "latitude": "29.10500000",
+                    "longitude": "79.69400000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_634F0F0377BA",
+            "station_name": "Dakpathtthar",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Dakpathtthar",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.49400000",
+                "longitude": "77.79000000",
+                "tehsil": "Vikasnagar",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dakpathtthar",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.49400000",
+                    "longitude": "77.79000000",
+                    "tehsil": "Vikasnagar",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_FC0B6D7BD3F0",
+            "station_name": "Dhakrani_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Dhakrani_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.45500000",
+                "longitude": "77.73300000",
+                "tehsil": "Vikasnagar",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dhakrani_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.45500000",
+                    "longitude": "77.73300000",
+                    "tehsil": "Vikasnagar",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_59576DA59A44",
+            "station_name": "Dhela Barrage, US Nagar, Nainital",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Dhela Barrage, US Nagar, Nainital",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Nainital",
+                "latitude": "29.34560000",
+                "longitude": "79.00568200",
+                "tehsil": "Nainital",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dhela Barrage, US Nagar, Nainital",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Nainital",
+                    "latitude": "29.34560000",
+                    "longitude": "79.00568200",
+                    "tehsil": "Nainital",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_70E4D348B07E",
+            "station_name": "Dineshpur",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Dineshpur",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "29.04500000",
+                "longitude": "79.31900000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dineshpur",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "29.04500000",
+                    "longitude": "79.31900000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_8CD00B419C79",
+            "station_name": "Doiwala_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Doiwala_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.17900000",
+                "longitude": "78.12400000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Doiwala_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.17900000",
+                    "longitude": "78.12400000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_4CB75CC7EEC1",
+            "station_name": "Fakarhedi",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Fakarhedi",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.88907100",
+                "longitude": "77.73440300",
+                "tehsil": "Roorkee",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Fakarhedi",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.88907100",
+                    "longitude": "77.73440300",
+                    "tehsil": "Roorkee",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_ED96B26B5545",
+            "station_name": "Forest Colony_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Forest Colony_1",
+                "agency": "CGWB",
+                "state": "Uttarakhand",
+                "district": "Nainital",
+                "latitude": "29.19690000",
+                "longitude": "79.52360000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            },
+            "resource_ids": [
+                "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Forest Colony_1",
+                    "agency": "CGWB",
+                    "state": "Uttarakhand",
+                    "district": "Nainital",
+                    "latitude": "29.19690000",
+                    "longitude": "79.52360000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_0AC902ACE240",
+            "station_name": "Gadarpur_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Gadarpur_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "29.04300000",
+                "longitude": "79.24500000",
+                "tehsil": "Gadarpur",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Gadarpur_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "29.04300000",
+                    "longitude": "79.24500000",
+                    "tehsil": "Gadarpur",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_5602AA176C93",
+            "station_name": "Govt. Girls Inter College,Pantnagar, Udhamsingh Nagar",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Govt. Girls Inter College,Pantnagar, Udhamsingh Nagar",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "29.31007000",
+                "longitude": "79.46905800",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Govt. Girls Inter College,Pantnagar, Udhamsingh Nagar",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "29.31007000",
+                    "longitude": "79.46905800",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_5046752B7E40",
+            "station_name": "Himmatpur Andheria",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Himmatpur Andheria",
+                "agency": "CGWB",
+                "state": "Uttarakhand",
+                "district": "Nainital",
+                "latitude": "29.33030000",
+                "longitude": "79.05670000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            },
+            "resource_ids": [
+                "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Himmatpur Andheria",
+                    "agency": "CGWB",
+                    "state": "Uttarakhand",
+                    "district": "Nainital",
+                    "latitude": "29.33030000",
+                    "longitude": "79.05670000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_A6CA8037D2BB",
+            "station_name": "I D Roorkee",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "I D Roorkee",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "28.86830000",
+                "longitude": "77.88370000",
+                "tehsil": "Haridwar",
+                "block": "BAHADRABAD",
+                "village": "Bahdrabad",
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "I D Roorkee",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "28.86830000",
+                    "longitude": "77.88370000",
+                    "tehsil": "Haridwar",
+                    "block": "BAHADRABAD",
+                    "village": "Bahdrabad",
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_E1736577CCF8",
+            "station_name": "Ibrahimpur Deh",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Ibrahimpur Deh",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.89317000",
+                "longitude": "77.86918200",
+                "tehsil": "Roorkee",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Ibrahimpur Deh",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.89317000",
+                    "longitude": "77.86918200",
+                    "tehsil": "Roorkee",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_1FD6D870A96A",
+            "station_name": "Id colony bahadrabad",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Id colony bahadrabad",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.92310000",
+                "longitude": "78.03680000",
+                "tehsil": "Haridwar",
+                "block": "BAHADRABAD",
+                "village": "Bahdrabad",
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Id colony bahadrabad",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.92310000",
+                    "longitude": "78.03680000",
+                    "tehsil": "Haridwar",
+                    "block": "BAHADRABAD",
+                    "village": "Bahdrabad",
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_7DFF6AF0108F",
+            "station_name": "Iqbalpur_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Iqbalpur_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.86611200",
+                "longitude": "77.78832900",
+                "tehsil": "Roorkee",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Iqbalpur_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.86611200",
+                    "longitude": "77.78832900",
+                    "tehsil": "Roorkee",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_E9BC24C1EBC4",
+            "station_name": "ITI Kashipur",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "ITI Kashipur",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "29.19000000",
+                "longitude": "78.99300000",
+                "tehsil": "Kashipur",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "ITI Kashipur",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "29.19000000",
+                    "longitude": "78.99300000",
+                    "tehsil": "Kashipur",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_009D925F6514",
+            "station_name": "Jaspur_2",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Jaspur_2",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "29.27800000",
+                "longitude": "78.83200000",
+                "tehsil": "Kashipur",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jaspur_2",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "29.27800000",
+                    "longitude": "78.83200000",
+                    "tehsil": "Kashipur",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_49B4E52A320B",
+            "station_name": "Jhabrawala",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Jhabrawala",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.14200000",
+                "longitude": "78.09700000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jhabrawala",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.14200000",
+                    "longitude": "78.09700000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_DB58ADB4071C",
+            "station_name": "Jhajhra",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Jhajhra",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.34600000",
+                "longitude": "77.91800000",
+                "tehsil": "Vikasnagar",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jhajhra",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.34600000",
+                    "longitude": "77.91800000",
+                    "tehsil": "Vikasnagar",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_CF79552C99FB",
+            "station_name": "Jhankat_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Jhankat_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "28.94000000",
+                "longitude": "79.90100000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jhankat_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "28.94000000",
+                    "longitude": "79.90100000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_80F1D8D4908C",
+            "station_name": "Jhibarhedi-2",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Jhibarhedi-2",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.29700000",
+                "longitude": "77.93600000",
+                "tehsil": "Vikasnagar",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jhibarhedi-2",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.29700000",
+                    "longitude": "77.93600000",
+                    "tehsil": "Vikasnagar",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_993D73DD8691",
+            "station_name": "Jiyapota",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Jiyapota",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.87800000",
+                "longitude": "78.12800000",
+                "tehsil": "Haridwar",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jiyapota",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.87800000",
+                    "longitude": "78.12800000",
+                    "tehsil": "Haridwar",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_8721D643C85F",
+            "station_name": "Kaladhungi_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Kaladhungi_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Nainital",
+                "latitude": "29.28100000",
+                "longitude": "79.34900000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kaladhungi_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Nainital",
+                    "latitude": "29.28100000",
+                    "longitude": "79.34900000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_C8B50E707743",
+            "station_name": "Khatima_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Khatima_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "28.92500000",
+                "longitude": "79.96100000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Khatima_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "28.92500000",
+                    "longitude": "79.96100000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_8A0E4E473216",
+            "station_name": "Kheri Shikarpur Primary School, Roorkee",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Kheri Shikarpur Primary School, Roorkee",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "30.05182000",
+                "longitude": "77.80629900",
+                "tehsil": "Roorkee",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kheri Shikarpur Primary School, Roorkee",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "30.05182000",
+                    "longitude": "77.80629900",
+                    "tehsil": "Roorkee",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_A8AA0F5DD4AC",
+            "station_name": "Kichha_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Kichha_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "28.90900000",
+                "longitude": "79.51300000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kichha_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "28.90900000",
+                    "longitude": "79.51300000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_DB462ADAEF3D",
+            "station_name": "Kotdwar_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Kotdwar_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "PAURI GARHWAL",
+                "latitude": "29.74200000",
+                "longitude": "78.51900000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kotdwar_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "PAURI GARHWAL",
+                    "latitude": "29.74200000",
+                    "longitude": "78.51900000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_E0D62811E81D",
+            "station_name": "Kotwal_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Kotwal_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.78471900",
+                "longitude": "77.78888700",
+                "tehsil": "Roorkee",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kotwal_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.78471900",
+                    "longitude": "77.78888700",
+                    "tehsil": "Roorkee",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_DCD9C6CE9FD6",
+            "station_name": "Kuankheda_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Kuankheda_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.75800000",
+                "longitude": "77.97800000",
+                "tehsil": "Roorkee",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kuankheda_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.75800000",
+                    "longitude": "77.97800000",
+                    "tehsil": "Roorkee",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_BA283E725B83",
+            "station_name": "Lacchiwala",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Lacchiwala",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.21000000",
+                "longitude": "78.13300000",
+                "tehsil": "Dehradun",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Lacchiwala",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.21000000",
+                    "longitude": "78.13300000",
+                    "tehsil": "Dehradun",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_C14366F45F6A",
+            "station_name": "Lamachaur_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Lamachaur_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Nainital",
+                "latitude": "29.22300000",
+                "longitude": "79.43100000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Lamachaur_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Nainital",
+                    "latitude": "29.22300000",
+                    "longitude": "79.43100000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_04D189124CF9",
+            "station_name": "Mahuadabra",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Mahuadabra",
+                "agency": "CGWB",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "29.28030000",
+                "longitude": "78.79910000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            },
+            "resource_ids": [
+                "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mahuadabra",
+                    "agency": "CGWB",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "29.28030000",
+                    "longitude": "78.79910000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_3B72D89E2793",
+            "station_name": "Mahuakheraganj",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Mahuakheraganj",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "29.13600000",
+                "longitude": "78.94300000",
+                "tehsil": "Kashipur",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mahuakheraganj",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "29.13600000",
+                    "longitude": "78.94300000",
+                    "tehsil": "Kashipur",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_AD3A825483CF",
+            "station_name": "Manglaur_2",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Manglaur_2",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.78500000",
+                "longitude": "77.85700000",
+                "tehsil": "Roorkee",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Manglaur_2",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.78500000",
+                    "longitude": "77.85700000",
+                    "tehsil": "Roorkee",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_263DA4966C92",
+            "station_name": "Mehuwala",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Mehuwala",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.31200000",
+                "longitude": "77.98200000",
+                "tehsil": "Dehradun",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mehuwala",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.31200000",
+                    "longitude": "77.98200000",
+                    "tehsil": "Dehradun",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_5FCD5229D0FC",
+            "station_name": "Mohitpur",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Mohitpur",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.92680700",
+                "longitude": "77.77701800",
+                "tehsil": "Roorkee",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mohitpur",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.92680700",
+                    "longitude": "77.77701800",
+                    "tehsil": "Roorkee",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_79874E516BE0",
+            "station_name": "Pathari_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Pathari_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.83200000",
+                "longitude": "78.07400000",
+                "tehsil": "Haridwar",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Pathari_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.83200000",
+                    "longitude": "78.07400000",
+                    "tehsil": "Haridwar",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_3C24706EABAF",
+            "station_name": "Patrampur_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Patrampur_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "29.33400000",
+                "longitude": "78.87400000",
+                "tehsil": "Jaspur",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Patrampur_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "29.33400000",
+                    "longitude": "78.87400000",
+                    "tehsil": "Jaspur",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_CE10FBFC8DC7",
+            "station_name": "Patrampur_2",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Patrampur_2",
+                "agency": "CGWB",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "29.32730000",
+                "longitude": "78.86910000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            },
+            "resource_ids": [
+                "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Patrampur_2",
+                    "agency": "CGWB",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "29.32730000",
+                    "longitude": "78.86910000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_82D71E369021",
+            "station_name": "PipalyaNo.2",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "PipalyaNo.2",
+                "agency": "CGWB",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "29.03440000",
+                "longitude": "79.28440000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            },
+            "resource_ids": [
+                "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "PipalyaNo.2",
+                    "agency": "CGWB",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "29.03440000",
+                    "longitude": "79.28440000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_2511ECDEC163",
+            "station_name": "Prahladpur Primary School Kanpur, Roorkee",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Prahladpur Primary School Kanpur, Roorkee",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.67946300",
+                "longitude": "77.99370200",
+                "tehsil": "Roorkee",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Prahladpur Primary School Kanpur, Roorkee",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.67946300",
+                    "longitude": "77.99370200",
+                    "tehsil": "Roorkee",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_C83B155C0703",
+            "station_name": "Rameshwaram_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Rameshwaram_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "28.94700000",
+                "longitude": "79.46200000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Rameshwaram_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "28.94700000",
+                    "longitude": "79.46200000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_AAE3EA31D626",
+            "station_name": "Rasulpur_3",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Rasulpur_3",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.86583200",
+                "longitude": "77.84722300",
+                "tehsil": "Roorkee",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Rasulpur_3",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.86583200",
+                    "longitude": "77.84722300",
+                    "tehsil": "Roorkee",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_98FFA9212116",
+            "station_name": "Redapur_2",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Redapur_2",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.40900000",
+                "longitude": "77.79300000",
+                "tehsil": "Vikasnagar",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Redapur_2",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.40900000",
+                    "longitude": "77.79300000",
+                    "tehsil": "Vikasnagar",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_4A13A137EF3E",
+            "station_name": "Rehmatpur_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Rehmatpur_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.90200000",
+                "longitude": "77.94800000",
+                "tehsil": "Roorkee",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Rehmatpur_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.90200000",
+                    "longitude": "77.94800000",
+                    "tehsil": "Roorkee",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_149F77454FF4",
+            "station_name": "Rishikesh_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Rishikesh_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.10100000",
+                "longitude": "78.28800000",
+                "tehsil": "Rishikesh",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Rishikesh_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.10100000",
+                    "longitude": "78.28800000",
+                    "tehsil": "Rishikesh",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_133ACE654109",
+            "station_name": "Roshanabad_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Roshanabad_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.97100000",
+                "longitude": "78.07300000",
+                "tehsil": "Haridwar",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Roshanabad_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.97100000",
+                    "longitude": "78.07300000",
+                    "tehsil": "Haridwar",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_506AA77DA4D5",
+            "station_name": "Rudrapur_3",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Rudrapur_3",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "28.99400000",
+                "longitude": "79.40200000",
+                "tehsil": "Rudrapur",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Rudrapur_3",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "28.99400000",
+                    "longitude": "79.40200000",
+                    "tehsil": "Rudrapur",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_7905B7D7B370",
+            "station_name": "Selakui_2",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Selakui_2",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.36700000",
+                "longitude": "77.96200000",
+                "tehsil": "Vikasnagar",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Selakui_2",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.36700000",
+                    "longitude": "77.96200000",
+                    "tehsil": "Vikasnagar",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_8D6478075D9D",
+            "station_name": "shakti enclave_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "shakti enclave_1",
+                "agency": "CGWB",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.32342000",
+                "longitude": "78.01086000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            },
+            "resource_ids": [
+                "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "shakti enclave_1",
+                    "agency": "CGWB",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.32342000",
+                    "longitude": "78.01086000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_BA785178B4AC",
+            "station_name": "Shekhowala_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Shekhowala_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.36100000",
+                "longitude": "77.80900000",
+                "tehsil": "Vikasnagar",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Shekhowala_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.36100000",
+                    "longitude": "77.80900000",
+                    "tehsil": "Vikasnagar",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_B6DDE135501B",
+            "station_name": "Shikarpur_2",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Shikarpur_2",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.80400000",
+                "longitude": "77.94900000",
+                "tehsil": "Roorkee",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Shikarpur_2",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.80400000",
+                    "longitude": "77.94900000",
+                    "tehsil": "Roorkee",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_6F97383D24A3",
+            "station_name": "Shivlalpur, Amajhanda",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Shivlalpur, Amajhanda",
+                "agency": "CGWB",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "29.16310000",
+                "longitude": "78.91310000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            },
+            "resource_ids": [
+                "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Shivlalpur, Amajhanda",
+                    "agency": "CGWB",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "29.16310000",
+                    "longitude": "78.91310000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "6a5836fd-03e8-449c-908f-b98e1f7ffa10"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_5350D39AEDC1",
+            "station_name": "Sigaddi",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Sigaddi",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "PAURI GARHWAL",
+                "latitude": "29.79100000",
+                "longitude": "78.41100000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sigaddi",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "PAURI GARHWAL",
+                    "latitude": "29.79100000",
+                    "longitude": "78.41100000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_42D46D6EB0D2",
+            "station_name": "Sisaiya_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Sisaiya_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "28.87800000",
+                "longitude": "79.67600000",
+                "tehsil": "Sitarganj",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sisaiya_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "28.87800000",
+                    "longitude": "79.67600000",
+                    "tehsil": "Sitarganj",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_679581F8BD07",
+            "station_name": "Sitarganj_2",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Sitarganj_2",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "28.93100000",
+                "longitude": "79.70200000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sitarganj_2",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "28.93100000",
+                    "longitude": "79.70200000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_FB18154F43E8",
+            "station_name": "Subhasnagar",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Subhasnagar",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.27200000",
+                "longitude": "77.99100000",
+                "tehsil": "Dehradun",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Subhasnagar",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.27200000",
+                    "longitude": "77.99100000",
+                    "tehsil": "Dehradun",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_641D1B5AA64B",
+            "station_name": "Tanakpur_2",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Tanakpur_2",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Champawat",
+                "latitude": "28.92000000",
+                "longitude": "79.96500000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tanakpur_2",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Champawat",
+                    "latitude": "28.92000000",
+                    "longitude": "79.96500000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_14DB8B0CAB00",
+            "station_name": "Teliwala_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Teliwala_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Haridwar",
+                "latitude": "29.95166600",
+                "longitude": "77.96722400",
+                "tehsil": "Haridwar",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Teliwala_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Haridwar",
+                    "latitude": "29.95166600",
+                    "longitude": "77.96722400",
+                    "tehsil": "Haridwar",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_8BC7ABA512A9",
+            "station_name": "Timli_1",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Timli_1",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.37200000",
+                "longitude": "77.72200000",
+                "tehsil": "Vikasnagar",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Timli_1",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.37200000",
+                    "longitude": "77.72200000",
+                    "tehsil": "Vikasnagar",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_989E5C925FC9",
+            "station_name": "Wamanpuri",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Wamanpuri",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "UDHAM SINGH NAGAR",
+                "latitude": "28.95500000",
+                "longitude": "79.69700000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Wamanpuri",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "UDHAM SINGH NAGAR",
+                    "latitude": "28.95500000",
+                    "longitude": "79.69700000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_UTT_DD1B90C5B250",
+            "station_name": "Yamna Colony, Dehradun",
+            "state": "Uttarakhand",
+            "metadata": {
+                "station_name": "Yamna Colony, Dehradun",
+                "agency": "Uttarakhand",
+                "state": "Uttarakhand",
+                "district": "Dehradun",
+                "latitude": "30.32840000",
+                "longitude": "78.02751900",
+                "tehsil": "Dehradun",
+                "block": null,
+                "village": null,
+                "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            },
+            "resource_ids": [
+                "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Yamna Colony, Dehradun",
+                    "agency": "Uttarakhand",
+                    "state": "Uttarakhand",
+                    "district": "Dehradun",
+                    "latitude": "30.32840000",
+                    "longitude": "78.02751900",
+                    "tehsil": "Dehradun",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "c5b266e7-a450-4a4d-8727-fc83f35c20c3"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        }
+    ]
+}

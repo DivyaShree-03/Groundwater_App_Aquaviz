@@ -6,10 +6,10 @@ import 'package:go_router/go_router.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_frame.dart';
 import '../../core/theme/app_theme.dart';
-import '../../data/datasources/groundwater_remote_data_source.dart';
 import '../../data/datasources/kerala_blocks_data_source.dart';
+import '../../data/models/nwdp_models.dart';
+import '../../data/repositories/nwdp_providers.dart';
 import '../../domain/entities/kerala_block.dart';
-import '../../domain/entities/station.dart';
 import '../common/widgets/custom_card.dart';
 import 'stakeholder_models.dart';
 import 'stakeholder_providers.dart';
@@ -32,51 +32,47 @@ class _ResearchersDashboardViewState
 
   @override
   Widget build(BuildContext context) {
+    final statesAsync = ref.watch(nwdpStatesProvider);
     final blocksAsync = ref.watch(keralaBlocksProvider);
-    final stationsAsync = ref.watch(liveStationsProvider);
-
     final blocks = blocksAsync.valueOrNull ?? const <KeralaBlock>[];
-    final liveStations = stationsAsync.valueOrNull ??
-        const LiveStationsResult(stations: [], isAvailable: false);
 
-    final states = StakeholderAnalyticsHelper.availableStates(
-      keralaBlocks: blocks,
-      liveStations: liveStations,
-    );
+    final states =
+        StakeholderAnalyticsHelper.statesFromNwdp(statesAsync.valueOrNull);
     final effectiveState = states.contains(_selectedState)
         ? _selectedState
         : (states.isNotEmpty ? states.first : 'Kerala');
 
-    final districts = StakeholderAnalyticsHelper.districtsForState(
+    final stationsMetaAsync =
+        ref.watch(nwdpStationsByStateProvider(effectiveState));
+    final readingsStateAsync =
+        ref.watch(nwdpStateReadingsWithStatusProvider(effectiveState));
+    final summaryAsync = ref.watch(nwdpSummaryByStateProvider(effectiveState));
+
+    final stationsMeta = stationsMetaAsync.valueOrNull ?? const <NwdpStation>[];
+    final districts = StakeholderAnalyticsHelper.districtsFromNwdp(
       state: effectiveState,
+      stations: stationsMeta,
       keralaBlocks: blocks,
-      liveStations: liveStations,
     );
     final effectiveDistrict =
         _selectedDistrict != null && districts.contains(_selectedDistrict)
             ? _selectedDistrict
             : null;
 
-    final matchingStations = StakeholderAnalyticsHelper.filterStations(
-      state: effectiveState,
-      district: effectiveDistrict,
-      liveStations: liveStations,
+    final readingsBundle = readingsStateAsync.valueOrNull;
+    final allReadings = readingsBundle?.readings ?? const <NwdpReading>[];
+    final matchingReadings = StakeholderAnalyticsHelper.filterReadingsByDistrict(
+      allReadings,
+      effectiveDistrict,
+    );
+    final matchingMeta = StakeholderAnalyticsHelper.filterNwdpStationsByDistrict(
+      stationsMeta,
+      effectiveDistrict,
     );
 
-    final effectiveStation = _selectedStationId != null &&
-            matchingStations.any((s) => s.id == _selectedStationId)
-        ? matchingStations.firstWhere((s) => s.id == _selectedStationId)
-        : null;
-
-    final districtForApi = effectiveDistrict ??
-        (districts.isNotEmpty ? districts.first : '');
-
-    final trendsAsync = districtForApi.isNotEmpty
-        ? ref.watch(
-            researcherTrendsProvider(
-              (state: effectiveState, district: districtForApi),
-            ),
-          )
+    final NwdpReading? effectiveReading = _selectedStationId != null &&
+            matchingReadings.any((r) => r.id == _selectedStationId)
+        ? matchingReadings.firstWhere((r) => r.id == _selectedStationId)
         : null;
 
     final filteredBlocks = StakeholderAnalyticsHelper.filterBlocks(
@@ -84,6 +80,9 @@ class _ResearchersDashboardViewState
       district: effectiveDistrict,
       keralaBlocks: blocks,
     );
+
+    final summary = summaryAsync.valueOrNull;
+    final isRefreshPending = readingsBundle?.isRefreshPending ?? false;
 
     return SingleChildScrollView(
       child: ContentFrame.wide(
@@ -96,7 +95,7 @@ class _ResearchersDashboardViewState
                 FilterFieldSpec(
                   label: 'State',
                   value: effectiveState,
-                  items: (states.isEmpty ? ['Kerala'] : states)
+                  items: states
                       .map((s) => FilterDropdownItem(value: s, label: s))
                       .toList(),
                   onChanged: (val) {
@@ -128,14 +127,14 @@ class _ResearchersDashboardViewState
                 ),
                 FilterFieldSpec(
                   label: 'Station (Optional)',
-                  value: effectiveStation?.id ?? '',
+                  value: effectiveReading?.id ?? '',
                   hint: 'All Stations',
                   items: [
                     const FilterDropdownItem(value: '', label: 'All Stations'),
-                    ...matchingStations.map(
-                      (s) => FilterDropdownItem(
-                        value: s.id,
-                        label: '${s.name} (${s.code})',
+                    ...matchingReadings.map(
+                      (r) => FilterDropdownItem(
+                        value: r.id,
+                        label: '${r.station.isEmpty ? r.id : r.station} (${r.id})',
                       ),
                     ),
                   ],
@@ -150,16 +149,22 @@ class _ResearchersDashboardViewState
             ),
             const SizedBox(height: AppTheme.spacingM),
 
-            // Forecast Horizon bar (7 Days / 30 Days) directly below filters
+            // Forecast Horizon bar (7 Days / 30 Days)
             _buildHorizonBar(context),
             const SizedBox(height: AppTheme.spacingM),
 
-            // Technical Graphs: Groundwater Trend + Forecast Analysis
+            // Two-observation summary + Trend / Forecast unavailability
             BreakpointBuilder(
               builder: (context, sizeClass) {
                 final trendCard = _buildTrendCard(
                   context,
-                  trendsAsync: trendsAsync,
+                  selectedReading: effectiveReading,
+                  matchingReadings: matchingReadings,
+                  summary: summary,
+                  isLoading: readingsStateAsync.isLoading,
+                  hasError: readingsStateAsync.hasError,
+                  isRefreshPending: isRefreshPending,
+                  effectiveState: effectiveState,
                 );
                 final forecastCard = _buildForecastCard(context);
 
@@ -190,13 +195,20 @@ class _ResearchersDashboardViewState
             // Sen's Slope + Forecast Evaluation + Station Data Coverage & Quality
             BreakpointBuilder(
               builder: (context, sizeClass) {
-                final sensCard = _buildSensSlopeCard(context, trendsAsync);
+                final sensCard = _buildSensSlopeCard(context);
                 final evalCard = _buildForecastEvalCard(context);
                 final coverageCard = _buildCoverageCard(
                   context,
-                  liveStations: liveStations,
-                  matchingStations: matchingStations,
-                  selectedStation: effectiveStation,
+                  effectiveState: effectiveState,
+                  effectiveDistrict: effectiveDistrict,
+                  summary: summary,
+                  matchingReadings: matchingReadings,
+                  matchingMeta: matchingMeta,
+                  selectedReading: effectiveReading,
+                  isLoading:
+                      readingsStateAsync.isLoading || summaryAsync.isLoading,
+                  hasError: readingsStateAsync.hasError && summaryAsync.hasError,
+                  isRefreshPending: isRefreshPending,
                 );
 
                 if (sizeClass.isCompact) {
@@ -255,7 +267,7 @@ class _ResearchersDashboardViewState
                     state: effectiveState,
                     district: effectiveDistrict,
                     blocks: filteredBlocks,
-                    stations: matchingStations,
+                    readings: matchingReadings,
                   ),
                   style: FilledButton.styleFrom(
                     backgroundColor: StakeholderRole.researchers.accentColor,
@@ -283,14 +295,22 @@ class _ResearchersDashboardViewState
 
   Widget _buildTrendCard(
     BuildContext context, {
-    required AsyncValue<TrendEndpointsResult>? trendsAsync,
+    required NwdpReading? selectedReading,
+    required List<NwdpReading> matchingReadings,
+    required NwdpSummary? summary,
+    required bool isLoading,
+    required bool hasError,
+    required bool isRefreshPending,
+    required String effectiveState,
   }) {
     final theme = Theme.of(context);
     final accent = StakeholderRole.researchers.accentColor;
 
-    final imageUrl = _forecastDays == 30
-        ? trendsAsync?.valueOrNull?.monthlyImageUrl
-        : trendsAsync?.valueOrNull?.weeklyImageUrl;
+    final NwdpReading? previewReading = selectedReading ??
+        (matchingReadings.isNotEmpty ? matchingReadings.first : null);
+    final latest = previewReading?.latest;
+    final previous = previewReading?.previous;
+    final delta = previewReading?.changeVsPrevious;
 
     return CustomCard(
       child: Column(
@@ -310,40 +330,55 @@ class _ResearchersDashboardViewState
               ),
             ],
           ),
-          const SizedBox(height: AppTheme.spacingM),
-          if (trendsAsync == null)
-            const DataUnavailableNotice(
-              title: 'Select a district',
-              message:
-                  'Select a district to query `/trend/weekly` or `/trend/monthly`.',
+          const SizedBox(height: AppTheme.spacingS),
+          DataUnavailableNotice(
+            title: '$_forecastDays-day historical trend unavailable',
+            message:
+                'Multi-day trend series endpoints are not present in the current backend. Only the latest and previous reading pair from `/api/v1/nwdp/readings` is available.',
+          ),
+          if (isLoading && previewReading == null)
+            const Padding(
+              padding: EdgeInsets.only(top: 12),
+              child: LinearProgressIndicator(),
             )
-          else if (trendsAsync.isLoading)
-            const SizedBox(
-              height: 150,
-              child: Center(child: CircularProgressIndicator()),
-            )
-          else if (imageUrl != null && imageUrl.isNotEmpty)
-            ClipRRect(
-              borderRadius: BorderRadius.circular(12),
-              child: Image.network(
-                imageUrl,
-                height: 180,
-                width: double.infinity,
-                fit: BoxFit.contain,
-                headers: const {'ngrok-skip-browser-warning': 'true'},
-                errorBuilder: (_, __, ___) => const DataUnavailableNotice(
-                  title: 'Trend plot unavailable',
-                  message:
-                      'Could not load trend image from the backend endpoint.',
-                ),
+          else if (!hasError && isRefreshPending && previewReading == null)
+            Padding(
+              padding: const EdgeInsets.only(top: 12),
+              child: Text(
+                'Loading / refresh pending for $effectiveState.',
+                style: theme.textTheme.bodySmall,
               ),
             )
-          else
-            const DataUnavailableNotice(
-              title: 'Data unavailable',
-              message:
-                  'Live trend plot endpoint (`/trend/weekly`, `/trend/monthly`) is unreachable or returned no plot for this selection.',
+          else if (previewReading != null) ...[
+            const Divider(height: 24),
+            Text(
+              'Observation Pair: ${previewReading.station.isEmpty ? previewReading.id : previewReading.station}',
+              style: theme.textTheme.titleSmall?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
             ),
+            const SizedBox(height: 6),
+            _CoverageRow(
+              label: 'Latest observation (${latest?.rawTimestamp.isNotEmpty == true ? latest!.rawTimestamp : '—'})',
+              value: latest?.gwl != null ? '${latest!.gwl!.toStringAsFixed(3)} m' : '—',
+            ),
+            _CoverageRow(
+              label: 'Previous observation (${previous?.rawTimestamp.isNotEmpty == true ? previous!.rawTimestamp : '—'})',
+              value: previous?.gwl != null ? '${previous!.gwl!.toStringAsFixed(3)} m' : '—',
+            ),
+            _CoverageRow(
+              label: 'Change vs previous reading',
+              value: delta != null
+                  ? '${delta > 0 ? '+' : ''}${delta.toStringAsFixed(3)} m'
+                  : '—',
+            ),
+          ] else if (summary?.average != null) ...[
+            const Divider(height: 24),
+            _CoverageRow(
+              label: 'State current average GWL',
+              value: '${summary!.average!.toStringAsFixed(2)} m',
+            ),
+          ],
         ],
       ),
     );
@@ -376,20 +411,16 @@ class _ResearchersDashboardViewState
             icon: Icons.science_outlined,
             title: 'Forecast endpoint not available',
             message:
-                'No 7/30-day forecast API endpoint is configured in the backend yet. Observed vs. forecast series will render here once connected.',
+                'No 7/30-day forecast API endpoint is configured in the current backend.',
           ),
         ],
       ),
     );
   }
 
-  Widget _buildSensSlopeCard(
-    BuildContext context,
-    AsyncValue<TrendEndpointsResult>? trendsAsync,
-  ) {
+  Widget _buildSensSlopeCard(BuildContext context) {
     final theme = Theme.of(context);
     final accent = StakeholderRole.researchers.accentColor;
-    final sensUrl = trendsAsync?.valueOrNull?.sensSlopeImageUrl;
 
     return CustomCard(
       child: Column(
@@ -411,32 +442,16 @@ class _ResearchersDashboardViewState
           ),
           const SizedBox(height: 10),
           Text(
-            '— m/day',
+            '—',
             style: theme.textTheme.headlineSmall?.copyWith(
               fontWeight: FontWeight.bold,
             ),
           ),
           const SizedBox(height: 4),
           Text(
-            sensUrl != null
-                ? 'Slope plot returned by `/trend/sens-slope`'
-                : 'Numeric slope unavailable (—)',
+            'Sen\'s slope computation is unavailable in the current backend.',
             style: theme.textTheme.bodySmall,
           ),
-          if (sensUrl != null && sensUrl.isNotEmpty) ...[
-            const SizedBox(height: 8),
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.network(
-                sensUrl,
-                height: 110,
-                width: double.infinity,
-                fit: BoxFit.contain,
-                headers: const {'ngrok-skip-browser-warning': 'true'},
-                errorBuilder: (_, __, ___) => const SizedBox.shrink(),
-              ),
-            ),
-          ],
         ],
       ),
     );
@@ -474,7 +489,7 @@ class _ResearchersDashboardViewState
           ),
           const SizedBox(height: 8),
           Text(
-            'Evaluation metrics unavailable until forecast endpoint is wired.',
+            'Evaluation metrics unavailable until a forecast endpoint exists.',
             style: theme.textTheme.labelSmall,
           ),
         ],
@@ -534,30 +549,45 @@ class _ResearchersDashboardViewState
 
   Widget _buildCoverageCard(
     BuildContext context, {
-    required LiveStationsResult liveStations,
-    required List<Station> matchingStations,
-    required Station? selectedStation,
+    required String effectiveState,
+    required String? effectiveDistrict,
+    required NwdpSummary? summary,
+    required List<NwdpReading> matchingReadings,
+    required List<NwdpStation> matchingMeta,
+    required NwdpReading? selectedReading,
+    required bool isLoading,
+    required bool hasError,
+    required bool isRefreshPending,
   }) {
     final theme = Theme.of(context);
     final accent = StakeholderRole.researchers.accentColor;
 
-    final String totalText =
-        liveStations.isAvailable ? matchingStations.length.toString() : '—';
-    final now = DateTime.now();
-    final recentCount = liveStations.isAvailable
-        ? matchingStations
-            .where((s) => now.difference(s.lastUpdatedAt).inDays <= 7)
-            .length
-        : 0;
-    final String recentText =
-        liveStations.isAvailable ? recentCount.toString() : '—';
-    final String staleText = liveStations.isAvailable
-        ? (matchingStations.length - recentCount).toString()
-        : '—';
+    final int? totalCount = effectiveDistrict == null && summary != null
+        ? summary.totalStations
+        : (matchingMeta.isNotEmpty ? matchingMeta.length : null);
+    final int? reportingCount = effectiveDistrict == null && summary != null
+        ? summary.stationsWithReadings
+        : (!isLoading && !hasError
+            ? matchingReadings.where((r) => r.latest?.gwl != null).length
+            : null);
+    final int? missingCount = (totalCount != null && reportingCount != null)
+        ? (totalCount - reportingCount).clamp(0, totalCount)
+        : (effectiveDistrict == null ? summary?.stationsWithoutReadings : null);
+
     final double? completeness =
-        liveStations.isAvailable && matchingStations.isNotEmpty
-            ? recentCount / matchingStations.length
+        (totalCount != null && totalCount > 0 && reportingCount != null)
+            ? (reportingCount / totalCount).clamp(0.0, 1.0)
             : null;
+
+    final String totalText = isLoading && totalCount == null
+        ? '...'
+        : (totalCount != null ? totalCount.toString() : '—');
+    final String reportingText = isRefreshPending
+        ? 'Pending'
+        : (reportingCount != null ? reportingCount.toString() : '—');
+    final String missingText = isRefreshPending
+        ? 'Pending'
+        : (missingCount != null ? missingCount.toString() : '—');
 
     return CustomCard(
       child: Column(
@@ -582,14 +612,14 @@ class _ResearchersDashboardViewState
             ],
           ),
           const SizedBox(height: 8),
-          _CoverageRow(label: 'Total stations', value: totalText),
-          _CoverageRow(label: 'With recent data (≤7d)', value: recentText),
-          _CoverageRow(label: 'Missing / stale data', value: staleText),
+          _CoverageRow(label: 'Total stations ($effectiveState)', value: totalText),
+          _CoverageRow(label: 'Stations with readings', value: reportingText),
+          _CoverageRow(label: 'Without readings', value: missingText),
           const SizedBox(height: 8),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text('Data completeness', style: theme.textTheme.bodySmall),
+              Text('Station coverage', style: theme.textTheme.bodySmall),
               Text(
                 completeness != null
                     ? '${(completeness * 100).toStringAsFixed(0)}%'
@@ -612,12 +642,14 @@ class _ResearchersDashboardViewState
               valueColor: AlwaysStoppedAnimation<Color>(accent),
             ),
           ),
-          if (selectedStation != null) ...[
+          if (selectedReading != null) ...[
             const SizedBox(height: 10),
             TextButton.icon(
-              onPressed: () => context.push('/stations/${selectedStation.id}'),
+              onPressed: () => context.push('/stations/${selectedReading.id}'),
               icon: const Icon(Icons.open_in_new, size: 16),
-              label: Text('Inspect ${selectedStation.name}'),
+              label: Text(
+                'Inspect ${selectedReading.station.isEmpty ? selectedReading.id : selectedReading.station}',
+              ),
             ),
           ],
         ],
@@ -630,18 +662,19 @@ class _ResearchersDashboardViewState
     required String state,
     required String? district,
     required List<KeralaBlock> blocks,
-    required List<Station> stations,
+    required List<NwdpReading> readings,
   }) {
     final buffer = StringBuffer();
-    buffer.writeln('type,code,name,district,state,category_or_status,sy_or_level_m,area_km2');
+    buffer.writeln(
+        'type,code_or_id,name,district,state,latest_gwl_m,latest_timestamp,previous_gwl_m,previous_timestamp');
     for (final b in blocks) {
       buffer.writeln(
-        'block,${b.code},"${b.displayName}","${b.displayDistrict}",Kerala,${b.normalizedCategory},${b.sy},${b.areaKm2.toStringAsFixed(2)}',
+        'block,${b.code},"${b.displayName}","${b.displayDistrict}",Kerala,,,,',
       );
     }
-    for (final s in stations) {
+    for (final r in readings) {
       buffer.writeln(
-        'station,${s.code},"${s.name}","${s.district}","${s.state}",${s.status},${s.latestWaterLevel},',
+        'station,${r.id},"${r.station}","${r.district}","${r.state}",${r.latest?.gwl ?? ''},${r.latest?.rawTimestamp ?? ''},${r.previous?.gwl ?? ''},${r.previous?.rawTimestamp ?? ''}',
       );
     }
     final csv = buffer.toString();
@@ -662,7 +695,7 @@ class _ResearchersDashboardViewState
               ),
               const SizedBox(height: 8),
               Text(
-                'CSV contains ${blocks.length} block row(s) and ${stations.length} live station row(s) for ${district ?? state}. PDF export requires a dedicated report generator (not configured).',
+                'CSV contains ${blocks.length} block row(s) and ${readings.length} NWDP station row(s) for ${district ?? state}. PDF export requires a dedicated report generator (not configured).',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
               const SizedBox(height: 16),
@@ -741,7 +774,14 @@ class _CoverageRow extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Text(label, style: Theme.of(context).textTheme.bodyMedium),
+          Flexible(
+            child: Text(
+              label,
+              overflow: TextOverflow.ellipsis,
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+          ),
+          const SizedBox(width: 8),
           Text(
             value,
             style: Theme.of(context).textTheme.titleSmall?.copyWith(

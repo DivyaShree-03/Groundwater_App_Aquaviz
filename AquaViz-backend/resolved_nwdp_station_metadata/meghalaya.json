@@ -1,0 +1,531 @@
+{
+    "state": "Meghalaya",
+    "station_candidate_count": 15,
+    "stations": [
+        {
+            "station_id": "NWDP_MEG_D43CA1FC5C88",
+            "station_name": "Bajengdoba_1",
+            "state": "Meghalaya",
+            "metadata": {
+                "station_name": "Bajengdoba_1",
+                "agency": "CGWB",
+                "state": "Meghalaya",
+                "district": "North Garo Hills",
+                "latitude": "25.88838889",
+                "longitude": "90.49321944",
+                "tehsil": "Bajengdoba",
+                "block": null,
+                "village": null,
+                "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            },
+            "resource_ids": [
+                "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bajengdoba_1",
+                    "agency": "CGWB",
+                    "state": "Meghalaya",
+                    "district": "North Garo Hills",
+                    "latitude": "25.88838889",
+                    "longitude": "90.49321944",
+                    "tehsil": "Bajengdoba",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MEG_41F3EB8BA838",
+            "station_name": "Chasingre (NEHU)",
+            "state": "Meghalaya",
+            "metadata": {
+                "station_name": "Chasingre (NEHU)",
+                "agency": "CGWB",
+                "state": "Meghalaya",
+                "district": "west Garo Hills",
+                "latitude": "25.57530000",
+                "longitude": "90.23620000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            },
+            "resource_ids": [
+                "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chasingre (NEHU)",
+                    "agency": "CGWB",
+                    "state": "Meghalaya",
+                    "district": "west Garo Hills",
+                    "latitude": "25.57530000",
+                    "longitude": "90.23620000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MEG_842FC907D6FA",
+            "station_name": "Dadenggre_1",
+            "state": "Meghalaya",
+            "metadata": {
+                "station_name": "Dadenggre_1",
+                "agency": "CGWB",
+                "state": "Meghalaya",
+                "district": "west Garo Hills",
+                "latitude": "25.72100000",
+                "longitude": "90.19470000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            },
+            "resource_ids": [
+                "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dadenggre_1",
+                    "agency": "CGWB",
+                    "state": "Meghalaya",
+                    "district": "west Garo Hills",
+                    "latitude": "25.72100000",
+                    "longitude": "90.19470000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MEG_0628183860CA",
+            "station_name": "Jengjal",
+            "state": "Meghalaya",
+            "metadata": {
+                "station_name": "Jengjal",
+                "agency": "CGWB",
+                "state": "Meghalaya",
+                "district": "west Garo Hills",
+                "latitude": "25.67060000",
+                "longitude": "90.33710000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            },
+            "resource_ids": [
+                "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jengjal",
+                    "agency": "CGWB",
+                    "state": "Meghalaya",
+                    "district": "west Garo Hills",
+                    "latitude": "25.67060000",
+                    "longitude": "90.33710000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MEG_9A4489231094",
+            "station_name": "Mendal_1",
+            "state": "Meghalaya",
+            "metadata": {
+                "station_name": "Mendal_1",
+                "agency": "CGWB",
+                "state": "Meghalaya",
+                "district": "North Garo Hills",
+                "latitude": "25.82855278",
+                "longitude": "90.45517500",
+                "tehsil": "Bajengdoba",
+                "block": null,
+                "village": null,
+                "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            },
+            "resource_ids": [
+                "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mendal_1",
+                    "agency": "CGWB",
+                    "state": "Meghalaya",
+                    "district": "North Garo Hills",
+                    "latitude": "25.82855278",
+                    "longitude": "90.45517500",
+                    "tehsil": "Bajengdoba",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MEG_EB7394B58150",
+            "station_name": "Mendipathar_1",
+            "state": "Meghalaya",
+            "metadata": {
+                "station_name": "Mendipathar_1",
+                "agency": "CGWB",
+                "state": "Meghalaya",
+                "district": "North Garo Hills",
+                "latitude": "25.90000000",
+                "longitude": "90.64000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            },
+            "resource_ids": [
+                "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mendipathar_1",
+                    "agency": "CGWB",
+                    "state": "Meghalaya",
+                    "district": "North Garo Hills",
+                    "latitude": "25.90000000",
+                    "longitude": "90.64000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MEG_47ADAAA57A2B",
+            "station_name": "NIT Cherrapunji",
+            "state": "Meghalaya",
+            "metadata": {
+                "station_name": "NIT Cherrapunji",
+                "agency": "CGWB",
+                "state": "Meghalaya",
+                "district": "East Khasi Hills",
+                "latitude": "25.25030000",
+                "longitude": "91.74420000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            },
+            "resource_ids": [
+                "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "NIT Cherrapunji",
+                    "agency": "CGWB",
+                    "state": "Meghalaya",
+                    "district": "East Khasi Hills",
+                    "latitude": "25.25030000",
+                    "longitude": "91.74420000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MEG_CDCE73BA9AD8",
+            "station_name": "Nongladew_1",
+            "state": "Meghalaya",
+            "metadata": {
+                "station_name": "Nongladew_1",
+                "agency": "CGWB",
+                "state": "Meghalaya",
+                "district": "RI BHOI",
+                "latitude": "25.90000000",
+                "longitude": "91.70000000",
+                "tehsil": "Umling",
+                "block": null,
+                "village": null,
+                "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            },
+            "resource_ids": [
+                "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Nongladew_1",
+                    "agency": "CGWB",
+                    "state": "Meghalaya",
+                    "district": "RI BHOI",
+                    "latitude": "25.90000000",
+                    "longitude": "91.70000000",
+                    "tehsil": "Umling",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MEG_6502C9BEDC04",
+            "station_name": "Nongladew_2",
+            "state": "Meghalaya",
+            "metadata": {
+                "station_name": "Nongladew_2",
+                "agency": "CGWB",
+                "state": "Meghalaya",
+                "district": "RI BHOI",
+                "latitude": "25.90288333",
+                "longitude": "91.70148333",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            },
+            "resource_ids": [
+                "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Nongladew_2",
+                    "agency": "CGWB",
+                    "state": "Meghalaya",
+                    "district": "RI BHOI",
+                    "latitude": "25.90288333",
+                    "longitude": "91.70148333",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MEG_625D78F949CE",
+            "station_name": "Powergrid Khliehriat",
+            "state": "Meghalaya",
+            "metadata": {
+                "station_name": "Powergrid Khliehriat",
+                "agency": "CGWB",
+                "state": "Meghalaya",
+                "district": "East Jaintia Hills",
+                "latitude": "25.34000000",
+                "longitude": "92.37000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            },
+            "resource_ids": [
+                "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Powergrid Khliehriat",
+                    "agency": "CGWB",
+                    "state": "Meghalaya",
+                    "district": "East Jaintia Hills",
+                    "latitude": "25.34000000",
+                    "longitude": "92.37000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MEG_0C992B5A5F14",
+            "station_name": "Purduwa_1",
+            "state": "Meghalaya",
+            "metadata": {
+                "station_name": "Purduwa_1",
+                "agency": "CGWB",
+                "state": "Meghalaya",
+                "district": "RI BHOI",
+                "latitude": "25.91000000",
+                "longitude": "91.94000000",
+                "tehsil": "Umling",
+                "block": null,
+                "village": null,
+                "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            },
+            "resource_ids": [
+                "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Purduwa_1",
+                    "agency": "CGWB",
+                    "state": "Meghalaya",
+                    "district": "RI BHOI",
+                    "latitude": "25.91000000",
+                    "longitude": "91.94000000",
+                    "tehsil": "Umling",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MEG_AB8F4EA340BA",
+            "station_name": "Rongram_1",
+            "state": "Meghalaya",
+            "metadata": {
+                "station_name": "Rongram_1",
+                "agency": "CGWB",
+                "state": "Meghalaya",
+                "district": "west Garo Hills",
+                "latitude": "25.60410000",
+                "longitude": "90.25270000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            },
+            "resource_ids": [
+                "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Rongram_1",
+                    "agency": "CGWB",
+                    "state": "Meghalaya",
+                    "district": "west Garo Hills",
+                    "latitude": "25.60410000",
+                    "longitude": "90.25270000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MEG_C0A6892AE020",
+            "station_name": "RPBF Kyrdemkulai_1",
+            "state": "Meghalaya",
+            "metadata": {
+                "station_name": "RPBF Kyrdemkulai_1",
+                "agency": "CGWB",
+                "state": "Meghalaya",
+                "district": "RI BHOI",
+                "latitude": "25.75000000",
+                "longitude": "91.84000000",
+                "tehsil": "Umsning",
+                "block": null,
+                "village": null,
+                "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            },
+            "resource_ids": [
+                "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "RPBF Kyrdemkulai_1",
+                    "agency": "CGWB",
+                    "state": "Meghalaya",
+                    "district": "RI BHOI",
+                    "latitude": "25.75000000",
+                    "longitude": "91.84000000",
+                    "tehsil": "Umsning",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MEG_BC1225B07541",
+            "station_name": "Tdohumshiaw",
+            "state": "Meghalaya",
+            "metadata": {
+                "station_name": "Tdohumshiaw",
+                "agency": "CGWB",
+                "state": "Meghalaya",
+                "district": "RI BHOI",
+                "latitude": "25.78260000",
+                "longitude": "92.01680000",
+                "tehsil": "Ri-Bhoi",
+                "block": null,
+                "village": null,
+                "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            },
+            "resource_ids": [
+                "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tdohumshiaw",
+                    "agency": "CGWB",
+                    "state": "Meghalaya",
+                    "district": "RI BHOI",
+                    "latitude": "25.78260000",
+                    "longitude": "92.01680000",
+                    "tehsil": "Ri-Bhoi",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MEG_88E30FC73F4A",
+            "station_name": "W.R.D., Shillong",
+            "state": "Meghalaya",
+            "metadata": {
+                "station_name": "W.R.D., Shillong",
+                "agency": "CGWB",
+                "state": "Meghalaya",
+                "district": "East Khasi Hills",
+                "latitude": "25.57000000",
+                "longitude": "91.90000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            },
+            "resource_ids": [
+                "5839112c-afb1-472e-9326-6eaa23c9a12f"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "W.R.D., Shillong",
+                    "agency": "CGWB",
+                    "state": "Meghalaya",
+                    "district": "East Khasi Hills",
+                    "latitude": "25.57000000",
+                    "longitude": "91.90000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "5839112c-afb1-472e-9326-6eaa23c9a12f"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        }
+    ]
+}

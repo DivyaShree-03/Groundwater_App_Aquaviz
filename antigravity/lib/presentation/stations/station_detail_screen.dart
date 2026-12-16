@@ -128,7 +128,7 @@ class StationDetailScreen extends ConsumerWidget {
                   ),
                 ),
                 const SizedBox(height: 24),
-                Text('Analysis',
+                Text('Observation Notes',
                     style: Theme.of(context).textTheme.titleMedium),
                 const SizedBox(height: 8),
                 const Card(
@@ -136,7 +136,7 @@ class StationDetailScreen extends ConsumerWidget {
                     padding: EdgeInsets.all(16.0),
                     child: ReadableText(
                       child: Text(
-                        'Over the last 6 months, groundwater levels at this station have generally been decreasing, with particularly sharp declines in June and July. This indicates a high stress on the aquifer.',
+                        'Multi-month time-series history is not exposed by the current NWDP endpoint. Latest and previous observations are shown in Live Data and Researcher views.',
                       ),
                     ),
                   ),

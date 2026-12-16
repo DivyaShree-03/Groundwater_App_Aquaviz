@@ -12,6 +12,8 @@ import 'package:flutter_animate/flutter_animate.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_frame.dart';
 import '../../core/utils/haptic_utils.dart';
+import '../../data/models/nwdp_models.dart';
+import '../../data/repositories/nwdp_providers.dart';
 import '../common/async_value_widget.dart';
 // Hide the app's own MapController (map_controller.dart) so it does not
 // clash with flutter_map's MapController, which is the one this screen uses.
@@ -19,12 +21,9 @@ import 'map_controller.dart' hide MapController;
 import '../../domain/entities/station.dart';
 
 // Map engine: flutter_map (open-source Leaflet equivalent) + OpenStreetMap
-// tiles. No API key, no billing. Stations are grouped with
-// flutter_map_marker_cluster: count bubbles when zoomed out, individual
-// pins when zoomed in, so all ~5200 DWL stations can be shown at once.
-
-// TODO: Swap sample dh with real groundwater-level change readings once available.
-const bool useSampleDh = true;
+// tiles. No API key, no billing. Stations come from `/api/v1/nwdp/readings/{state}`
+// and Kerala blocks join `assets/data/kerala_blocks.geojson` (`code`) with
+// `/api/v1/nwdp/kerala/storage-change` (`block_id`).
 
 enum _MapMode { stations, blockVolume }
 
@@ -37,8 +36,6 @@ class _KeralaBlock {
     required this.aquifer,
     required this.sy,
     required this.areaKm2,
-    required this.dh,
-    required this.dvMcm,
     required this.rings,
   });
 
@@ -49,8 +46,6 @@ class _KeralaBlock {
   final String aquifer;
   final double sy;
   final double areaKm2;
-  final double dh;
-  final double dvMcm;
   final List<List<List<LatLng>>> rings;
 }
 
@@ -79,9 +74,6 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   // Block Volume State
   final LayerHitNotifier<_KeralaBlock> _blockHitNotifier = ValueNotifier(null);
   List<_KeralaBlock> _blocks = const [];
-  List<Polygon<_KeralaBlock>> _blockPolygons = const [];
-  double _minDvMcm = 0.0;
-  double _maxDvMcm = 0.0;
   bool _blocksLoading = true;
   String? _blocksError;
 
@@ -111,9 +103,6 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       final features = decoded['features'] as List<dynamic>? ?? const [];
 
       final parsedBlocks = <_KeralaBlock>[];
-      double minDv = 0.0;
-      double maxDv = 0.0;
-      double maxAbsDv = 0.0;
 
       for (final item in features) {
         final feature = item as Map<String, dynamic>;
@@ -127,19 +116,6 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         final aquifer = (props['aquifer'] ?? '').toString();
         final sy = (props['sy'] as num).toDouble();
         final areaKm2 = (props['area_km2'] as num).toDouble();
-
-        final double dh =
-            useSampleDh ? -2.0 + (code.hashCode % 300) / 100.0 : 0.0;
-        final double dvMcm = areaKm2 * (sy / 100.0) * dh;
-
-        if (parsedBlocks.isEmpty) {
-          minDv = dvMcm;
-          maxDv = dvMcm;
-        } else {
-          if (dvMcm < minDv) minDv = dvMcm;
-          if (dvMcm > maxDv) maxDv = dvMcm;
-        }
-        maxAbsDv = math.max(maxAbsDv, dvMcm.abs());
 
         final geomType = geometry['type'] as String;
         final coords = geometry['coordinates'] as List<dynamic>;
@@ -163,38 +139,14 @@ class _MapScreenState extends ConsumerState<MapScreen> {
             aquifer: aquifer,
             sy: sy,
             areaKm2: areaKm2,
-            dh: dh,
-            dvMcm: dvMcm,
             rings: rings,
           ),
         );
       }
 
-      final polygons = <Polygon<_KeralaBlock>>[];
-      for (final block in parsedBlocks) {
-        final fillColor = _divergingVolumeColor(block.dvMcm, maxAbsDv);
-        for (final polyRings in block.rings) {
-          if (polyRings.isEmpty) continue;
-          polygons.add(
-            Polygon<_KeralaBlock>(
-              points: polyRings.first,
-              holePointsList:
-                  polyRings.length > 1 ? polyRings.sublist(1) : null,
-              color: fillColor,
-              borderColor: const Color(0xFF1F2937),
-              borderStrokeWidth: 1.0,
-              hitValue: block,
-            ),
-          );
-        }
-      }
-
       if (!mounted) return;
       setState(() {
         _blocks = parsedBlocks;
-        _blockPolygons = polygons;
-        _minDvMcm = minDv;
-        _maxDvMcm = maxDv;
         _blocksLoading = false;
       });
     } catch (e) {
@@ -238,6 +190,59 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   @override
   Widget build(BuildContext context) {
     final stationsAsync = ref.watch(mapControllerProvider);
+    final nwdpStatesAsync = ref.watch(nwdpStatesProvider);
+    final selectedStateStationsAsync = _selectedState != null
+        ? ref.watch(nwdpMapStationsProvider(_selectedState))
+        : null;
+    final storageAsync = _mode == _MapMode.blockVolume
+        ? ref.watch(nwdpKeralaStorageChangeProvider(null))
+        : null;
+
+    final storageResp = storageAsync?.valueOrNull;
+    final Map<String, NwdpStorageBlock> storageByCode = {
+      for (final b in storageResp?.data ?? const <NwdpStorageBlock>[])
+        if (b.blockId.trim().isNotEmpty) b.blockId.trim().toUpperCase(): b,
+    };
+
+    double minDv = 0.0;
+    double maxDv = 0.0;
+    double maxAbsDv = 0.0;
+    int calculatedCount = 0;
+    for (final block in _blocks) {
+      final dv = storageByCode[block.code.trim().toUpperCase()]?.changeInStorageMcm;
+      if (dv == null) continue;
+      if (calculatedCount == 0) {
+        minDv = dv;
+        maxDv = dv;
+      } else {
+        if (dv < minDv) minDv = dv;
+        if (dv > maxDv) maxDv = dv;
+      }
+      maxAbsDv = math.max(maxAbsDv, dv.abs());
+      calculatedCount++;
+    }
+
+    final blockPolygons = <Polygon<_KeralaBlock>>[];
+    for (final block in _blocks) {
+      final dv = storageByCode[block.code.trim().toUpperCase()]?.changeInStorageMcm;
+      final fillColor = dv == null
+          ? const Color(0xFFBDBDBD).withValues(alpha: 0.65)
+          : _divergingVolumeColor(dv, maxAbsDv);
+      for (final polyRings in block.rings) {
+        if (polyRings.isEmpty) continue;
+        blockPolygons.add(
+          Polygon<_KeralaBlock>(
+            points: polyRings.first,
+            holePointsList: polyRings.length > 1 ? polyRings.sublist(1) : null,
+            color: fillColor,
+            borderColor: const Color(0xFF1F2937),
+            borderStrokeWidth: 1.0,
+            hitValue: block,
+          ),
+        );
+      }
+    }
+
     final theme = Theme.of(context);
     final topControlOffset = widget.showAppBar
         ? MediaQuery.paddingOf(context).top + kToolbarHeight + 8
@@ -277,15 +282,25 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       body: AsyncValueWidget(
         value: stationsAsync,
         data: (stations) {
-          // Derived State for Dropdown
-          final availableStates =
-              stations.map((s) => s.state).toSet().toList()..sort();
+          final apiStates = nwdpStatesAsync.valueOrNull?.states ?? const <String>[];
+          final stationStates = stations.map((s) => s.state).where((s) => s.trim().isNotEmpty);
+          final availableStates = <String>{...apiStates, ...stationStates}.toList()..sort();
 
-          // Stations shown on the map: all of them by default, or only the
-          // selected state. Clustering keeps 5200+ pins smooth.
-          final visibleStations = _selectedState == null
-              ? stations
-              : stations.where((s) => s.state == _selectedState).toList();
+          final List<Station> visibleStations;
+          if (_selectedState == null) {
+            visibleStations = stations;
+          } else {
+            final stateSpecific = selectedStateStationsAsync?.valueOrNull;
+            if (stateSpecific != null && stateSpecific.isNotEmpty) {
+              visibleStations = stateSpecific;
+            } else {
+              visibleStations = stations
+                  .where((s) =>
+                      s.state.trim().toLowerCase() ==
+                      _selectedState!.trim().toLowerCase())
+                  .toList();
+            }
+          }
 
           return BreakpointBuilder(
             builder: (context, sizeClass) {
@@ -322,10 +337,6 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                         ),
 
                         if (_mode == _MapMode.stations)
-                          // Station pins. Zoomed in past state level (zoom 8+):
-                          // every station is its own exact pin. Zoomed further out
-                          // the pins merge into small plain dots (no count numbers)
-                          // so 5200 stations stay smooth; tap a dot to zoom in.
                           MarkerClusterLayerWidget(
                             options: MarkerClusterLayerOptions(
                               maxClusterRadius: 60,
@@ -346,23 +357,25 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                           ),
 
                         if (_mode == _MapMode.blockVolume &&
-                            _blockPolygons.isNotEmpty)
+                            blockPolygons.isNotEmpty)
                           GestureDetector(
                             onTap: () {
                               final hit = _blockHitNotifier.value;
                               if (hit != null && hit.hitValues.isNotEmpty) {
-                                _onBlockTapped(hit.hitValues.first, sizeClass);
+                                final block = hit.hitValues.first;
+                                _onBlockTapped(
+                                  block,
+                                  storageByCode[block.code.trim().toUpperCase()],
+                                  sizeClass,
+                                );
                               }
                             },
                             child: PolygonLayer<_KeralaBlock>(
                               hitNotifier: _blockHitNotifier,
-                              polygons: _blockPolygons,
+                              polygons: blockPolygons,
                             ),
                           ),
 
-                        // OpenStreetMap's license requires this credit line, so it
-                        // must stay (Google Maps shows its own credit the same
-                        // way). Kept as small and subtle as possible.
                         Align(
                           alignment: Alignment.bottomRight,
                           child: SafeArea(
@@ -407,7 +420,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                               ClipRect(
                                   child: _buildStateFilter(availableStates)),
                             ],
-                            if (_mode == _MapMode.blockVolume && _blocksLoading)
+                            if (_mode == _MapMode.blockVolume &&
+                                (_blocksLoading ||
+                                    (storageAsync?.isLoading ?? false)))
                               const Padding(
                                 padding: EdgeInsets.only(top: 8),
                                 child: Card(
@@ -426,7 +441,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                                         SizedBox(width: 10),
                                         Flexible(
                                           child: Text(
-                                            'Loading Kerala blocks...',
+                                            'Loading Kerala block storage...',
                                             overflow: TextOverflow.ellipsis,
                                           ),
                                         ),
@@ -511,7 +526,11 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     bottom: 32,
                     child: _mode == _MapMode.stations
                         ? _buildLegend()
-                        : _buildVolumeLegend(),
+                        : _buildVolumeLegend(
+                            minDvMcm: minDv,
+                            maxDvMcm: maxDv,
+                            calculatedCount: calculatedCount,
+                          ),
                   ),
 
                   // Docked right-hand 400dp side panel for Block Volume on expanded+
@@ -537,6 +556,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                               padding: const EdgeInsets.all(24),
                               child: _buildBlockDetailsContent(
                                 _selectedBlock!,
+                                storageByCode[
+                                    _selectedBlock!.code.trim().toUpperCase()],
                                 onClose: () =>
                                     setState(() => _selectedBlock = null),
                               ),
@@ -831,7 +852,11 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     );
   }
 
-  void _onBlockTapped(_KeralaBlock block, WindowSizeClass sizeClass) {
+  void _onBlockTapped(
+    _KeralaBlock block,
+    NwdpStorageBlock? storage,
+    WindowSizeClass sizeClass,
+  ) {
     if (sizeClass.isExpandedOrLarger) {
       setState(() {
         _selectedBlock = block;
@@ -842,10 +867,13 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     setState(() {
       _selectedBlock = null;
     });
-    _showBlockBottomSheet(block);
+    _showBlockBottomSheet(block, storage);
   }
 
-  void _showBlockBottomSheet(_KeralaBlock block) {
+  void _showBlockBottomSheet(
+    _KeralaBlock block,
+    NwdpStorageBlock? storage,
+  ) {
     showModalBottomSheet(
       context: context,
       backgroundColor: Colors.white,
@@ -856,23 +884,29 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       builder: (context) => SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: _buildBlockDetailsContent(block),
+          child: _buildBlockDetailsContent(block, storage),
         ),
       ),
     );
   }
 
   Widget _buildBlockDetailsContent(
-    _KeralaBlock block, {
+    _KeralaBlock block,
+    NwdpStorageBlock? storage, {
     VoidCallback? onClose,
   }) {
     final textTheme = Theme.of(context).textTheme;
     final displayName = _toTitleCase(block.block);
     final displayDistrict = _toTitleCase(block.district);
-    final summary = _buildVolumeSentence(displayName, block.dvMcm);
+    final double? dvMcm = storage?.changeInStorageMcm;
+    final double? dh = storage?.meanLevelChangeM;
+    final summary = _buildVolumeSentence(displayName, dvMcm);
     final categoryColor = _getStatusColor(block.category);
-    final dhSign = block.dh >= 0 ? '+' : '';
-    final dvSign = block.dvMcm >= 0 ? '+' : '';
+    final dhSign = dh != null && dh > 0 ? '+' : '';
+    final dvSign = dvMcm != null && dvMcm > 0 ? '+' : '';
+    final Color bannerAccent = dvMcm == null
+        ? Colors.grey.shade700
+        : (dvMcm < 0 ? const Color(0xFFD32F2F) : const Color(0xFF1565C0));
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -930,16 +964,10 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           width: double.infinity,
           padding: const EdgeInsets.all(14),
           decoration: BoxDecoration(
-            color: (block.dvMcm < 0
-                    ? const Color(0xFFD32F2F)
-                    : const Color(0xFF1565C0))
-                .withValues(alpha: 0.08),
+            color: bannerAccent.withValues(alpha: 0.08),
             borderRadius: BorderRadius.circular(10),
             border: Border.all(
-              color: (block.dvMcm < 0
-                      ? const Color(0xFFD32F2F)
-                      : const Color(0xFF1565C0))
-                  .withValues(alpha: 0.25),
+              color: bannerAccent.withValues(alpha: 0.25),
             ),
           ),
           child: ReadableText(
@@ -960,7 +988,9 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               child: _detailItem(
                 Icons.waves,
                 'Change in Volume',
-                '$dvSign${block.dvMcm.toStringAsFixed(2)} MCM',
+                dvMcm != null
+                    ? '$dvSign${dvMcm.toStringAsFixed(2)} MCM'
+                    : 'No calculation',
               ),
             ),
             const SizedBox(width: 12),
@@ -968,24 +998,37 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               child: _detailItem(
                 Icons.height,
                 'Water Level (dh)',
-                '$dhSign${block.dh.toStringAsFixed(2)} m',
+                dh != null
+                    ? '$dhSign${dh.toStringAsFixed(2)} m'
+                    : 'No calculation',
               ),
             ),
           ],
         ),
+        if (storage != null) ...[
+          const SizedBox(height: 12),
+          Text(
+            'Stations: ${storage.stationCount}'
+            '${storage.rawLatestObservation != null ? ' • Latest obs: ${storage.rawLatestObservation}' : ''}',
+            style: textTheme.bodySmall?.copyWith(color: Colors.grey.shade700),
+          ),
+        ],
         const SizedBox(height: 16),
       ],
     );
   }
 
-  String _buildVolumeSentence(String displayName, double dvMcm) {
+  String _buildVolumeSentence(String displayName, double? dvMcm) {
+    if (dvMcm == null) {
+      return '$displayName has no storage calculation available';
+    }
     final absVal = dvMcm.abs();
     if (absVal < 0.05) {
       return '$displayName had almost no volume change';
     }
     final formatted = absVal >= 1
         ? '${absVal.round()} MCM'
-        : '${absVal.toStringAsFixed(1)} MCM';
+        : '${absVal.toStringAsFixed(2)} MCM';
     if (dvMcm < 0) {
       return '$displayName lost about $formatted';
     }
@@ -1088,10 +1131,17 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         begin: 1, end: 0, duration: 500.ms, curve: Curves.easeOutBack);
   }
 
-  Widget _buildVolumeLegend() {
+  Widget _buildVolumeLegend({
+    required double minDvMcm,
+    required double maxDvMcm,
+    required int calculatedCount,
+  }) {
     final textTheme = Theme.of(context).textTheme;
-    final minLabel = _minDvMcm.toStringAsFixed(1);
-    final maxLabel = '${_maxDvMcm >= 0 ? '+' : ''}${_maxDvMcm.toStringAsFixed(1)}';
+    final hasCalc = calculatedCount > 0;
+    final minLabel = hasCalc ? minDvMcm.toStringAsFixed(2) : '—';
+    final maxLabel = hasCalc
+        ? '${maxDvMcm >= 0 ? '+' : ''}${maxDvMcm.toStringAsFixed(2)}'
+        : '—';
 
     return RepaintBoundary(
       child: ClipRRect(
@@ -1099,7 +1149,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 5, sigmaY: 5),
           child: Container(
-            width: 190,
+            width: 205,
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: Colors.white.withValues(alpha: 0.88),
@@ -1167,10 +1217,34 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     ),
                   ],
                 ),
+                const SizedBox(height: 6),
+                Row(
+                  children: [
+                    Container(
+                      width: 10,
+                      height: 10,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFBDBDBD),
+                        borderRadius: BorderRadius.circular(2),
+                        border: Border.all(color: Colors.black38, width: 0.5),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      'No calculation',
+                      style: textTheme.labelSmall?.copyWith(
+                        fontSize: 10,
+                        color: Colors.black54,
+                      ),
+                    ),
+                  ],
+                ),
                 if (_blocks.isNotEmpty) ...[
                   const SizedBox(height: 4),
                   Text(
-                    '${_blocks.length} Kerala blocks',
+                    hasCalc
+                        ? '${_blocks.length} Kerala blocks ($calculatedCount calc)'
+                        : '${_blocks.length} Kerala blocks',
                     style: textTheme.labelSmall?.copyWith(
                       fontSize: 10,
                       color: Colors.black54,

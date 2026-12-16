@@ -1,0 +1,671 @@
+{
+    "state": "Jammu and Kashmir",
+    "station_candidate_count": 19,
+    "stations": [
+        {
+            "station_id": "NWDP_JAM_B464D6C3C8E5",
+            "station_name": "15 ITBP",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "15 ITBP",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "UDHAMPUR",
+                "latitude": "32.91480000",
+                "longitude": "75.07810000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "15 ITBP",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "UDHAMPUR",
+                    "latitude": "32.91480000",
+                    "longitude": "75.07810000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_C28E2FFEF8FB",
+            "station_name": "52 Brigade,.Pallanwala",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "52 Brigade,.Pallanwala",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "JAMMU",
+                "latitude": "32.84630000",
+                "longitude": "74.47160000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "52 Brigade,.Pallanwala",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "JAMMU",
+                    "latitude": "32.84630000",
+                    "longitude": "74.47160000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_B84060BD4281",
+            "station_name": "Badheri",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "Badheri",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "SAMBA",
+                "latitude": "32.55910000",
+                "longitude": "75.08199300",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Badheri",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "SAMBA",
+                    "latitude": "32.55910000",
+                    "longitude": "75.08199300",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_8515866DAE5C",
+            "station_name": "Bahu Plaza",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "Bahu Plaza",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "JAMMU",
+                "latitude": "32.70640000",
+                "longitude": "74.87170000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bahu Plaza",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "JAMMU",
+                    "latitude": "32.70640000",
+                    "longitude": "74.87170000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_E70B3C2BC869",
+            "station_name": "CNS MESVihar",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "CNS MESVihar",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "JAMMU",
+                "latitude": "32.89860000",
+                "longitude": "74.76780000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "CNS MESVihar",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "JAMMU",
+                    "latitude": "32.89860000",
+                    "longitude": "74.76780000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_D4D92E90E829",
+            "station_name": "Dadua_1",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "Dadua_1",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "Reasi",
+                "latitude": "33.07360000",
+                "longitude": "74.63560000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dadua_1",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "Reasi",
+                    "latitude": "33.07360000",
+                    "longitude": "74.63560000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_9D90F0CEC50B",
+            "station_name": "Daraba_1",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "Daraba_1",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "PUNCH",
+                "latitude": "33.30180000",
+                "longitude": "74.30180000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Daraba_1",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "PUNCH",
+                    "latitude": "33.30180000",
+                    "longitude": "74.30180000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_6351E6D85933",
+            "station_name": "Dhalli_2",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "Dhalli_2",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "SAMBA",
+                "latitude": "32.48000000",
+                "longitude": "75.30000000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dhalli_2",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "SAMBA",
+                    "latitude": "32.48000000",
+                    "longitude": "75.30000000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_DBECC0781771",
+            "station_name": "GGM Science Collage",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "GGM Science Collage",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "JAMMU",
+                "latitude": "32.72330000",
+                "longitude": "74.85180000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "GGM Science Collage",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "JAMMU",
+                    "latitude": "32.72330000",
+                    "longitude": "74.85180000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_A99A8D8D9FE4",
+            "station_name": "GMC Bakshinagar",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "GMC Bakshinagar",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "JAMMU",
+                "latitude": "32.73318047",
+                "longitude": "74.85642931",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "GMC Bakshinagar",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "JAMMU",
+                    "latitude": "32.73318047",
+                    "longitude": "74.85642931",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_B359F5EAEB54",
+            "station_name": "Khanetar Nala",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "Khanetar Nala",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "PUNCH",
+                "latitude": "33.74640000",
+                "longitude": "74.15390000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Khanetar Nala",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "PUNCH",
+                    "latitude": "33.74640000",
+                    "longitude": "74.15390000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_70A65EA3C8EC",
+            "station_name": "KVK II",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "KVK II",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "KATHUA",
+                "latitude": "32.36910000",
+                "longitude": "75.54650000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "KVK II",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "KATHUA",
+                    "latitude": "32.36910000",
+                    "longitude": "75.54650000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_3413669C09A9",
+            "station_name": "Mendhar",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "Mendhar",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "PUNCH",
+                "latitude": "33.60450000",
+                "longitude": "74.14360000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mendhar",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "PUNCH",
+                    "latitude": "33.60450000",
+                    "longitude": "74.14360000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_8FB9EC6ACD2E",
+            "station_name": "PRSS (SKUAST) KVK Samba",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "PRSS (SKUAST) KVK Samba",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "SAMBA",
+                "latitude": "32.56910000",
+                "longitude": "75.12090000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "PRSS (SKUAST) KVK Samba",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "SAMBA",
+                    "latitude": "32.56910000",
+                    "longitude": "75.12090000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_84C702B3C7AB",
+            "station_name": "Rakh Oansar_1",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "Rakh Oansar_1",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "SAMBA",
+                "latitude": "32.63110000",
+                "longitude": "74.91870000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Rakh Oansar_1",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "SAMBA",
+                    "latitude": "32.63110000",
+                    "longitude": "74.91870000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_2B54E4C3384F",
+            "station_name": "Satwari, Ashok Nagar",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "Satwari, Ashok Nagar",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "KATHUA",
+                "latitude": "32.68747004",
+                "longitude": "74.85192340",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Satwari, Ashok Nagar",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "KATHUA",
+                    "latitude": "32.68747004",
+                    "longitude": "74.85192340",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_66274ADF4326",
+            "station_name": "Shiv Nagar_1",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "Shiv Nagar_1",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "UDHAMPUR",
+                "latitude": "32.92680000",
+                "longitude": "75.13570000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Shiv Nagar_1",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "UDHAMPUR",
+                    "latitude": "32.92680000",
+                    "longitude": "75.13570000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_927B41B8C215",
+            "station_name": "Taryath",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "Taryath",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "RAJAURI",
+                "latitude": "33.37190000",
+                "longitude": "74.31440000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Taryath",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "RAJAURI",
+                    "latitude": "33.37190000",
+                    "longitude": "74.31440000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_JAM_94A733186651",
+            "station_name": "Thanpal",
+            "state": "Jammu and Kashmir",
+            "metadata": {
+                "station_name": "Thanpal",
+                "agency": "CGWB",
+                "state": "Jammu & Kashmir",
+                "district": "Reasi",
+                "latitude": "33.17410000",
+                "longitude": "74.79020000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            },
+            "resource_ids": [
+                "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Thanpal",
+                    "agency": "CGWB",
+                    "state": "Jammu & Kashmir",
+                    "district": "Reasi",
+                    "latitude": "33.17410000",
+                    "longitude": "74.79020000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "64f88a38-4f7d-4ae0-b316-8ffc4fdb48da"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        }
+    ]
+}

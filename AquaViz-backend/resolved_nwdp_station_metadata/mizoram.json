@@ -1,0 +1,636 @@
+{
+    "state": "Mizoram",
+    "station_candidate_count": 18,
+    "stations": [
+        {
+            "station_id": "NWDP_MIZ_5DBD2136E9AE",
+            "station_name": "Bukvannei (Famkima)",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "Bukvannei (Famkima)",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "KOLASIB",
+                "latitude": "24.30901700",
+                "longitude": "92.63862400",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bukvannei (Famkima)",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "KOLASIB",
+                    "latitude": "24.30901700",
+                    "longitude": "92.63862400",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_DD7B92FDD064",
+            "station_name": "Bukvannei (Valtea)",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "Bukvannei (Valtea)",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "KOLASIB",
+                "latitude": "24.30474600",
+                "longitude": "92.63973200",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bukvannei (Valtea)",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "KOLASIB",
+                    "latitude": "24.30474600",
+                    "longitude": "92.63973200",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_C4EAD12B7C16",
+            "station_name": "CHAMPHAI ( AITAM ZAU)",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "CHAMPHAI ( AITAM ZAU)",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "CHAMPHAI",
+                "latitude": "23.42504100",
+                "longitude": "93.36203500",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "CHAMPHAI ( AITAM ZAU)",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "CHAMPHAI",
+                    "latitude": "23.42504100",
+                    "longitude": "93.36203500",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_FC13FC659E63",
+            "station_name": "CHAMPHAI ( THINGMALDIN )",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "CHAMPHAI ( THINGMALDIN )",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "CHAMPHAI",
+                "latitude": "23.48556000",
+                "longitude": "93.35233500",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "CHAMPHAI ( THINGMALDIN )",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "CHAMPHAI",
+                    "latitude": "23.48556000",
+                    "longitude": "93.35233500",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_479D202A639D",
+            "station_name": "CHAMPHAI ( TUIPUI, MUALBUHVUM )",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "CHAMPHAI ( TUIPUI, MUALBUHVUM )",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "CHAMPHAI",
+                "latitude": "23.47778400",
+                "longitude": "93.34588400",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "CHAMPHAI ( TUIPUI, MUALBUHVUM )",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "CHAMPHAI",
+                    "latitude": "23.47778400",
+                    "longitude": "93.34588400",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_67827C582486",
+            "station_name": "CHAMPHAI ( ZOTE 1 )",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "CHAMPHAI ( ZOTE 1 )",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "CHAMPHAI",
+                "latitude": "23.49239000",
+                "longitude": "93.35519900",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "CHAMPHAI ( ZOTE 1 )",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "CHAMPHAI",
+                    "latitude": "23.49239000",
+                    "longitude": "93.35519900",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_24E98D8E5E70",
+            "station_name": "CHAMPHAI ( ZOTE 2 )",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "CHAMPHAI ( ZOTE 2 )",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "CHAMPHAI",
+                "latitude": "23.49744100",
+                "longitude": "93.35238400",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "CHAMPHAI ( ZOTE 2 )",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "CHAMPHAI",
+                    "latitude": "23.49744100",
+                    "longitude": "93.35238400",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_475089FAB22D",
+            "station_name": "CHAMPHAI ( ZOTE 3 )",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "CHAMPHAI ( ZOTE 3 )",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "CHAMPHAI",
+                "latitude": "23.49736900",
+                "longitude": "93.35239400",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "CHAMPHAI ( ZOTE 3 )",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "CHAMPHAI",
+                    "latitude": "23.49736900",
+                    "longitude": "93.35239400",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_B70FC8EA2E8C",
+            "station_name": "Chemphai (Maenga)",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "Chemphai (Maenga)",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "KOLASIB",
+                "latitude": "24.34178700",
+                "longitude": "92.75038000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chemphai (Maenga)",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "KOLASIB",
+                    "latitude": "24.34178700",
+                    "longitude": "92.75038000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_5DBEBF4D8D91",
+            "station_name": "Chemphai (Mapiana)",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "Chemphai (Mapiana)",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "KOLASIB",
+                "latitude": "24.33392900",
+                "longitude": "92.74311600",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chemphai (Mapiana)",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "KOLASIB",
+                    "latitude": "24.33392900",
+                    "longitude": "92.74311600",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_FC33CF9EDB69",
+            "station_name": "Chemphai (Thanpuia)",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "Chemphai (Thanpuia)",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "KOLASIB",
+                "latitude": "24.34985000",
+                "longitude": "92.75798600",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chemphai (Thanpuia)",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "KOLASIB",
+                    "latitude": "24.34985000",
+                    "longitude": "92.75798600",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_0FA01421B39A",
+            "station_name": "Chemphai (Zahlira)",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "Chemphai (Zahlira)",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "KOLASIB",
+                "latitude": "24.34735000",
+                "longitude": "92.75317000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chemphai (Zahlira)",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "KOLASIB",
+                    "latitude": "24.34735000",
+                    "longitude": "92.75317000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_31E0D2E638A9",
+            "station_name": "SERCHHIP ( VAIVENGA ZAU )",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "SERCHHIP ( VAIVENGA ZAU )",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "SERCHHIP",
+                "latitude": "23.25253800",
+                "longitude": "92.85231400",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "SERCHHIP ( VAIVENGA ZAU )",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "SERCHHIP",
+                    "latitude": "23.25253800",
+                    "longitude": "92.85231400",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_7EF7F0D73BE5",
+            "station_name": "SOUTH VANLAIPHAI 1",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "SOUTH VANLAIPHAI 1",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "LUNGLEI",
+                "latitude": "22.79457000",
+                "longitude": "93.00127900",
+                "tehsil": "LUNGLEI",
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "SOUTH VANLAIPHAI 1",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "LUNGLEI",
+                    "latitude": "22.79457000",
+                    "longitude": "93.00127900",
+                    "tehsil": "LUNGLEI",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_CA5907694D35",
+            "station_name": "SOUTH VANLAIPHAI 2",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "SOUTH VANLAIPHAI 2",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "LUNGLEI",
+                "latitude": "22.79760300",
+                "longitude": "92.99542500",
+                "tehsil": "LUNGLEI",
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "SOUTH VANLAIPHAI 2",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "LUNGLEI",
+                    "latitude": "22.79760300",
+                    "longitude": "92.99542500",
+                    "tehsil": "LUNGLEI",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_3044330D52EC",
+            "station_name": "Zawlnuam ( I & WRD Complex)",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "Zawlnuam ( I & WRD Complex)",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "MAMIT",
+                "latitude": "24.13388500",
+                "longitude": "92.33697200",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Zawlnuam ( I & WRD Complex)",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "MAMIT",
+                    "latitude": "24.13388500",
+                    "longitude": "92.33697200",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_11B7113A5799",
+            "station_name": "Zawlnuam ( Ruatkima)",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "Zawlnuam ( Ruatkima)",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "MAMIT",
+                "latitude": "24.11968800",
+                "longitude": "92.33721400",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Zawlnuam ( Ruatkima)",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "MAMIT",
+                    "latitude": "24.11968800",
+                    "longitude": "92.33721400",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_MIZ_AEF4EB63FF5D",
+            "station_name": "Zawlnuam (venkima)",
+            "state": "Mizoram",
+            "metadata": {
+                "station_name": "Zawlnuam (venkima)",
+                "agency": "Mizoram",
+                "state": "Mizoram",
+                "district": "MAMIT",
+                "latitude": "24.10860400",
+                "longitude": "92.33442500",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+            },
+            "resource_ids": [
+                "700cf97e-79c1-4831-aad4-dc984cf20590"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Zawlnuam (venkima)",
+                    "agency": "Mizoram",
+                    "state": "Mizoram",
+                    "district": "MAMIT",
+                    "latitude": "24.10860400",
+                    "longitude": "92.33442500",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "700cf97e-79c1-4831-aad4-dc984cf20590"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        }
+    ]
+}

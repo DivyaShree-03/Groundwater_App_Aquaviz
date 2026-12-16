@@ -1,0 +1,3541 @@
+{
+    "state": "Himachal Pradesh",
+    "station_candidate_count": 101,
+    "stations": [
+        {
+            "station_id": "NWDP_HIM_1DA23BEF4802",
+            "station_name": "Ambwala",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Ambwala",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "SOLAN",
+                "latitude": "31.13000000",
+                "longitude": "76.68000000",
+                "tehsil": "NALAGARH(T)",
+                "block": "NALAGARH",
+                "village": "Panjaira",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Ambwala",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "SOLAN",
+                    "latitude": "31.13000000",
+                    "longitude": "76.68000000",
+                    "tehsil": "NALAGARH(T)",
+                    "block": "NALAGARH",
+                    "village": "Panjaira",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_D712911D6C3F",
+            "station_name": "Amokhla",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Amokhla",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.78000000",
+                "longitude": "76.09000000",
+                "tehsil": "AMB(T)",
+                "block": "AMB",
+                "village": "Amb",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Amokhla",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.78000000",
+                    "longitude": "76.09000000",
+                    "tehsil": "AMB(T)",
+                    "block": "AMB",
+                    "village": "Amb",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_054593800DD7",
+            "station_name": "Andora",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Andora",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.34750000",
+                "longitude": "76.27833333",
+                "tehsil": "AMB(T)",
+                "block": "AMB",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Andora",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.34750000",
+                    "longitude": "76.27833333",
+                    "tehsil": "AMB(T)",
+                    "block": "AMB",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_9204EC7423DB",
+            "station_name": "Badhera",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Badhera",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.44000000",
+                "longitude": "76.20000000",
+                "tehsil": "UNA(T)",
+                "block": "UNA",
+                "village": "Una",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Badhera",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.44000000",
+                    "longitude": "76.20000000",
+                    "tehsil": "UNA(T)",
+                    "block": "UNA",
+                    "village": "Una",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_FC7306E97FAC",
+            "station_name": "Badoh Kuthera",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Badoh Kuthera",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "76.11000000",
+                "longitude": "31.60000000",
+                "tehsil": "Gagret",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Badoh Kuthera",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "76.11000000",
+                    "longitude": "31.60000000",
+                    "tehsil": "Gagret",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_2216EB916D12",
+            "station_name": "Badukhar.",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Badukhar.",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "75.82000000",
+                "longitude": "32.03000000",
+                "tehsil": "Indora",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Badukhar.",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "75.82000000",
+                    "longitude": "32.03000000",
+                    "tehsil": "Indora",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_F9578B922A3C",
+            "station_name": "Baggi",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Baggi",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "MANDI",
+                "latitude": "31.57000000",
+                "longitude": "76.96000000",
+                "tehsil": "Balh",
+                "block": "Balh",
+                "village": "Baggi",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Baggi",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "MANDI",
+                    "latitude": "31.57000000",
+                    "longitude": "76.96000000",
+                    "tehsil": "Balh",
+                    "block": "Balh",
+                    "village": "Baggi",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_1DAF862ABEB4",
+            "station_name": "Bagla",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Bagla",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "MANDI",
+                "latitude": "76.94000000",
+                "longitude": "31.63000000",
+                "tehsil": "Balh",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bagla",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "MANDI",
+                    "latitude": "76.94000000",
+                    "longitude": "31.63000000",
+                    "tehsil": "Balh",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_5E5C36B3E467",
+            "station_name": "Bahru",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Bahru",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "HAMIRPUR",
+                "latitude": "76.54000000",
+                "longitude": "31.87000000",
+                "tehsil": "TIRA SUJANPUR(T)",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bahru",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "HAMIRPUR",
+                    "latitude": "76.54000000",
+                    "longitude": "31.87000000",
+                    "tehsil": "TIRA SUJANPUR(T)",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_11267AF58A84",
+            "station_name": "Balabathuri",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Balabathuri",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.58166667",
+                "longitude": "76.51166670",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Balabathuri",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.58166667",
+                    "longitude": "76.51166670",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_C0C0DF7239D2",
+            "station_name": "basantpur_2",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "basantpur_2",
+                "agency": "CGWB",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "32.14477100",
+                "longitude": "76.02153500",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            },
+            "resource_ids": [
+                "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "basantpur_2",
+                    "agency": "CGWB",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "32.14477100",
+                    "longitude": "76.02153500",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_3DB6F920DBCA",
+            "station_name": "Behar Patehr",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Behar Patehr",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.83000000",
+                "longitude": "76.05000000",
+                "tehsil": "AMB(T)",
+                "block": "AMB",
+                "village": "Amb",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Behar Patehr",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.83000000",
+                    "longitude": "76.05000000",
+                    "tehsil": "AMB(T)",
+                    "block": "AMB",
+                    "village": "Amb",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_2A437A209757",
+            "station_name": "Beri",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Beri",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "HAMIRPUR",
+                "latitude": "76.55000000",
+                "longitude": "31.87000000",
+                "tehsil": "TIRA SUJANPUR(T)",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Beri",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "HAMIRPUR",
+                    "latitude": "76.55000000",
+                    "longitude": "31.87000000",
+                    "tehsil": "TIRA SUJANPUR(T)",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_128EEA871C7F",
+            "station_name": "Bhaira",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Bhaira",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.58055556",
+                "longitude": "76.19777778",
+                "tehsil": "AMB(T)",
+                "block": "AMB",
+                "village": "Amb",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bhaira",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.58055556",
+                    "longitude": "76.19777778",
+                    "tehsil": "AMB(T)",
+                    "block": "AMB",
+                    "village": "Amb",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_8A6FDC3A2A6C",
+            "station_name": "Bijapur",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Bijapur",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.64000000",
+                "longitude": "76.12000000",
+                "tehsil": "AMB(T)",
+                "block": "AMB",
+                "village": "Amb",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Bijapur",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.64000000",
+                    "longitude": "76.12000000",
+                    "tehsil": "AMB(T)",
+                    "block": "AMB",
+                    "village": "Amb",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_69D3C45F56E0",
+            "station_name": "Budhwar Pan. Ghr",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Budhwar Pan. Ghr",
+                "agency": "CGWB",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.54675900",
+                "longitude": "76.37026600",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            },
+            "resource_ids": [
+                "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Budhwar Pan. Ghr",
+                    "agency": "CGWB",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.54675900",
+                    "longitude": "76.37026600",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_1E5D9AD21487",
+            "station_name": "Chadhiyal",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Chadhiyal",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "MANDI",
+                "latitude": "31.63891667",
+                "longitude": "76.95341667",
+                "tehsil": "SUNDARNAGAR(T)",
+                "block": "SUNDARNAGAR",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chadhiyal",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "MANDI",
+                    "latitude": "31.63891667",
+                    "longitude": "76.95341667",
+                    "tehsil": "SUNDARNAGAR(T)",
+                    "block": "SUNDARNAGAR",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_D9ECD0B535BB",
+            "station_name": "Chauntra",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Chauntra",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "MANDI",
+                "latitude": "76.73000000",
+                "longitude": "32.01000000",
+                "tehsil": "JOGINDARNAGAR(T)",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chauntra",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "MANDI",
+                    "latitude": "76.73000000",
+                    "longitude": "32.01000000",
+                    "tehsil": "JOGINDARNAGAR(T)",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_04BED6B5715F",
+            "station_name": "Chhatri",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Chhatri",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "MANDI",
+                "latitude": "76.94000000",
+                "longitude": "31.60000000",
+                "tehsil": "Balh",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chhatri",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "MANDI",
+                    "latitude": "76.94000000",
+                    "longitude": "31.60000000",
+                    "tehsil": "Balh",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_74D3A47E0BEE",
+            "station_name": "Chhatru",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Chhatru",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "LAHUL and SPITI",
+                "latitude": "77.36000000",
+                "longitude": "32.31000000",
+                "tehsil": "Tandi",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Chhatru",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "LAHUL and SPITI",
+                    "latitude": "77.36000000",
+                    "longitude": "32.31000000",
+                    "tehsil": "Tandi",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_F74FFDE12854",
+            "station_name": "Churan",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Churan",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "SIRMAUR",
+                "latitude": "30.53897222",
+                "longitude": "77.14738889",
+                "tehsil": "NAHAN(T)",
+                "block": "NAHAN",
+                "village": "Shambuwala",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Churan",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "SIRMAUR",
+                    "latitude": "30.53897222",
+                    "longitude": "77.14738889",
+                    "tehsil": "NAHAN(T)",
+                    "block": "NAHAN",
+                    "village": "Shambuwala",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_48E13D0F8B55",
+            "station_name": "Dadoh",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Dadoh",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "MANDI",
+                "latitude": "31.55000000",
+                "longitude": "76.93000000",
+                "tehsil": "SUNDARNAGAR(T)",
+                "block": "SUNDARNAGAR",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dadoh",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "MANDI",
+                    "latitude": "31.55000000",
+                    "longitude": "76.93000000",
+                    "tehsil": "SUNDARNAGAR(T)",
+                    "block": "SUNDARNAGAR",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_B00CFAD512DF",
+            "station_name": "Dangoh",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Dangoh",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "76.01000000",
+                "longitude": "31.77000000",
+                "tehsil": "Gagret",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dangoh",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "76.01000000",
+                    "longitude": "31.77000000",
+                    "tehsil": "Gagret",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_2D4C240731FF",
+            "station_name": "Dehar",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Dehar",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "MANDI",
+                "latitude": "31.42444444",
+                "longitude": "76.81050000",
+                "tehsil": "SUNDARNAGAR(T)",
+                "block": "SUNDARNAGAR",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dehar",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "MANDI",
+                    "latitude": "31.42444444",
+                    "longitude": "76.81050000",
+                    "tehsil": "SUNDARNAGAR(T)",
+                    "block": "SUNDARNAGAR",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_1E5C6DC1F615",
+            "station_name": "Dehen",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Dehen",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "76.50000000",
+                "longitude": "32.07000000",
+                "tehsil": "Dehan",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dehen",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "76.50000000",
+                    "longitude": "32.07000000",
+                    "tehsil": "Dehan",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_2EB58069E63E",
+            "station_name": "Dhab",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Dhab",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "MANDI",
+                "latitude": "76.94000000",
+                "longitude": "31.61000000",
+                "tehsil": "Nerchowk",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dhab",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "MANDI",
+                    "latitude": "76.94000000",
+                    "longitude": "31.61000000",
+                    "tehsil": "Nerchowk",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_06D84F83F39E",
+            "station_name": "Dhamandri",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Dhamandri",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.57250000",
+                "longitude": "76.26194444",
+                "tehsil": "UNA(T)",
+                "block": "UNA",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dhamandri",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.57250000",
+                    "longitude": "76.26194444",
+                    "tehsil": "UNA(T)",
+                    "block": "UNA",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_8B61443A0738",
+            "station_name": "Dhanotu Ballah",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Dhanotu Ballah",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "76.19000000",
+                "longitude": "31.86000000",
+                "tehsil": "Dhanotu Ballah",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dhanotu Ballah",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "76.19000000",
+                    "longitude": "31.86000000",
+                    "tehsil": "Dhanotu Ballah",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_A70DC50AF6F1",
+            "station_name": "Dhelan",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Dhelan",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.42833333",
+                "longitude": "76.33083333",
+                "tehsil": "UNA(T)",
+                "block": "UNA",
+                "village": "Una",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Dhelan",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.42833333",
+                    "longitude": "76.33083333",
+                    "tehsil": "UNA(T)",
+                    "block": "UNA",
+                    "village": "Una",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_801A8FCE0A84",
+            "station_name": "Fatehpur",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Fatehpur",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "32.10352778",
+                "longitude": "75.94633333",
+                "tehsil": "FATEHPUR(T)",
+                "block": "FATEHPUR",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Fatehpur",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "32.10352778",
+                    "longitude": "75.94633333",
+                    "tehsil": "FATEHPUR(T)",
+                    "block": "FATEHPUR",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_4E17B3C94445",
+            "station_name": "Galva",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Galva",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.47416667",
+                "longitude": "76.27888889",
+                "tehsil": "UNA(T)",
+                "block": "UNA",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Galva",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.47416667",
+                    "longitude": "76.27888889",
+                    "tehsil": "UNA(T)",
+                    "block": "UNA",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_8A5D27EFB9E1",
+            "station_name": "Goyal_1",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Goyal_1",
+                "agency": "CGWB",
+                "state": "Himachal Pradesh",
+                "district": "BILASPUR",
+                "latitude": "31.44750000",
+                "longitude": "76.63138900",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            },
+            "resource_ids": [
+                "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Goyal_1",
+                    "agency": "CGWB",
+                    "state": "Himachal Pradesh",
+                    "district": "BILASPUR",
+                    "latitude": "31.44750000",
+                    "longitude": "76.63138900",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_C19699899EEF",
+            "station_name": "Gulabgarh",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Gulabgarh",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "SIRMAUR",
+                "latitude": "32.04000000",
+                "longitude": "76.07000000",
+                "tehsil": "PAONTA SAHIB(T)",
+                "block": "PAONTA SAHIB",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Gulabgarh",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "SIRMAUR",
+                    "latitude": "32.04000000",
+                    "longitude": "76.07000000",
+                    "tehsil": "PAONTA SAHIB(T)",
+                    "block": "PAONTA SAHIB",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_CCB31698E928",
+            "station_name": "Gurpalah",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Gurpalah",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.32941667",
+                "longitude": "76.29208333",
+                "tehsil": "HAROLI(T)",
+                "block": "HAROLI",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Gurpalah",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.32941667",
+                    "longitude": "76.29208333",
+                    "tehsil": "HAROLI(T)",
+                    "block": "HAROLI",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_8292E41621B2",
+            "station_name": "Guru ka Majra",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Guru ka Majra",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "SOLAN",
+                "latitude": "76.77000000",
+                "longitude": "30.97000000",
+                "tehsil": "BADDI",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Guru ka Majra",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "SOLAN",
+                    "latitude": "76.77000000",
+                    "longitude": "30.97000000",
+                    "tehsil": "BADDI",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_A92C1101AF3A",
+            "station_name": "Haler",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Haler",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "75.69000000",
+                "longitude": "32.18000000",
+                "tehsil": "Indora",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Haler",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "75.69000000",
+                    "longitude": "32.18000000",
+                    "tehsil": "Indora",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_12CBAE9DAECD",
+            "station_name": "jach nurpur",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "jach nurpur",
+                "agency": "CGWB",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "32.27805556",
+                "longitude": "75.85694440",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            },
+            "resource_ids": [
+                "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "jach nurpur",
+                    "agency": "CGWB",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "32.27805556",
+                    "longitude": "75.85694440",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_3E7986CBD2AF",
+            "station_name": "Jahu",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Jahu",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "HAMIRPUR",
+                "latitude": "76.72000000",
+                "longitude": "31.58000000",
+                "tehsil": "BHORANJ(T)",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jahu",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "HAMIRPUR",
+                    "latitude": "76.72000000",
+                    "longitude": "31.58000000",
+                    "tehsil": "BHORANJ(T)",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_900BB248B9D3",
+            "station_name": "Jaisal-Matlahar.",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Jaisal-Matlahar.",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "32.13122222",
+                "longitude": "75.98550000",
+                "tehsil": "JAWALI(T)",
+                "block": "JAWALI",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jaisal-Matlahar.",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "32.13122222",
+                    "longitude": "75.98550000",
+                    "tehsil": "JAWALI(T)",
+                    "block": "JAWALI",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_8BD63C1B3BE3",
+            "station_name": "Jaisinghpur",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Jaisinghpur",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "76.60000000",
+                "longitude": "31.89000000",
+                "tehsil": "Jaisinghpur",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jaisinghpur",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "76.60000000",
+                    "longitude": "31.89000000",
+                    "tehsil": "Jaisinghpur",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_9A8B3103EE12",
+            "station_name": "Jakhu",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Jakhu",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "HAMIRPUR",
+                "latitude": "76.57000000",
+                "longitude": "31.88000000",
+                "tehsil": "TIRA SUJANPUR(T)",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jakhu",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "HAMIRPUR",
+                    "latitude": "76.57000000",
+                    "longitude": "31.88000000",
+                    "tehsil": "TIRA SUJANPUR(T)",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_A27AB6E23136",
+            "station_name": "Jandpur",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Jandpur",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "76.58000000",
+                "longitude": "32.07000000",
+                "tehsil": "Jandpur",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jandpur",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "76.58000000",
+                    "longitude": "32.07000000",
+                    "tehsil": "Jandpur",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_8B6BD4E73FD9",
+            "station_name": "Jassur",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Jassur",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "32.29961111",
+                "longitude": "76.09461111",
+                "tehsil": "NURPUR(T)",
+                "block": "NURPUR",
+                "village": "Jassur",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jassur",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "32.29961111",
+                    "longitude": "76.09461111",
+                    "tehsil": "NURPUR(T)",
+                    "block": "NURPUR",
+                    "village": "Jassur",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_E0788A4E0071",
+            "station_name": "Jattonwala",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Jattonwala",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "SIRMAUR",
+                "latitude": "30.49833333",
+                "longitude": "77.44527778",
+                "tehsil": "PAONTA SAHIB(T)",
+                "block": "PAONTA SAHIB",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jattonwala",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "SIRMAUR",
+                    "latitude": "30.49833333",
+                    "longitude": "77.44527778",
+                    "tehsil": "PAONTA SAHIB(T)",
+                    "block": "PAONTA SAHIB",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_F53D29CD9466",
+            "station_name": "Jeetpur Behri",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Jeetpur Behri",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "76.04000000",
+                "longitude": "31.70000000",
+                "tehsil": "Gagret",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jeetpur Behri",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "76.04000000",
+                    "longitude": "31.70000000",
+                    "tehsil": "Gagret",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_2B5C1C4B3AFE",
+            "station_name": "Jhoron",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Jhoron",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "SIRMAUR",
+                "latitude": "30.51433333",
+                "longitude": "77.20488889",
+                "tehsil": "NAHAN(T)",
+                "block": "NAHAN",
+                "village": "Shambuwala",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jhoron",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "SIRMAUR",
+                    "latitude": "30.51433333",
+                    "longitude": "77.20488889",
+                    "tehsil": "NAHAN(T)",
+                    "block": "NAHAN",
+                    "village": "Shambuwala",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_D70B209F727C",
+            "station_name": "Jijal",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Jijal",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "76.29000000",
+                "longitude": "31.82000000",
+                "tehsil": "Jijal",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Jijal",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "76.29000000",
+                    "longitude": "31.82000000",
+                    "tehsil": "Jijal",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_B3344C7A3517",
+            "station_name": "Kala Nal",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Kala Nal",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "32.16000000",
+                "longitude": "76.92000000",
+                "tehsil": "JAWALI(T)",
+                "block": "JAWALI",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kala Nal",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "32.16000000",
+                    "longitude": "76.92000000",
+                    "tehsil": "JAWALI(T)",
+                    "block": "JAWALI",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_42014D465E95",
+            "station_name": "Kandrori",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Kandrori",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "30.51433333",
+                "longitude": "77.20488889",
+                "tehsil": "KANGRA(T)",
+                "block": "KANGRA",
+                "village": "Kangra",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kandrori",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "30.51433333",
+                    "longitude": "77.20488889",
+                    "tehsil": "KANGRA(T)",
+                    "block": "KANGRA",
+                    "village": "Kangra",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_C3B88982BB37",
+            "station_name": "Kandwal",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Kandwal",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "32.28605556",
+                "longitude": "75.76875000",
+                "tehsil": "NURPUR(T)",
+                "block": "NURPUR",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kandwal",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "32.28605556",
+                    "longitude": "75.76875000",
+                    "tehsil": "NURPUR(T)",
+                    "block": "NURPUR",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_A31A7F2BC256",
+            "station_name": "Kangra",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Kangra",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "32.10000000",
+                "longitude": "76.27000000",
+                "tehsil": "KANGRA(T)",
+                "block": "KANGRA",
+                "village": "Kangra",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kangra",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "32.10000000",
+                    "longitude": "76.27000000",
+                    "tehsil": "KANGRA(T)",
+                    "block": "KANGRA",
+                    "village": "Kangra",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_6065BC5AB7F9",
+            "station_name": "Katha",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Katha",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "SOLAN",
+                "latitude": "76.82000000",
+                "longitude": "30.94000000",
+                "tehsil": "BADDI",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Katha",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "SOLAN",
+                    "latitude": "76.82000000",
+                    "longitude": "30.94000000",
+                    "tehsil": "BADDI",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_1AA50DAC2C3A",
+            "station_name": "Kharota.",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Kharota.",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "32.10555556",
+                "longitude": "75.98811111",
+                "tehsil": "JAWALI(T)",
+                "block": "JAWALI",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kharota.",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "32.10555556",
+                    "longitude": "75.98811111",
+                    "tehsil": "JAWALI(T)",
+                    "block": "JAWALI",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_343F90A6365E",
+            "station_name": "Kunsal",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Kunsal",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "76.64000000",
+                "longitude": "32.02000000",
+                "tehsil": "Kunsal",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kunsal",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "76.64000000",
+                    "longitude": "32.02000000",
+                    "tehsil": "Kunsal",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_A3E0A749CF26",
+            "station_name": "Kursain.",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Kursain.",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "75.67000000",
+                "longitude": "32.12000000",
+                "tehsil": "Indora",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kursain.",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "75.67000000",
+                    "longitude": "32.12000000",
+                    "tehsil": "Indora",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_923D0F305C6D",
+            "station_name": "Kutiyara",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Kutiyara",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "76.33000000",
+                "longitude": "31.78000000",
+                "tehsil": "Kutiyara",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Kutiyara",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "76.33000000",
+                    "longitude": "31.78000000",
+                    "tehsil": "Kutiyara",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_AC7595F6C6EE",
+            "station_name": "Marwari",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Marwari",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "75.97000000",
+                "longitude": "31.81000000",
+                "tehsil": "Gagret",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Marwari",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "75.97000000",
+                    "longitude": "31.81000000",
+                    "tehsil": "Gagret",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_AD3153119CB0",
+            "station_name": "Mawa",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Mawa",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "76.00000000",
+                "longitude": "31.75000000",
+                "tehsil": "Gagret",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mawa",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "76.00000000",
+                    "longitude": "31.75000000",
+                    "tehsil": "Gagret",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_78B8D1F5293B",
+            "station_name": "Mehatpur_4",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Mehatpur_4",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.40944444",
+                "longitude": "76.34500000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mehatpur_4",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.40944444",
+                    "longitude": "76.34500000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_E8BF1666B80E",
+            "station_name": "Moginanad",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Moginanad",
+                "agency": "CGWB",
+                "state": "Himachal Pradesh",
+                "district": "SIRMAUR",
+                "latitude": "30.51419444",
+                "longitude": "77.23947222",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            },
+            "resource_ids": [
+                "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Moginanad",
+                    "agency": "CGWB",
+                    "state": "Himachal Pradesh",
+                    "district": "SIRMAUR",
+                    "latitude": "30.51419444",
+                    "longitude": "77.23947222",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_1AF2ECB4D28B",
+            "station_name": "Mohali_1",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Mohali_1",
+                "agency": "CGWB",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "32.21277800",
+                "longitude": "75.67833300",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            },
+            "resource_ids": [
+                "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Mohali_1",
+                    "agency": "CGWB",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "32.21277800",
+                    "longitude": "75.67833300",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_7C3A95410C71",
+            "station_name": "Nadoun JSV Camp.",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Nadoun JSV Camp.",
+                "agency": "CGWB",
+                "state": "Himachal Pradesh",
+                "district": "HAMIRPUR",
+                "latitude": "31.76647400",
+                "longitude": "76.35767700",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            },
+            "resource_ids": [
+                "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Nadoun JSV Camp.",
+                    "agency": "CGWB",
+                    "state": "Himachal Pradesh",
+                    "district": "HAMIRPUR",
+                    "latitude": "31.76647400",
+                    "longitude": "76.35767700",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_D0179D1C5959",
+            "station_name": "Nakroh",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Nakroh",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "76.05000000",
+                "longitude": "31.74000000",
+                "tehsil": "Gagret",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Nakroh",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "76.05000000",
+                    "longitude": "31.74000000",
+                    "tehsil": "Gagret",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_211FC39FE0DC",
+            "station_name": "Nangal chowk",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Nangal chowk",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "31.92000000",
+                "longitude": "76.10000000",
+                "tehsil": "KANGRA(T)",
+                "block": "KANGRA",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Nangal chowk",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "31.92000000",
+                    "longitude": "76.10000000",
+                    "tehsil": "KANGRA(T)",
+                    "block": "KANGRA",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_1D24188587F2",
+            "station_name": "Nangran",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Nangran",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.39861111",
+                "longitude": "76.29777778",
+                "tehsil": "UNA(T)",
+                "block": "UNA",
+                "village": "Una",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Nangran",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.39861111",
+                    "longitude": "76.29777778",
+                    "tehsil": "UNA(T)",
+                    "block": "UNA",
+                    "village": "Una",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_6A097C3163A7",
+            "station_name": "Naulakha",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Naulakha",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "MANDI",
+                "latitude": "31.56394444",
+                "longitude": "76.90444444",
+                "tehsil": "SUNDARNAGAR(T)",
+                "block": "SUNDARNAGAR",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Naulakha",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "MANDI",
+                    "latitude": "31.56394444",
+                    "longitude": "76.90444444",
+                    "tehsil": "SUNDARNAGAR(T)",
+                    "block": "SUNDARNAGAR",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_3FCD36377930",
+            "station_name": "Nauni_1",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Nauni_1",
+                "agency": "CGWB",
+                "state": "Himachal Pradesh",
+                "district": "BILASPUR",
+                "latitude": "31.30900000",
+                "longitude": "76.76300000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            },
+            "resource_ids": [
+                "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Nauni_1",
+                    "agency": "CGWB",
+                    "state": "Himachal Pradesh",
+                    "district": "BILASPUR",
+                    "latitude": "31.30900000",
+                    "longitude": "76.76300000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_C185A62421E4",
+            "station_name": "Neri Collage",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Neri Collage",
+                "agency": "CGWB",
+                "state": "Himachal Pradesh",
+                "district": "HAMIRPUR",
+                "latitude": "31.69662000",
+                "longitude": "76.46953900",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            },
+            "resource_ids": [
+                "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Neri Collage",
+                    "agency": "CGWB",
+                    "state": "Himachal Pradesh",
+                    "district": "HAMIRPUR",
+                    "latitude": "31.69662000",
+                    "longitude": "76.46953900",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "619aec0d-d2f4-4229-a941-4a5fb78a614c"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_9F24F7B1AD0A",
+            "station_name": "Padauri",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Padauri",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.24472222",
+                "longitude": "76.19527778",
+                "tehsil": "HAROLI(T)",
+                "block": "HAROLI",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Padauri",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.24472222",
+                    "longitude": "76.19527778",
+                    "tehsil": "HAROLI(T)",
+                    "block": "HAROLI",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_76D6BA540443",
+            "station_name": "Palampur",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Palampur",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "76.53000000",
+                "longitude": "32.09000000",
+                "tehsil": "PALAMPUR(T)",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Palampur",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "76.53000000",
+                    "longitude": "32.09000000",
+                    "tehsil": "PALAMPUR(T)",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_D7A82FBFD2AC",
+            "station_name": "Panchrukhi",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Panchrukhi",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "76.56000000",
+                "longitude": "32.07000000",
+                "tehsil": "salyana",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Panchrukhi",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "76.56000000",
+                    "longitude": "32.07000000",
+                    "tehsil": "salyana",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_ED2276AB88FB",
+            "station_name": "Panjawar",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Panjawar",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.54777778",
+                "longitude": "76.47555556",
+                "tehsil": "HAROLI(T)",
+                "block": "HAROLI",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Panjawar",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.54777778",
+                    "longitude": "76.47555556",
+                    "tehsil": "HAROLI(T)",
+                    "block": "HAROLI",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_85E34584D19F",
+            "station_name": "Pubowal",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Pubowal",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.38000000",
+                "longitude": "76.20000000",
+                "tehsil": "HAROLI(T)",
+                "block": "HAROLI",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Pubowal",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.38000000",
+                    "longitude": "76.20000000",
+                    "tehsil": "HAROLI(T)",
+                    "block": "HAROLI",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_3BFBF5B58743",
+            "station_name": "Raipur_6",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Raipur_6",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.36888889",
+                "longitude": "76.23750000",
+                "tehsil": null,
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Raipur_6",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.36888889",
+                    "longitude": "76.23750000",
+                    "tehsil": null,
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_9BD999E1B4D2",
+            "station_name": "Raison",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Raison",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KULLU",
+                "latitude": "31.87027778",
+                "longitude": "77.15583333",
+                "tehsil": "KULLU(T)",
+                "block": "KULLU",
+                "village": "Kullu",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Raison",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KULLU",
+                    "latitude": "31.87027778",
+                    "longitude": "77.15583333",
+                    "tehsil": "KULLU(T)",
+                    "block": "KULLU",
+                    "village": "Kullu",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_A677ACCE8346",
+            "station_name": "Rajol",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Rajol",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "76.25000000",
+                "longitude": "32.17000000",
+                "tehsil": "Rajol",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Rajol",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "76.25000000",
+                    "longitude": "32.17000000",
+                    "tehsil": "Rajol",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_B64E2F287214",
+            "station_name": "Raksham",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Raksham",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KINNAUR",
+                "latitude": "78.26000000",
+                "longitude": "31.42000000",
+                "tehsil": "KALPA(T)",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Raksham",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KINNAUR",
+                    "latitude": "78.26000000",
+                    "longitude": "31.42000000",
+                    "tehsil": "KALPA(T)",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_C811DAB42CE2",
+            "station_name": "RamNagar",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "RamNagar",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.67000000",
+                "longitude": "76.07000000",
+                "tehsil": "AMB(T)",
+                "block": "AMB",
+                "village": "Amb",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "RamNagar",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.67000000",
+                    "longitude": "76.07000000",
+                    "tehsil": "AMB(T)",
+                    "block": "AMB",
+                    "village": "Amb",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_1211D77F608F",
+            "station_name": "Rey.",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Rey.",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "31.98000000",
+                "longitude": "75.86000000",
+                "tehsil": "FATEHPUR(T)",
+                "block": "FATEHPUR",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Rey.",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "31.98000000",
+                    "longitude": "75.86000000",
+                    "tehsil": "FATEHPUR(T)",
+                    "block": "FATEHPUR",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_B6EF5101B9B0",
+            "station_name": "Sai",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Sai",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "MANDI",
+                "latitude": "31.58000000",
+                "longitude": "76.90000000",
+                "tehsil": "Balh",
+                "block": "Balh",
+                "village": "Baggi",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sai",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "MANDI",
+                    "latitude": "31.58000000",
+                    "longitude": "76.90000000",
+                    "tehsil": "Balh",
+                    "block": "Balh",
+                    "village": "Baggi",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_FE5F134BC4B0",
+            "station_name": "Sandholi",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Sandholi",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "SOLAN",
+                "latitude": "76.78000000",
+                "longitude": "30.93000000",
+                "tehsil": "BADDI",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sandholi",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "SOLAN",
+                    "latitude": "76.78000000",
+                    "longitude": "30.93000000",
+                    "tehsil": "BADDI",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_45ECF1CDD889",
+            "station_name": "Sanoli Mazara",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Sanoli Mazara",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.35361111",
+                "longitude": "76.33727778",
+                "tehsil": "UNA(T)",
+                "block": "UNA",
+                "village": "Una",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sanoli Mazara",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.35361111",
+                    "longitude": "76.33727778",
+                    "tehsil": "UNA(T)",
+                    "block": "UNA",
+                    "village": "Una",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_B2A95BE4203F",
+            "station_name": "Sansarpur_1",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Sansarpur_1",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "75.93000000",
+                "longitude": "31.92000000",
+                "tehsil": "JASWAN(T)",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sansarpur_1",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "75.93000000",
+                    "longitude": "31.92000000",
+                    "tehsil": "JASWAN(T)",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_1FDFD92DAEF0",
+            "station_name": "Shah Talai",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Shah Talai",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "BILASPUR",
+                "latitude": "76.51000000",
+                "longitude": "31.45000000",
+                "tehsil": "JHANDUTA(T)",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Shah Talai",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "BILASPUR",
+                    "latitude": "76.51000000",
+                    "longitude": "31.45000000",
+                    "tehsil": "JHANDUTA(T)",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_BCC0E631FDE6",
+            "station_name": "Shahpur",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Shahpur",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "76.17000000",
+                "longitude": "32.22000000",
+                "tehsil": "Shahpur",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Shahpur",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "76.17000000",
+                    "longitude": "32.22000000",
+                    "tehsil": "Shahpur",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_305BD931B50E",
+            "station_name": "Shamshi",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Shamshi",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KULLU",
+                "latitude": "31.56666667",
+                "longitude": "77.13000000",
+                "tehsil": "KULLU(T)",
+                "block": "KULLU",
+                "village": "Bhunter",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Shamshi",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KULLU",
+                    "latitude": "31.56666667",
+                    "longitude": "77.13000000",
+                    "tehsil": "KULLU(T)",
+                    "block": "KULLU",
+                    "village": "Bhunter",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_B6D3BBC9837F",
+            "station_name": "Shiunta",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Shiunta",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "CHAMBA",
+                "latitude": "76.08000000",
+                "longitude": "32.30000000",
+                "tehsil": "BHATTIYAT(T)",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Shiunta",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "CHAMBA",
+                    "latitude": "76.08000000",
+                    "longitude": "32.30000000",
+                    "tehsil": "BHATTIYAT(T)",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_BE496BF34919",
+            "station_name": "ShreeNainaDeviJi",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "ShreeNainaDeviJi",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "BILASPUR",
+                "latitude": "76.81000000",
+                "longitude": "31.30000000",
+                "tehsil": "NAINA DEVI(T)",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "ShreeNainaDeviJi",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "BILASPUR",
+                    "latitude": "76.81000000",
+                    "longitude": "31.30000000",
+                    "tehsil": "NAINA DEVI(T)",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_A7AD9D057882",
+            "station_name": "Singhan",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Singhan",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.32000000",
+                "longitude": "76.23000000",
+                "tehsil": "HAROLI(T)",
+                "block": "HAROLI",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Singhan",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.32000000",
+                    "longitude": "76.23000000",
+                    "tehsil": "HAROLI(T)",
+                    "block": "HAROLI",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_845DE323EE60",
+            "station_name": "Singhnai",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Singhnai",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.68000000",
+                "longitude": "76.04000000",
+                "tehsil": "HAROLI(T)",
+                "block": "HAROLI",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Singhnai",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.68000000",
+                    "longitude": "76.04000000",
+                    "tehsil": "HAROLI(T)",
+                    "block": "HAROLI",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_656E63F7A1CF",
+            "station_name": "Singhnei",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Singhnei",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "76.04000000",
+                "longitude": "31.68000000",
+                "tehsil": "Gagret",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Singhnei",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "76.04000000",
+                    "longitude": "31.68000000",
+                    "tehsil": "Gagret",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_C2F672FE41C9",
+            "station_name": "Sloh Beri",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Sloh Beri",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.83472222",
+                "longitude": "75.97550000",
+                "tehsil": "AMB(T)",
+                "block": "AMB",
+                "village": "Gagret",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sloh Beri",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.83472222",
+                    "longitude": "75.97550000",
+                    "tehsil": "AMB(T)",
+                    "block": "AMB",
+                    "village": "Gagret",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_C3DB38F9B253",
+            "station_name": "Sundernagar",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Sundernagar",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "MANDI",
+                "latitude": "31.52591667",
+                "longitude": "76.88638889",
+                "tehsil": "SUNDARNAGAR(T)",
+                "block": "SUNDARNAGAR",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sundernagar",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "MANDI",
+                    "latitude": "31.52591667",
+                    "longitude": "76.88638889",
+                    "tehsil": "SUNDARNAGAR(T)",
+                    "block": "SUNDARNAGAR",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_84B44B40FB15",
+            "station_name": "Sundernagar-1",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Sundernagar-1",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "MANDI",
+                "latitude": "31.53627778",
+                "longitude": "76.89066667",
+                "tehsil": "SUNDARNAGAR(T)",
+                "block": "SUNDARNAGAR",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Sundernagar-1",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "MANDI",
+                    "latitude": "31.53627778",
+                    "longitude": "76.89066667",
+                    "tehsil": "SUNDARNAGAR(T)",
+                    "block": "SUNDARNAGAR",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_A57C51B28952",
+            "station_name": "Tahliwal",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Tahliwal",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.34941667",
+                "longitude": "76.26805556",
+                "tehsil": "HAROLI(T)",
+                "block": "HAROLI",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Tahliwal",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.34941667",
+                    "longitude": "76.26805556",
+                    "tehsil": "HAROLI(T)",
+                    "block": "HAROLI",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_005CC5B7025E",
+            "station_name": "Takarla",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Takarla",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.60000000",
+                "longitude": "76.16000000",
+                "tehsil": "AMB(T)",
+                "block": "AMB",
+                "village": "Amb",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Takarla",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.60000000",
+                    "longitude": "76.16000000",
+                    "tehsil": "AMB(T)",
+                    "block": "AMB",
+                    "village": "Amb",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_7D319F676591",
+            "station_name": "Takarla-1",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Takarla-1",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.62388889",
+                "longitude": "76.17888889",
+                "tehsil": "AMB(T)",
+                "block": "AMB",
+                "village": "Amb",
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Takarla-1",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.62388889",
+                    "longitude": "76.17888889",
+                    "tehsil": "AMB(T)",
+                    "block": "AMB",
+                    "village": "Amb",
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_80857875ADB3",
+            "station_name": "Takka",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Takka",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "UNA",
+                "latitude": "31.35361111",
+                "longitude": "76.33722222",
+                "tehsil": "UNA(T)",
+                "block": "UNA",
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Takka",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "UNA",
+                    "latitude": "31.35361111",
+                    "longitude": "76.33722222",
+                    "tehsil": "UNA(T)",
+                    "block": "UNA",
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_C0CA8EF26AD8",
+            "station_name": "Thapkour",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Thapkour",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "KANGRA",
+                "latitude": "75.71000000",
+                "longitude": "32.25000000",
+                "tehsil": "Indora",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Thapkour",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "KANGRA",
+                    "latitude": "75.71000000",
+                    "longitude": "32.25000000",
+                    "tehsil": "Indora",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_B8A707808670",
+            "station_name": "Udaipur",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Udaipur",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "CHAMBA",
+                "latitude": "76.10000000",
+                "longitude": "32.58000000",
+                "tehsil": "CHAMBA(T)",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Udaipur",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "CHAMBA",
+                    "latitude": "76.10000000",
+                    "longitude": "32.58000000",
+                    "tehsil": "CHAMBA(T)",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        },
+        {
+            "station_id": "NWDP_HIM_56E4E1D1D04F",
+            "station_name": "Udaipur-1",
+            "state": "Himachal Pradesh",
+            "metadata": {
+                "station_name": "Udaipur-1",
+                "agency": "Himachal Pradesh",
+                "state": "Himachal Pradesh",
+                "district": "LAHUL and SPITI",
+                "latitude": "76.66000000",
+                "longitude": "32.71000000",
+                "tehsil": "UDAIPUR(S.T)",
+                "block": null,
+                "village": null,
+                "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            },
+            "resource_ids": [
+                "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+            ],
+            "source_metadata_records": [
+                {
+                    "station_name": "Udaipur-1",
+                    "agency": "Himachal Pradesh",
+                    "state": "Himachal Pradesh",
+                    "district": "LAHUL and SPITI",
+                    "latitude": "76.66000000",
+                    "longitude": "32.71000000",
+                    "tehsil": "UDAIPUR(S.T)",
+                    "block": null,
+                    "village": null,
+                    "resource_id": "71617437-48e3-4a7a-9cbf-b2f51aa6b9c0"
+                }
+            ],
+            "identity_status": "SEPARATE_CANDIDATE"
+        }
+    ]
+}

@@ -5,6 +5,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:nova/data/datasources/groundwater_remote_data_source.dart';
 import 'package:nova/data/datasources/kerala_blocks_data_source.dart';
+import 'package:nova/data/models/nwdp_models.dart';
+import 'package:nova/data/repositories/nwdp_providers.dart';
 import 'package:nova/domain/entities/critical_state.dart';
 import 'package:nova/domain/entities/kerala_block.dart';
 import 'package:nova/domain/entities/region_summary.dart';
@@ -118,6 +120,46 @@ List<Override> _testOverrides() => [
       districtAlertsProvider.overrideWith((ref, args) async => null),
       researcherTrendsProvider.overrideWith(
         (ref, args) async => const TrendEndpointsResult(),
+      ),
+      nwdpStatesProvider.overrideWith(
+        (ref) async => const NwdpStatesResponse(
+          source: 'NWDP',
+          totalStates: 1,
+          states: ['Kerala'],
+        ),
+      ),
+      nwdpStatusProvider.overrideWith(
+        (ref) async => const NwdpStatus(source: 'NWDP', cache: {}),
+      ),
+      nwdpStationsByStateProvider.overrideWith(
+        (ref, state) async => const <NwdpStation>[],
+      ),
+      nwdpReadingsByStateProvider.overrideWith(
+        (ref, state) async => const <NwdpReading>[],
+      ),
+      nwdpStateReadingsWithStatusProvider.overrideWith(
+        (ref, state) async => NwdpStateReadingsState(
+          stateName: state,
+          readings: const <NwdpReading>[],
+          isRefreshPending: false,
+        ),
+      ),
+      nwdpSummaryByStateProvider.overrideWith(
+        (ref, state) async => NwdpSummary(
+          source: 'NWDP',
+          state: state,
+          totalStations: 0,
+          stationsWithReadings: 0,
+          stationsWithoutReadings: 0,
+        ),
+      ),
+      nwdpKeralaStorageChangeProvider.overrideWith(
+        (ref, district) async => NwdpStorageChangeResponse(
+          state: 'Kerala',
+          district: district,
+          totalBlocks: 0,
+          data: const <NwdpStorageBlock>[],
+        ),
       ),
     ];
 

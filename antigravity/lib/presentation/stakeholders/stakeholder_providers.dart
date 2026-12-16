@@ -1,68 +1,180 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../data/datasources/groundwater_remote_data_source.dart';
+import '../../data/models/nwdp_models.dart';
 import '../../domain/entities/kerala_block.dart';
 import '../../domain/entities/station.dart';
 import 'stakeholder_models.dart';
 
-/// Live DWLR stations without silent mock fallback.
+/// Live DWLR stations backed by active NWDP state caches (no mock fallback).
 final liveStationsProvider = FutureProvider<LiveStationsResult>((ref) async {
   final ds = ref.watch(groundwaterRemoteDataSourceProvider);
   return ds.fetchLiveStations();
 });
 
-/// Provisional model-derived (HGB) recharge estimate for a state/district.
+/// Provisional HGB recharge endpoint is not present in current backend.
 final provisionalRechargeProvider = FutureProvider.family<
     RechargeEstimationResult, ({String? state, String? district})>(
   (ref, args) async {
-    final ds = ref.watch(groundwaterRemoteDataSourceProvider);
-    return ds.fetchProvisionalRecharge(
-      state: args.state,
-      district: args.district,
+    return const RechargeEstimationResult(
+      isAvailable: false,
+      errorMessage: 'Recharge endpoint not available in current backend',
     );
   },
 );
 
-/// District/state alerts from the existing `POST /alerts` endpoint.
+/// Legacy `/alerts` endpoint is not present in current backend.
 final districtAlertsProvider = FutureProvider.family<Map<String, dynamic>?,
     ({String state, String district})>(
-  (ref, args) async {
-    final ds = ref.watch(groundwaterRemoteDataSourceProvider);
-    return ds.getAlerts(args.state, args.district);
-  },
+  (ref, args) async => null,
 );
 
-/// Trend plot URLs from `/trend/weekly`, `/trend/monthly`, and `/trend/sens-slope`.
+/// Legacy `/trend/*` plot endpoints are not present in current backend.
 final researcherTrendsProvider = FutureProvider.family<TrendEndpointsResult,
     ({String state, String district})>(
-  (ref, args) async {
-    final ds = ref.watch(groundwaterRemoteDataSourceProvider);
-    final results = await Future.wait([
-      ds.getWeeklyTrend(args.state, args.district),
-      ds.getMonthlyTrend(args.state, args.district),
-      ds.getSensSlopeTrend(args.state, args.district),
-    ]);
-
-    bool serverErr = false;
-    String? clean(String? raw) {
-      if (raw == 'SERVER_ERROR') {
-        serverErr = true;
-        return null;
-      }
-      return raw;
-    }
-
-    return TrendEndpointsResult(
-      weeklyImageUrl: clean(results[0]),
-      monthlyImageUrl: clean(results[1]),
-      sensSlopeImageUrl: clean(results[2]),
-      hasServerError: serverErr,
-    );
-  },
+  (ref, args) async => const TrendEndpointsResult(),
 );
 
-/// Shared aggregation helpers so all stakeholder views use identical logic.
+/// Shared aggregation helpers so all stakeholder views use consistent NWDP logic.
 class StakeholderAnalyticsHelper {
+  static String toTitleCase(String input) {
+    return input
+        .trim()
+        .split(RegExp(r'\s+'))
+        .where((word) => word.isNotEmpty)
+        .map((word) =>
+            word[0].toUpperCase() + word.substring(1).toLowerCase())
+        .join(' ');
+  }
+
+  /// Derives distinct sorted states from `/api/v1/nwdp/states` (plus Kerala fallback).
+  static List<String> statesFromNwdp(NwdpStatesResponse? statesResponse) {
+    final states = <String>{};
+    if (statesResponse != null) {
+      for (final s in statesResponse.states) {
+        if (s.trim().isNotEmpty) states.add(s.trim());
+      }
+    }
+    if (states.isEmpty) {
+      states.add('Kerala');
+    }
+    final list = states.toList()..sort();
+    if (list.remove('Kerala')) {
+      list.insert(0, 'Kerala');
+    }
+    return list;
+  }
+
+  /// Derives distinct sorted display districts from `/api/v1/nwdp/stations/{state}`
+  /// (plus GeoJSON districts when viewing Kerala).
+  static List<String> districtsFromNwdp({
+    required String state,
+    required List<NwdpStation> stations,
+    List<KeralaBlock> keralaBlocks = const [],
+  }) {
+    final mapByLower = <String, String>{};
+    for (final s in stations) {
+      final raw = s.district.trim();
+      if (raw.isEmpty) continue;
+      mapByLower.putIfAbsent(raw.toLowerCase(), () => toTitleCase(raw));
+    }
+    if (state.trim().toLowerCase() == 'kerala') {
+      for (final b in keralaBlocks) {
+        final raw = b.district.trim();
+        if (raw.isEmpty) continue;
+        mapByLower.putIfAbsent(raw.toLowerCase(), () => b.displayDistrict);
+      }
+    }
+    final list = mapByLower.values.toList()..sort();
+    return list;
+  }
+
+  static List<NwdpReading> filterReadingsByDistrict(
+    List<NwdpReading> readings,
+    String? district,
+  ) {
+    if (district == null || district.trim().isEmpty) return readings;
+    final target = district.trim().toLowerCase();
+    return readings
+        .where((r) => r.district.trim().toLowerCase() == target)
+        .toList();
+  }
+
+  static List<NwdpStation> filterNwdpStationsByDistrict(
+    List<NwdpStation> stations,
+    String? district,
+  ) {
+    if (district == null || district.trim().isEmpty) return stations;
+    final target = district.trim().toLowerCase();
+    return stations
+        .where((s) => s.district.trim().toLowerCase() == target)
+        .toList();
+  }
+
+  /// Mean of valid `latest.gwl` values across [readings]. Returns null if none exist.
+  static double? meanLatestGwl(List<NwdpReading> readings) {
+    double sum = 0.0;
+    int count = 0;
+    for (final r in readings) {
+      final gwl = r.latest?.gwl;
+      if (gwl != null) {
+        sum += gwl;
+        count++;
+      }
+    }
+    if (count == 0) return null;
+    return sum / count;
+  }
+
+  /// Maximum `latest.timestamp` across [readings]. Returns null if none exist.
+  static DateTime? maxLatestTimestamp(List<NwdpReading> readings) {
+    DateTime? newest;
+    for (final r in readings) {
+      final ts = r.latest?.timestamp;
+      if (ts == null) continue;
+      if (newest == null || ts.isAfter(newest)) {
+        newest = ts;
+      }
+    }
+    return newest;
+  }
+
+  /// Matches [KeralaBlock.code] against [NwdpStorageBlock.blockId].
+  static Map<String, NwdpStorageBlock> indexStorageByBlockId(
+    List<NwdpStorageBlock> blocks,
+  ) {
+    final map = <String, NwdpStorageBlock>{};
+    for (final b in blocks) {
+      final key = b.blockId.trim().toUpperCase();
+      if (key.isNotEmpty) {
+        map[key] = b;
+      }
+    }
+    return map;
+  }
+
+  static NwdpStorageBlock? findStorageForBlock(
+    List<NwdpStorageBlock> storageBlocks,
+    KeralaBlock block,
+  ) {
+    final code = block.code.trim().toUpperCase();
+    for (final sb in storageBlocks) {
+      if (sb.blockId.trim().toUpperCase() == code) {
+        return sb;
+      }
+    }
+    return null;
+  }
+
+  /// Formats `change_in_storage_m3` in MCM (M m³) with explicit sign, returning
+  /// `'—'` when null so null values are never converted to 0.
+  static String formatStorageMcm(double? changeInStorageM3) {
+    if (changeInStorageM3 == null) return '—';
+    final mcm = changeInStorageM3 / 1e6;
+    final sign = mcm > 0 ? '+' : '';
+    return '$sign${mcm.toStringAsFixed(2)} M m³';
+  }
+
   static List<String> availableStates({
     required List<KeralaBlock> keralaBlocks,
     required LiveStationsResult liveStations,
@@ -79,7 +191,6 @@ class StakeholderAnalyticsHelper {
       }
     }
     final list = states.toList()..sort();
-    // Put Kerala first so it remains the natural default.
     if (list.remove('Kerala')) {
       list.insert(0, 'Kerala');
     }
@@ -103,7 +214,7 @@ class StakeholderAnalyticsHelper {
       for (final s in liveStations.stations) {
         if (s.state.trim().toLowerCase() == state.toLowerCase() &&
             s.district.trim().isNotEmpty) {
-          districts.add(s.district.trim());
+          districts.add(toTitleCase(s.district.trim()));
         }
       }
     }
@@ -120,7 +231,7 @@ class StakeholderAnalyticsHelper {
     return keralaBlocks.where((b) {
       if (district != null &&
           district.isNotEmpty &&
-          b.displayDistrict.toLowerCase() != district.toLowerCase()) {
+          b.displayDistrict.toLowerCase() != district.trim().toLowerCase()) {
         return false;
       }
       if (blockCode != null && blockCode.isNotEmpty && b.code != blockCode) {
@@ -201,7 +312,7 @@ class StakeholderAnalyticsHelper {
         criticalBlocks: counts.critical,
         semiCriticalBlocks: counts.semiCritical,
         safeBlocks: counts.safe,
-        trendLabel: null, // No live per-district slope endpoint wired
+        trendLabel: null,
         priorityLabel: priority,
       );
     }).toList();
