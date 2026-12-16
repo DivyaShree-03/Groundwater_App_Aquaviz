@@ -109,30 +109,42 @@ class _MapScreenState extends ConsumerState<MapScreen> {
       final parsedBlocks = <_KeralaBlock>[];
 
       for (final item in features) {
-        final feature = item as Map<String, dynamic>;
-        final props = feature['properties'] as Map<String, dynamic>;
-        final geometry = feature['geometry'] as Map<String, dynamic>;
+        if (item is! Map<String, dynamic>) continue;
+        final props =
+            item['properties'] as Map<String, dynamic>? ?? const <String, dynamic>{};
+        final geometry = item['geometry'] as Map<String, dynamic>?;
+        if (geometry == null) continue;
 
-        final code = (props['code'] ?? '').toString();
-        final blockName = (props['block'] ?? '').toString();
+        final code = (props['block_id'] ?? props['code'] ?? '').toString();
+        final blockName =
+            (props['block_name'] ?? props['block'] ?? '').toString();
         final district = (props['district'] ?? '').toString();
         final category = (props['category'] ?? '').toString();
         final aquifer = (props['aquifer'] ?? '').toString();
-        final sy = (props['sy'] as num).toDouble();
-        final areaKm2 = (props['area_km2'] as num).toDouble();
+        final sy =
+            _tryParseDouble(props['specific_yield'] ?? props['sy']) ?? 0.0;
+        final areaKm2 =
+            _tryParseDouble(props['area_sq_km'] ?? props['area_km2']) ?? 0.0;
 
-        final geomType = geometry['type'] as String;
-        final coords = geometry['coordinates'] as List<dynamic>;
+        final geomType = geometry['type']?.toString();
+        final coords = geometry['coordinates'];
+        if (coords is! List<dynamic>) continue;
+
         final List<List<List<LatLng>>> rings;
         if (geomType == 'Polygon') {
-          rings = [_parsePolygonRings(coords)];
+          final parsedPoly = _parsePolygonRings(coords);
+          rings = parsedPoly.isEmpty ? const [] : [parsedPoly];
         } else if (geomType == 'MultiPolygon') {
           rings = coords
-              .map((poly) => _parsePolygonRings(poly as List<dynamic>))
+              .whereType<List<dynamic>>()
+              .map(_parsePolygonRings)
+              .where((poly) => poly.isNotEmpty)
               .toList();
         } else {
           continue;
         }
+
+        if (rings.isEmpty) continue;
 
         parsedBlocks.add(
           _KeralaBlock(
@@ -162,20 +174,36 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     }
   }
 
+  double? _tryParseDouble(dynamic value) {
+    if (value is num) return value.toDouble();
+    if (value is String) return double.tryParse(value.trim());
+    return null;
+  }
+
   List<List<LatLng>> _parsePolygonRings(List<dynamic> polygonCoords) {
-    return polygonCoords
-        .map((ring) => _parseRing(ring as List<dynamic>))
-        .toList();
+    final rings = <List<LatLng>>[];
+    for (final ring in polygonCoords) {
+      if (ring is! List<dynamic>) continue;
+      final parsed = _parseRing(ring);
+      if (parsed.isNotEmpty) {
+        rings.add(parsed);
+      }
+    }
+    return rings;
   }
 
   List<LatLng> _parseRing(List<dynamic> ringCoords) {
-    return ringCoords.map((point) {
-      final coords = point as List<dynamic>;
-      return LatLng(
-        (coords[1] as num).toDouble(),
-        (coords[0] as num).toDouble(),
-      );
-    }).toList();
+    final points = <LatLng>[];
+    for (final point in ringCoords) {
+      if (point is! List<dynamic> || point.length < 2) continue;
+      final lat = _tryParseDouble(point[1]);
+      final lon = _tryParseDouble(point[0]);
+      if (lat == null || lon == null || !lat.isFinite || !lon.isFinite) {
+        continue;
+      }
+      points.add(LatLng(lat, lon));
+    }
+    return points;
   }
 
   Color _divergingVolumeColor(double dvMcm, double maxAbsDv) {
