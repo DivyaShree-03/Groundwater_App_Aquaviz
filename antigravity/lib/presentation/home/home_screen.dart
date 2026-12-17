@@ -86,6 +86,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       case _HomeDestination.dashboard:
         return DashboardTab(
           onOpenLiveData: () => _selectDestination(_HomeDestination.liveData),
+          onOpenMap: () => _selectDestination(_HomeDestination.map),
         );
       case _HomeDestination.map:
         return mapShortcutTarget;
@@ -208,16 +209,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   );
                 },
               ),
-              IconButton(
-                icon: const Icon(Icons.search),
-                tooltip: 'Search',
-                onPressed: () => context.push('/stations'),
-              ),
             ],
           ),
           drawer: useSidebar ? null : const AppDrawer(),
           body: useSidebar
               ? Row(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
                     _WebSidebar(
                       selected: activeDest,
@@ -310,14 +307,22 @@ class _WebSidebar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final sidebarColor = Color.alphaBlend(
+      theme.colorScheme.primary.withValues(alpha: 0.08),
+      theme.colorScheme.surface,
+    );
 
     return Container(
       key: const Key('web_sidebar'),
       width: width,
-      color: isDark ? theme.colorScheme.surface : Colors.white,
+      decoration: BoxDecoration(
+        color: sidebarColor,
+        border: const Border(
+          top: BorderSide(color: Colors.white, width: 1),
+        ),
+      ),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [

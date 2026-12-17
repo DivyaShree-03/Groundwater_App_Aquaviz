@@ -163,15 +163,19 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
       reportingKpiSub = 'No reading available';
     }
 
+    final bool isAllStates =
+        StakeholderAnalyticsHelper.isAllStates(effectiveState);
     final DateTime? latestObs =
         StakeholderAnalyticsHelper.maxLatestTimestamp(matchingReadings);
     final String observationValue;
     final String observationSub;
     if (latestObs != null) {
       observationValue = DateFormat('dd MMM yyyy, HH:mm').format(latestObs);
-      observationSub = effectiveDistrict == null
-          ? '$effectiveState scope'
-          : '$effectiveDistrict district';
+      observationSub = isAllStates
+          ? 'All States scope'
+          : (effectiveDistrict == null
+              ? '$effectiveState scope'
+              : '$effectiveDistrict district');
     } else if (isLoading) {
       observationValue = 'Loading...';
       observationSub = 'Checking latest observation';
@@ -302,9 +306,11 @@ class _LiveDataSectionState extends ConsumerState<LiveDataSection> {
                         ? '${selectedStation.station.isEmpty ? selectedStation.id : selectedStation.station} (${StakeholderAnalyticsHelper.toTitleCase(selectedStation.district)})'
                         : effectiveBlock != null
                             ? '${effectiveDistrict ?? effectiveState} mean (${effectiveBlock.displayName}: ${effectiveBlock.normalizedCategory})'
-                            : effectiveDistrict != null
+                            : (effectiveDistrict != null
                                 ? '$effectiveDistrict district mean'
-                                : '$effectiveState state summary mean')
+                                : (isAllStates
+                                    ? 'All States summary mean'
+                                    : '$effectiveState state summary mean')))
                     : (isRefreshPending
                         ? 'Refresh pending'
                         : 'Data unavailable'),

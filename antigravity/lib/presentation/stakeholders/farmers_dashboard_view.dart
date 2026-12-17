@@ -151,7 +151,9 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
       gwlScopeHint = '$effectiveDistrict district mean (below ground level)';
     } else {
       latestGwl = summary?.average;
-      gwlScopeHint = '$effectiveState state summary mean (below ground level)';
+      gwlScopeHint = StakeholderAnalyticsHelper.isAllStates(effectiveState)
+          ? 'All States summary mean (below ground level)'
+          : '$effectiveState state summary mean (below ground level)';
     }
 
     final String levelValue;

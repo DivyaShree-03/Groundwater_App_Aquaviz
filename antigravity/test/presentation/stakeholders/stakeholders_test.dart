@@ -1,8 +1,10 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:nova/core/theme/app_theme.dart';
 import 'package:nova/data/datasources/groundwater_remote_data_source.dart';
 import 'package:nova/data/datasources/kerala_blocks_data_source.dart';
 import 'package:nova/data/models/nwdp_models.dart';
@@ -13,8 +15,11 @@ import 'package:nova/domain/entities/region_summary.dart';
 import 'package:nova/domain/entities/station.dart';
 import 'package:nova/presentation/home/home_controller.dart';
 import 'package:nova/presentation/home/home_screen.dart';
+import 'package:nova/presentation/home/tabs/dashboard_tab.dart';
 import 'package:nova/presentation/map/map_controller.dart' as app_map;
+import 'package:nova/presentation/map/map_screen.dart';
 import 'package:nova/presentation/stakeholders/citizens_dashboard_view.dart';
+import 'package:nova/presentation/stakeholders/export/groundwater_pdf_exporter.dart';
 import 'package:nova/presentation/stakeholders/farmers_dashboard_view.dart';
 import 'package:nova/presentation/stakeholders/policymakers_dashboard_view.dart';
 import 'package:nova/presentation/stakeholders/researchers_dashboard_view.dart';
@@ -100,10 +105,10 @@ class _FakeMapController extends app_map.MapController {
       ];
 }
 
-List<Override> _testOverrides() => [
+List<Override> _testOverrides({List<KeralaBlock>? blocks}) => [
       homeControllerProvider.overrideWith(_FakeHomeController.new),
       app_map.mapControllerProvider.overrideWith(_FakeMapController.new),
-      keralaBlocksProvider.overrideWith((ref) async => _sampleBlocks),
+      keralaBlocksProvider.overrideWith((ref) async => blocks ?? _sampleBlocks),
       liveStationsProvider.overrideWith(
         (ref) async => const LiveStationsResult(
           stations: [],
@@ -266,13 +271,45 @@ void main() {
     expect(find.descendant(of: sidebar, matching: find.text('AquaViz')), findsNothing);
     expect(find.text('Welcome'), findsOneWidget);
     expect(find.textContaining('Welcome,'), findsNothing);
-    expect(find.text('Kerala'), findsOneWidget);
-    expect(find.text('All States'), findsNothing);
+    // Kerala is the default selection while All States is in the State dropdown
+    final stateDropdown = find.byWidgetPredicate(
+      (w) => w is DropdownButton<String> && w.value == 'Kerala',
+    );
+    expect(stateDropdown, findsOneWidget);
     expect(find.text('Water Levels'), findsOneWidget);
-    // Logo + title centered in top AppBar
+    expect(find.text('NWDP latest reporting cycle'), findsOneWidget);
+    expect(find.text('NWDP reporting cycle'), findsNothing);
+    // Logo + title centered in top AppBar, search action removed
     expect(
       find.descendant(of: find.byType(AppBar), matching: find.byIcon(Icons.water_drop)),
       findsOneWidget,
+    );
+    expect(
+      find.descendant(of: find.byType(AppBar), matching: find.byIcon(Icons.search)),
+      findsNothing,
+    );
+
+    // Sidebar stretches from the AppBar bottom without vertical centering gap
+    final appBarRect = tester.getRect(find.byType(AppBar));
+    final sidebarRect = tester.getRect(sidebar);
+    final dashboardNavRect = tester.getRect(
+      find.descendant(of: sidebar, matching: find.text('Dashboard')),
+    );
+    expect(sidebarRect.top, closeTo(appBarRect.bottom, 0.5));
+    expect(sidebarRect.height, closeTo(850 - appBarRect.bottom, 0.5));
+    expect(dashboardNavRect.top - sidebarRect.top, lessThanOrEqualTo(24));
+
+    final sidebarContainer = tester.widget<Container>(sidebar);
+    final sidebarContext = tester.element(sidebar);
+    final expectedSidebarColor = Color.alphaBlend(
+      Theme.of(sidebarContext).colorScheme.primary.withValues(alpha: 0.08),
+      Theme.of(sidebarContext).colorScheme.surface,
+    );
+    final sidebarDecoration = sidebarContainer.decoration as BoxDecoration;
+    expect(sidebarDecoration.color, expectedSidebarColor);
+    expect(
+      sidebarDecoration.border,
+      const Border(top: BorderSide(color: Colors.white, width: 1)),
     );
 
     // Collapsing and expanding Stakeholder Views works cleanly
@@ -368,9 +405,9 @@ void main() {
   });
 
   testWidgets(
-      'ResearchersDashboardView renders Forecast Horizon 7/30 days and unavailable metrics',
+      'ResearchersDashboardView renders static evaluation metrics, hides Sen\'s Slope and RMSE',
       (tester) async {
-    tester.view.physicalSize = const Size(1000, 900);
+    tester.view.physicalSize = const Size(1280, 900);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
 
@@ -389,12 +426,19 @@ void main() {
     expect(find.text('90 Days'), findsNothing);
     expect(find.text('Groundwater Trend'), findsOneWidget);
     expect(find.text('Forecast Analysis'), findsOneWidget);
-    expect(find.text('RMSE'), findsOneWidget);
+    expect(find.text("Sen's Slope (Trend)"), findsNothing);
+    expect(find.text('RMSE'), findsNothing);
+    expect(find.text('Combined forecasting performance'), findsOneWidget);
+    expect(find.text('0.858'), findsOneWidget);
+    expect(find.text('0.1345 m'), findsOneWidget);
+    expect(find.text('Average R²'), findsOneWidget);
+    expect(find.text('Average MAE'), findsOneWidget);
     expect(find.textContaining('Provisional Recharge Estimate'), findsNothing);
 
     // Tapping 30 Days updates selection without errors
     await tester.tap(find.text('30 Days'));
     await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets(
@@ -423,7 +467,7 @@ void main() {
   });
 
   testWidgets(
-      'Clicking anywhere on Dashboard map card navigates to /map via GoRouter',
+      'Clicking Dashboard map card keeps navbar and opens Map view inside HomeScreen',
       (tester) async {
     tester.view.physicalSize = const Size(1280, 900);
     tester.view.devicePixelRatio = 1.0;
@@ -456,8 +500,323 @@ void main() {
     expect(find.byType(FlutterMap), findsOneWidget);
     await tester.ensureVisible(find.byType(FlutterMap));
     await tester.tapAt(tester.getCenter(find.byType(FlutterMap)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(find.text('Full Map Route'), findsNothing);
+    expect(find.byKey(const Key('web_sidebar')), findsOneWidget);
+    final mapScreen = tester.widget<MapScreen>(find.byType(MapScreen));
+    expect(mapScreen.showAppBar, isFalse);
+  });
+
+  testWidgets(
+      'Clicking Dashboard map card on mobile keeps bottom navbar and opens Map view',
+      (tester) async {
+    tester.view.physicalSize = const Size(400, 850);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: _testOverrides(),
+        child: const MaterialApp(home: HomeScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.byType(FlutterMap));
+    await tester.tapAt(tester.getCenter(find.byType(FlutterMap)));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    final bar =
+        tester.widget<BottomNavigationBar>(find.byType(BottomNavigationBar));
+    expect(bar.currentIndex, 1);
+    final mapScreen = tester.widget<MapScreen>(find.byType(MapScreen));
+    expect(mapScreen.showAppBar, isFalse);
+  });
+
+  testWidgets(
+      'Standalone DashboardTab without onOpenMap falls back to /map route',
+      (tester) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final router = GoRouter(
+      initialLocation: '/dashboard',
+      routes: [
+        GoRoute(
+          path: '/dashboard',
+          builder: (_, __) => const Scaffold(body: DashboardTab()),
+        ),
+        GoRoute(
+          path: '/map',
+          builder: (_, __) => const Scaffold(
+            body: Center(child: Text('Full Map Route')),
+          ),
+        ),
+      ],
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: _testOverrides(),
+        child: MaterialApp.router(routerConfig: router),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.byType(FlutterMap));
+    await tester.tapAt(tester.getCenter(find.byType(FlutterMap)));
     await tester.pumpAndSettle();
 
     expect(find.text('Full Map Route'), findsOneWidget);
+  });
+
+  for (final width in [400.0, 700.0, 1000.0, 1280.0, 1440.0, 1600.0, 1920.0]) {
+    testWidgets(
+        'Live Data tab renders without overflow at ${width.toInt()}dp wide',
+        (tester) async {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: _testOverrides(),
+          child: MaterialApp(
+            theme: width >= 1280
+                ? AppTheme.getTheme(AppThemeType.nova, false)
+                : null,
+            builder: (context, child) => MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                textScaler: TextScaler.linear(width >= 1600 ? 1.15 : 1.0),
+              ),
+              child: child!,
+            ),
+            home: const HomeScreen(),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final sidebar = find.byKey(const Key('web_sidebar'));
+      if (tester.any(sidebar)) {
+        await tester.tap(
+          find.descendant(of: sidebar, matching: find.text('Live Data')),
+        );
+      } else {
+        await tester.tap(
+          find.descendant(
+            of: find.byType(BottomNavigationBar),
+            matching: find.text('Live Data'),
+          ),
+        );
+      }
+      await tester.pumpAndSettle();
+
+      expect(find.text('Provisional Recharge Estimate (HGB)'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets(
+      'State dropdown keeps Kerala default and choosing All States shows 28 States & 8 UTs on Dashboard',
+      (tester) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: _testOverrides(),
+        child: const MaterialApp(home: HomeScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final stateDropdown = find.byWidgetPredicate(
+      (w) => w is DropdownButton<String> && w.value == 'Kerala',
+    );
+    expect(stateDropdown, findsOneWidget);
+
+    await tester.tap(stateDropdown);
+    await tester.pumpAndSettle();
+
+    expect(find.text('All States'), findsWidgets);
+    await tester.tap(find.text('All States').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('28 States & 8 UTs'), findsOneWidget);
+    expect(find.text('All India coverage'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+      'Researchers Observation Pair toggles Bar Graph and Export Sheet exposes working PDF export',
+      (tester) async {
+    tester.view.physicalSize = const Size(1440, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final sampleReading = NwdpReading(
+      id: 'KL_ST_01',
+      station: 'Aluva Station',
+      state: 'Kerala',
+      district: 'ERNAKULAM',
+      latitude: 10.1,
+      longitude: 76.3,
+      latest: NwdpObservation(
+        gwl: -4.25,
+        rawTimestamp: '2026-12-17 06:00',
+        timestamp: DateTime(2026, 12, 17, 6, 0),
+      ),
+      previous: NwdpObservation(
+        gwl: -4.60,
+        rawTimestamp: '2026-12-16 06:00',
+        timestamp: DateTime(2026, 12, 16, 6, 0),
+      ),
+    );
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ..._testOverrides(),
+          nwdpStateReadingsWithStatusProvider.overrideWith(
+            (ref, state) async => NwdpStateReadingsState(
+              stateName: state,
+              readings: [sampleReading],
+              isRefreshPending: false,
+            ),
+          ),
+        ],
+        child: MaterialApp(
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              textScaler: const TextScaler.linear(1.15),
+            ),
+            child: child!,
+          ),
+          home: const Scaffold(body: ResearchersDashboardView()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Observation Pair: Aluva Station'), findsOneWidget);
+    final barToggle =
+        find.byKey(const Key('observation_pair_bar_graph_toggle'));
+    expect(barToggle, findsOneWidget);
+    expect(find.byKey(const Key('observation_pair_bar_chart')), findsNothing);
+
+    await tester.tap(barToggle);
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const Key('observation_pair_bar_chart')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    // Open Export Report sheet and verify Export as PDF button is enabled
+    final exportBtn = find.text('Export Report (PDF / CSV)');
+    await tester.ensureVisible(exportBtn);
+    await tester.tap(exportBtn);
+    await tester.pumpAndSettle();
+
+    expect(find.text('PDF unavailable'), findsNothing);
+    final pdfBtnFinder = find.byKey(const Key('export_as_pdf_button'));
+    expect(pdfBtnFinder, findsOneWidget);
+    expect(find.text('Export as PDF'), findsOneWidget);
+
+    final pdfBytes = await buildGroundwaterReportPdfBytes(
+      state: 'Kerala',
+      district: null,
+      horizonLabel: '7 Days (Persistence)',
+      blocks: _sampleBlocks,
+      readings: [sampleReading],
+    );
+    expect(ascii.decode(pdfBytes.take(5).toList()), '%PDF-');
+  });
+
+  testWidgets(
+      'Policymakers District-wise Intervention Priority table renders CGWB Priority within card bounds',
+      (tester) async {
+    const realisticBlocks = <KeralaBlock>[
+      KeralaBlock(
+        code: 'KL001',
+        block: 'NEYYATTINKARA',
+        district: 'THIRUVANANTHAPURAM',
+        category: 'Semi Critical',
+        aquifer: 'Laterite',
+        sy: 2.0,
+        areaKm2: 140.0,
+        rings: [],
+      ),
+      KeralaBlock(
+        code: 'KL002',
+        block: 'NEDUMANGAD',
+        district: 'THIRUVANANTHAPURAM',
+        category: 'Safe',
+        aquifer: 'Gneiss',
+        sy: 1.5,
+        areaKm2: 150.0,
+        rings: [],
+      ),
+      KeralaBlock(
+        code: 'KL003',
+        block: 'VARKALA',
+        district: 'THIRUVANANTHAPURAM',
+        category: 'Safe',
+        aquifer: 'Laterite',
+        sy: 2.0,
+        areaKm2: 120.0,
+        rings: [],
+      ),
+      KeralaBlock(
+        code: 'KL004',
+        block: 'CHITTUR',
+        district: 'PALAKKAD',
+        category: 'Critical',
+        aquifer: 'Charnockite',
+        sy: 3.0,
+        areaKm2: 200.0,
+        rings: [],
+      ),
+    ];
+
+    for (final width in [1440.0, 1280.0]) {
+      tester.view.physicalSize = Size(width, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: _testOverrides(blocks: realisticBlocks),
+          child: const MaterialApp(home: HomeScreen()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final sidebar = find.byKey(const Key('web_sidebar'));
+      await tester.tap(
+        find.descendant(of: sidebar, matching: find.text('Policymakers')),
+      );
+      await tester.pumpAndSettle();
+
+      final tableFinder = find.byType(DataTable);
+      expect(tableFinder, findsOneWidget);
+      expect(find.text('CGWB Priority'), findsOneWidget);
+      expect(find.text('High'), findsWidgets);
+      expect(find.text('Moderate'), findsWidgets);
+
+      final tableRect = tester.getRect(tableFinder);
+      final scrollRect = tester.getRect(
+        find.ancestor(
+          of: tableFinder,
+          matching: find.byType(SingleChildScrollView),
+        ).first,
+      );
+      expect(tableRect.width, lessThanOrEqualTo(scrollRect.width + 0.5));
+      expect(tester.takeException(), isNull);
+    }
   });
 }

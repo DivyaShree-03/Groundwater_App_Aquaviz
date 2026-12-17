@@ -79,6 +79,11 @@ class _AnalyticsTabState extends ConsumerState<AnalyticsTab> {
     final apiStates =
         StakeholderAnalyticsHelper.statesFromNwdp(statesAsync.valueOrNull);
     final states = <String>{...apiStates, 'Tamil Nadu'}.toList()..sort();
+    if (states.remove('Kerala')) {
+      states.insert(0, 'Kerala');
+    }
+    states.removeWhere(StakeholderAnalyticsHelper.isAllStates);
+    states.insert(0, StakeholderAnalyticsHelper.allStatesOption);
     final effectiveState =
         states.contains(_selectedState) ? _selectedState : states.first;
     final isKerala = effectiveState.toLowerCase() == 'kerala';

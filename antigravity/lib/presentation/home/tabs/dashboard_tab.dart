@@ -24,9 +24,11 @@ class DashboardTab extends ConsumerStatefulWidget {
   const DashboardTab({
     super.key,
     this.onOpenLiveData,
+    this.onOpenMap,
   });
 
   final VoidCallback? onOpenLiveData;
+  final VoidCallback? onOpenMap;
 
   @override
   ConsumerState<DashboardTab> createState() => _DashboardTabState();
@@ -497,7 +499,10 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
 
     final String coverageValue;
     final String coverageSub;
-    if (selectedStation != null) {
+    if (StakeholderAnalyticsHelper.isAllStates(effectiveState)) {
+      coverageValue = '28 States & 8 UTs';
+      coverageSub = 'All India coverage';
+    } else if (selectedStation != null) {
       coverageValue = selectedStation.station.isEmpty
           ? selectedStation.id
           : selectedStation.station;
@@ -527,7 +532,7 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
                 ? 'Loading / refresh pending'
                 : (selectedStation != null
                     ? 'Selected station telemetry'
-                    : 'NWDP reporting cycle')),
+                    : 'NWDP latest reporting cycle')),
         icon: Icons.sensors,
         accentColor: Theme.of(context).colorScheme.primary,
       ),
@@ -829,13 +834,13 @@ class _DashboardTabState extends ConsumerState<DashboardTab> {
                 ),
 
                 // Full-card clickable overlay on top so tapping anywhere on
-                // map tiles, markers, legend, controls or CTA opens /map.
+                // map tiles, markers, legend, controls or CTA opens the map.
                 Positioned.fill(
                   child: Material(
                     color: Colors.transparent,
                     child: InkWell(
                       key: const Key('dashboard_map_tap_overlay'),
-                      onTap: () => context.push('/map'),
+                      onTap: widget.onOpenMap ?? () => context.push('/map'),
                     ),
                   ),
                 ),

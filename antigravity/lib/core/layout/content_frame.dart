@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import 'breakpoints.dart';
 
@@ -76,9 +77,53 @@ class ReadableText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ConstrainedBox(
-      constraints: BoxConstraints(maxWidth: maxWidth),
+    return _ReadableConstrainedBox(
+      maxWidth: maxWidth,
       child: child,
+    );
+  }
+}
+
+class _ReadableConstrainedBox extends SingleChildRenderObjectWidget {
+  const _ReadableConstrainedBox({
+    required this.maxWidth,
+    required super.child,
+  });
+
+  final double maxWidth;
+
+  @override
+  RenderObject createRenderObject(BuildContext context) {
+    return _RenderReadableConstrainedBox(
+      additionalConstraints: BoxConstraints(maxWidth: maxWidth),
+    );
+  }
+
+  @override
+  void updateRenderObject(
+    BuildContext context,
+    covariant _RenderReadableConstrainedBox renderObject,
+  ) {
+    renderObject.additionalConstraints = BoxConstraints(maxWidth: maxWidth);
+  }
+}
+
+/// Ensures intrinsic height queries clamp the width to [additionalConstraints],
+/// preventing `IntrinsicHeight` ancestors from sizing wrapped text too short.
+class _RenderReadableConstrainedBox extends RenderConstrainedBox {
+  _RenderReadableConstrainedBox({required super.additionalConstraints});
+
+  @override
+  double computeMinIntrinsicHeight(double width) {
+    return super.computeMinIntrinsicHeight(
+      additionalConstraints.constrainWidth(width),
+    );
+  }
+
+  @override
+  double computeMaxIntrinsicHeight(double width) {
+    return super.computeMaxIntrinsicHeight(
+      additionalConstraints.constrainWidth(width),
     );
   }
 }

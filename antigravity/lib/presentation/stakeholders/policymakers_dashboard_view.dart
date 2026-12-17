@@ -345,7 +345,7 @@ class _PolicymakersDashboardViewState
             ),
             const SizedBox(height: AppTheme.spacingM),
 
-            // Distribution + Suggested Interventions alongside District Priority Table
+            // Distribution + Suggested Interventions alongside stretched District Priority Table
             BreakpointBuilder(
               builder: (context, sizeClass) {
                 final distCard =
@@ -371,22 +371,43 @@ class _PolicymakersDashboardViewState
                   );
                 }
 
-                return Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Expanded(
-                      flex: 2,
-                      child: Column(
+                return LayoutBuilder(
+                  builder: (context, constraints) {
+                    if (constraints.maxWidth < 1300) {
+                      return Column(
                         children: [
-                          distCard,
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(child: distCard),
+                              const SizedBox(width: AppTheme.spacingM),
+                              Expanded(child: interventionsCard),
+                            ],
+                          ),
                           const SizedBox(height: AppTheme.spacingM),
-                          interventionsCard,
+                          tableCard,
                         ],
-                      ),
-                    ),
-                    const SizedBox(width: AppTheme.spacingM),
-                    Expanded(flex: 3, child: tableCard),
-                  ],
+                      );
+                    }
+
+                    return Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Expanded(
+                          flex: 3,
+                          child: Column(
+                            children: [
+                              distCard,
+                              const SizedBox(height: AppTheme.spacingM),
+                              interventionsCard,
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: AppTheme.spacingM),
+                        Expanded(flex: 7, child: tableCard),
+                      ],
+                    );
+                  },
                 );
               },
             ),
@@ -508,19 +529,33 @@ class _PolicymakersDashboardViewState
                   'District assessment & storage breakdown is currently loaded for Kerala.',
             )
           else
-            SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: DataTable(
-                columnSpacing: 18,
-                headingRowHeight: 40,
-                dataRowMinHeight: 38,
-                dataRowMaxHeight: 46,
-                columns: const [
+            LayoutBuilder(
+              builder: (context, tableConstraints) {
+                return SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: ConstrainedBox(
+                    constraints:
+                        BoxConstraints(minWidth: tableConstraints.maxWidth),
+                    child: DataTable(
+                      horizontalMargin: 6,
+                      columnSpacing: 8,
+                      headingRowHeight: 42,
+                      dataRowMinHeight: 38,
+                      dataRowMaxHeight: 46,
+                      headingTextStyle: theme.textTheme.labelMedium?.copyWith(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: theme.colorScheme.onSurface,
+                      ),
+                      dataTextStyle: theme.textTheme.bodyMedium?.copyWith(
+                        fontSize: 12.5,
+                      ),
+                      columns: const [
                   DataColumn(label: Text('District')),
                   DataColumn(label: Text('Blocks needing\nattention')),
-                  DataColumn(label: Text('Storage Change')),
+                  DataColumn(label: Text('Storage\nChange')),
                   DataColumn(label: Text('Stations')),
-                  DataColumn(label: Text('Latest Obs.')),
+                  DataColumn(label: Text('Latest\nObs.')),
                   DataColumn(label: Text('Trend')),
                   DataColumn(label: Text('CGWB Priority')),
                 ],
@@ -591,7 +626,10 @@ class _PolicymakersDashboardViewState
                     ],
                   );
                 }).toList(),
-              ),
+                    ),
+                  ),
+                );
+              },
             ),
         ],
       ),

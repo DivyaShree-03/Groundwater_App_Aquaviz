@@ -37,6 +37,13 @@ final researcherTrendsProvider = FutureProvider.family<TrendEndpointsResult,
 
 /// Shared aggregation helpers so all stakeholder views use consistent NWDP logic.
 class StakeholderAnalyticsHelper {
+  static const String allStatesOption = 'All States';
+
+  static bool isAllStates(String? state) {
+    return state != null &&
+        state.trim().toLowerCase() == allStatesOption.toLowerCase();
+  }
+
   static String toTitleCase(String input) {
     return input
         .trim()
@@ -57,7 +64,8 @@ class StakeholderAnalyticsHelper {
     return lower;
   }
 
-  /// Derives distinct sorted states from `/api/v1/nwdp/states` (plus Kerala fallback).
+  /// Derives distinct sorted states from `/api/v1/nwdp/states` (plus Kerala fallback)
+  /// with `'All States'` included as an option alongside individual states.
   static List<String> statesFromNwdp(NwdpStatesResponse? statesResponse) {
     final states = <String>{};
     if (statesResponse != null) {
@@ -72,6 +80,8 @@ class StakeholderAnalyticsHelper {
     if (list.remove('Kerala')) {
       list.insert(0, 'Kerala');
     }
+    list.removeWhere(isAllStates);
+    list.insert(0, allStatesOption);
     return list;
   }
 
