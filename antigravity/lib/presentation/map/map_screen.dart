@@ -75,6 +75,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
   String? _selectedDistrict;
   String? _selectedBlockCode;
   String? _selectedStationId;
+  bool _filtersExpanded = false;
 
   // Block Volume State
   final LayerHitNotifier<_KeralaBlock> _blockHitNotifier = ValueNotifier(null);
@@ -478,34 +479,31 @@ class _MapScreenState extends ConsumerState<MapScreen> {
                     ),
                   ),
 
-                  // Mode Toggle + State Filter Dropdown (capped at 560 wide, centred from medium up)
+                  // Mode Toggle + Compact Collapsible Filter Control
                   Positioned(
                     top: topControlOffset,
                     left: 16,
                     right: showSidePanel ? 416 : 16,
                     child: Align(
-                      alignment: sizeClass.isMediumOrLarger
-                          ? Alignment.topCenter
-                          : Alignment.topLeft,
+                      alignment: Alignment.topCenter,
                       child: ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 560),
                         child: Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
                             _buildModeToggle(),
-                            if (_mode == _MapMode.stations) ...[
-                              const SizedBox(height: 8),
-                              ClipRect(
-                                child: _buildStationsFilterPanel(
-                                  availableStates: availableStates,
-                                  availableDistricts: availableDistricts,
-                                  effectiveDistrict: effectiveDistrict,
-                                  districtStations: districtStations,
-                                  selectedStationMeta: selectedStationMeta,
-                                  allStationsForBounds: districtFiltered,
-                                ),
-                              ),
-                            ],
+                            const SizedBox(height: 8),
+                            _buildCollapsibleFilters(
+                              context,
+                              sizeClass: sizeClass,
+                              availableStates: availableStates,
+                              availableDistricts: availableDistricts,
+                              effectiveDistrict: effectiveDistrict,
+                              districtStations: districtStations,
+                              selectedStationMeta: selectedStationMeta,
+                              allStationsForBounds: districtFiltered,
+                              storageByCode: storageByCode,
+                            ),
                             if (_mode == _MapMode.blockVolume &&
                                 (_blocksLoading ||
                                     (storageAsync?.isLoading ?? false)))
@@ -698,6 +696,7 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               HapticUtils.selectionClick();
               setState(() {
                 _mode = nextMode;
+                _filtersExpanded = false;
                 if (nextMode == _MapMode.stations) {
                   _selectedBlock = null;
                 }
@@ -779,183 +778,845 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     );
   }
 
-  Widget _buildStationsFilterPanel({
+  int _activeFilterCount({
+    required String? effectiveDistrict,
+    required List<_KeralaBlock> keralaDistrictBlocks,
+    required NwdpStation? selectedStationMeta,
+  }) {
+    int count = 0;
+    if (_mode == _MapMode.stations && _selectedState != null) count++;
+    if (effectiveDistrict != null) count++;
+    final hasBlock = _selectedBlockCode != null &&
+        keralaDistrictBlocks.any((b) => b.code == _selectedBlockCode);
+    if (hasBlock) count++;
+    if (_mode == _MapMode.stations && selectedStationMeta != null) count++;
+    return count;
+  }
+
+  List<String> _blockVolumeDistricts() {
+    final map = <String, String>{};
+    for (final b in _blocks) {
+      final key = StakeholderAnalyticsHelper.canonicalDistrictKey(b.district);
+      if (key.isEmpty) continue;
+      map.putIfAbsent(key, () => _toTitleCase(b.district));
+    }
+    final list = map.values.toList()..sort();
+    return list;
+  }
+
+  String _collapsedFilterSummary({
+    required WindowSizeClass sizeClass,
+    required String? effectiveDistrict,
+    required List<_KeralaBlock> keralaDistrictBlocks,
+    required NwdpStation? selectedStationMeta,
+  }) {
+    final count = _activeFilterCount(
+      effectiveDistrict: effectiveDistrict,
+      keralaDistrictBlocks: keralaDistrictBlocks,
+      selectedStationMeta: selectedStationMeta,
+    );
+    if (sizeClass.isCompact) {
+      return count > 0 ? 'Filters ($count)' : 'Filters';
+    }
+
+    final parts = <String>[];
+    if (_mode == _MapMode.stations && _selectedState != null) {
+      parts.add(_selectedState!);
+    }
+    if (effectiveDistrict != null) {
+      parts.add(_toTitleCase(effectiveDistrict));
+    }
+    final matchingBlock = _selectedBlockCode != null
+        ? keralaDistrictBlocks
+            .where((b) => b.code == _selectedBlockCode)
+            .firstOrNull
+        : null;
+    if (_mode == _MapMode.stations && selectedStationMeta != null) {
+      parts.add(
+        selectedStationMeta.station.isEmpty
+            ? selectedStationMeta.id
+            : selectedStationMeta.station,
+      );
+    } else if (matchingBlock != null) {
+      parts.add(_toTitleCase(matchingBlock.block));
+    }
+
+    if (parts.isEmpty) return 'Filters';
+    return parts.join(' · ');
+  }
+
+  void _clearAllFilters() {
+    setState(() {
+      _selectedState = null;
+      _selectedDistrict = null;
+      _selectedBlockCode = null;
+      _selectedStationId = null;
+      if (_mode == _MapMode.blockVolume) {
+        _selectedBlock = null;
+      }
+    });
+    if (_mapReady) {
+      if (_mode == _MapMode.blockVolume) {
+        _fitKeralaBounds();
+      } else {
+        _mapController.move(_indiaCenter, _indiaZoom);
+      }
+    }
+  }
+
+  void _handleStateChanged(String? val) {
+    setState(() {
+      _selectedState = val;
+      _selectedDistrict = null;
+      _selectedBlockCode = null;
+      _selectedStationId = null;
+    });
+    if (!_mapReady) return;
+    if (val == null) {
+      _mapController.move(_indiaCenter, _indiaZoom);
+    } else {
+      final stations = ref.read(mapControllerProvider).valueOrNull ?? [];
+      _fitBounds(
+        stations
+            .where(
+              (s) => s.state.trim().toLowerCase() == val.trim().toLowerCase(),
+            )
+            .toList(),
+      );
+    }
+  }
+
+  void _handleDistrictChanged({
+    required String? nextDistrict,
+    required List<Station> allStationsForBounds,
+  }) {
+    setState(() {
+      _selectedDistrict = nextDistrict;
+      _selectedBlockCode = null;
+      _selectedStationId = null;
+    });
+    if (!_mapReady) return;
+    if (_mode == _MapMode.blockVolume) {
+      if (nextDistrict == null) {
+        _fitKeralaBounds();
+      } else {
+        final targetKey =
+            StakeholderAnalyticsHelper.canonicalDistrictKey(nextDistrict);
+        final blocks = _blocks
+            .where(
+              (b) =>
+                  StakeholderAnalyticsHelper.canonicalDistrictKey(b.district) ==
+                  targetKey,
+            )
+            .toList();
+        _fitBlockBounds(blocks);
+      }
+      return;
+    }
+    if (nextDistrict != null) {
+      final distStations = allStationsForBounds
+          .where(
+            (s) =>
+                StakeholderAnalyticsHelper.canonicalDistrictKey(s.district) ==
+                StakeholderAnalyticsHelper.canonicalDistrictKey(nextDistrict),
+          )
+          .toList();
+      _fitBounds(distStations);
+    }
+  }
+
+  void _handleBlockChanged({
+    required String? nextCode,
+    required Map<String, NwdpStorageBlock> storageByCode,
+    required WindowSizeClass sizeClass,
+  }) {
+    setState(() {
+      _selectedBlockCode = nextCode;
+    });
+    if (_mode == _MapMode.blockVolume && nextCode != null) {
+      final block = _blocks.where((b) => b.code == nextCode).firstOrNull;
+      if (block != null) {
+        _fitBlockBounds([block]);
+        _onBlockTapped(
+          block,
+          storageByCode[block.code.trim().toUpperCase()],
+          sizeClass,
+        );
+      }
+    }
+  }
+
+  void _handleStationChanged({
+    required String? nextId,
+    required List<NwdpStation> districtStations,
+    required List<Station> allStationsForBounds,
+  }) {
+    setState(() {
+      _selectedStationId = nextId;
+    });
+    if (nextId != null) {
+      final st = districtStations.where((s) => s.id == nextId).firstOrNull;
+      if (st?.latitude != null && st?.longitude != null && _mapReady) {
+        _mapController.move(LatLng(st!.latitude!, st.longitude!), 12.5);
+      }
+    } else if (allStationsForBounds.isNotEmpty) {
+      _fitBounds(allStationsForBounds);
+    }
+  }
+
+  void _fitBlockBounds(List<_KeralaBlock> blocks) {
+    if (!_mapReady || blocks.isEmpty) return;
+    double? minLat;
+    double? maxLat;
+    double? minLng;
+    double? maxLng;
+    for (final block in blocks) {
+      for (final poly in block.rings) {
+        for (final ring in poly) {
+          for (final pt in ring) {
+            minLat = minLat == null
+                ? pt.latitude
+                : math.min(minLat, pt.latitude);
+            maxLat = maxLat == null
+                ? pt.latitude
+                : math.max(maxLat, pt.latitude);
+            minLng = minLng == null
+                ? pt.longitude
+                : math.min(minLng, pt.longitude);
+            maxLng = maxLng == null
+                ? pt.longitude
+                : math.max(maxLng, pt.longitude);
+          }
+        }
+      }
+    }
+    if (minLat == null || maxLat == null || minLng == null || maxLng == null) {
+      return;
+    }
+    _mapController.fitCamera(
+      CameraFit.bounds(
+        bounds: LatLngBounds(
+          LatLng(minLat - 0.05, minLng - 0.05),
+          LatLng(maxLat + 0.05, maxLng + 0.05),
+        ),
+        padding: const EdgeInsets.all(48),
+        maxZoom: 12,
+      ),
+    );
+  }
+
+  Widget _buildCollapsibleFilters(
+    BuildContext context, {
+    required WindowSizeClass sizeClass,
     required List<String> availableStates,
     required List<String> availableDistricts,
     required String? effectiveDistrict,
     required List<NwdpStation> districtStations,
     required NwdpStation? selectedStationMeta,
     required List<Station> allStationsForBounds,
+    required Map<String, NwdpStorageBlock> storageByCode,
   }) {
-    final textTheme = Theme.of(context).textTheme;
-    final isKerala = _selectedState?.toLowerCase() == 'kerala';
-    final keralaDistrictBlocks = isKerala
-        ? _blocks
-            .where((b) =>
-                effectiveDistrict == null ||
-                StakeholderAnalyticsHelper.canonicalDistrictKey(b.district) ==
+    final isKeralaMode =
+        _mode == _MapMode.blockVolume || _selectedState?.toLowerCase() == 'kerala';
+    final effectiveModeDistricts = _mode == _MapMode.blockVolume
+        ? _blockVolumeDistricts()
+        : availableDistricts;
+    final modeEffectiveDistrict = _mode == _MapMode.blockVolume
+        ? (_selectedDistrict != null &&
+                effectiveModeDistricts.any(
+                  (d) =>
+                      StakeholderAnalyticsHelper.canonicalDistrictKey(d) ==
+                      StakeholderAnalyticsHelper.canonicalDistrictKey(
+                          _selectedDistrict!),
+                )
+            ? effectiveModeDistricts.firstWhere(
+                (d) =>
+                    StakeholderAnalyticsHelper.canonicalDistrictKey(d) ==
                     StakeholderAnalyticsHelper.canonicalDistrictKey(
-                        effectiveDistrict))
+                        _selectedDistrict!),
+              )
+            : null)
+        : effectiveDistrict;
+
+    final keralaDistrictBlocks = isKeralaMode
+        ? _blocks
+            .where(
+              (b) =>
+                  modeEffectiveDistrict == null ||
+                  StakeholderAnalyticsHelper.canonicalDistrictKey(b.district) ==
+                      StakeholderAnalyticsHelper.canonicalDistrictKey(
+                          modeEffectiveDistrict),
+            )
             .toList()
         : const <_KeralaBlock>[];
 
-    return Card(
-      color: Colors.white.withValues(alpha: 0.95),
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      elevation: 4,
-      margin: EdgeInsets.zero,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            DropdownButtonHideUnderline(
-              child: DropdownButton<String>(
-                isExpanded: true,
-                hint: Text(
-                  'Filter by State (optional)',
-                  style: textTheme.titleSmall
-                      ?.copyWith(fontWeight: FontWeight.w600),
+    final summary = _collapsedFilterSummary(
+      sizeClass: sizeClass,
+      effectiveDistrict: modeEffectiveDistrict,
+      keralaDistrictBlocks: keralaDistrictBlocks,
+      selectedStationMeta: selectedStationMeta,
+    );
+
+    if (sizeClass.isCompact || !_filtersExpanded) {
+      return _buildCollapsedFilterPill(
+        context,
+        summary: summary,
+        sizeClass: sizeClass,
+        onTap: () {
+          if (sizeClass.isCompact) {
+            _openMobileFilterSheet(context, sizeClass: sizeClass);
+          } else {
+            setState(() {
+              _filtersExpanded = true;
+            });
+          }
+        },
+      );
+    }
+
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 220),
+      curve: Curves.easeOutCubic,
+      alignment: Alignment.topCenter,
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 180),
+        child: _buildExpandedFilterPanel(
+          context,
+          key: const ValueKey('expanded_map_filters'),
+          sizeClass: sizeClass,
+          availableStates: availableStates,
+          availableDistricts: effectiveModeDistricts,
+          effectiveDistrict: modeEffectiveDistrict,
+          keralaDistrictBlocks: keralaDistrictBlocks,
+          districtStations: districtStations,
+          selectedStationMeta: selectedStationMeta,
+          allStationsForBounds: allStationsForBounds,
+          storageByCode: storageByCode,
+          onDone: () => setState(() => _filtersExpanded = false),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildCollapsedFilterPill(
+    BuildContext context, {
+    required String summary,
+    required WindowSizeClass sizeClass,
+    required VoidCallback onTap,
+  }) {
+    final theme = Theme.of(context);
+    return ConstrainedBox(
+      constraints: const BoxConstraints(
+        minHeight: 44,
+        maxHeight: 48,
+        maxWidth: 380,
+      ),
+      child: Material(
+        color: Colors.white.withValues(alpha: 0.96),
+        elevation: 2,
+        shadowColor: Colors.black26,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(color: Colors.grey.shade300),
+        ),
+        child: InkWell(
+          key: const Key('map_filters_collapsed_pill'),
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.filter_list,
+                  size: 18,
+                  color: theme.colorScheme.primary,
                 ),
-                value: _selectedState,
-                icon: const Icon(Icons.arrow_drop_down_circle,
-                    color: Colors.blue),
-                items: [
-                  const DropdownMenuItem(
-                      value: null, child: Text('All of India (all stations)')),
-                  ...availableStates.map((state) => DropdownMenuItem(
-                        value: state,
-                        child: Text(state),
-                      )),
-                ],
-                onChanged: (val) {
-                  setState(() {
-                    _selectedState = val;
-                    _selectedDistrict = null;
-                    _selectedBlockCode = null;
-                    _selectedStationId = null;
-                  });
-                  if (val == null) {
-                    _mapController.move(_indiaCenter, _indiaZoom);
-                  } else {
-                    final stations =
-                        ref.read(mapControllerProvider).valueOrNull ?? [];
-                    _fitBounds(stations
-                        .where((s) =>
-                            s.state.trim().toLowerCase() ==
-                            val.trim().toLowerCase())
-                        .toList());
-                  }
-                },
-              ),
-            ),
-            if (_selectedState != null) ...[
-              const Divider(height: 8),
-              DropdownButtonHideUnderline(
-                child: DropdownButton<String>(
-                  isExpanded: true,
-                  value: effectiveDistrict ?? '',
-                  items: [
-                    const DropdownMenuItem(
-                        value: '', child: Text('All Districts')),
-                    ...availableDistricts.map((d) => DropdownMenuItem(
-                          value: d,
-                          child: Text(d, overflow: TextOverflow.ellipsis),
-                        )),
-                  ],
-                  onChanged: (val) {
-                    final nextDistrict =
-                        (val == null || val.isEmpty) ? null : val;
-                    setState(() {
-                      _selectedDistrict = nextDistrict;
-                      _selectedBlockCode = null;
-                      _selectedStationId = null;
-                    });
-                    if (nextDistrict != null) {
-                      final distStations = allStationsForBounds
-                          .where((s) =>
-                              StakeholderAnalyticsHelper.canonicalDistrictKey(
-                                  s.district) ==
-                              StakeholderAnalyticsHelper.canonicalDistrictKey(
-                                  nextDistrict))
-                          .toList();
-                      _fitBounds(distStations);
-                    }
-                  },
-                ),
-              ),
-              if (isKerala) ...[
-                const Divider(height: 8),
-                DropdownButtonHideUnderline(
-                  child: DropdownButton<String>(
-                    isExpanded: true,
-                    value: _selectedBlockCode != null &&
-                            keralaDistrictBlocks
-                                .any((b) => b.code == _selectedBlockCode)
-                        ? _selectedBlockCode!
-                        : '',
-                    items: [
-                      const DropdownMenuItem(
-                          value: '', child: Text('All Blocks')),
-                      ...keralaDistrictBlocks.map((b) => DropdownMenuItem(
-                            value: b.code,
-                            child: Text(_toTitleCase(b.block),
-                                overflow: TextOverflow.ellipsis),
-                          )),
-                    ],
-                    onChanged: (val) {
-                      setState(() {
-                        _selectedBlockCode =
-                            (val == null || val.isEmpty) ? null : val;
-                      });
-                    },
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    summary,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.labelLarge?.copyWith(
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black87,
+                    ),
                   ),
                 ),
+                const SizedBox(width: 6),
+                const Icon(
+                  Icons.keyboard_arrow_down,
+                  size: 20,
+                  color: Colors.black54,
+                ),
               ],
-              const Divider(height: 8),
-              DropdownButtonHideUnderline(
-                child: DropdownButton<String>(
-                  isExpanded: true,
-                  value: selectedStationMeta?.id ?? '',
-                  items: [
-                    const DropdownMenuItem(
-                        value: '', child: Text('Station (Optional): All')),
-                    ...districtStations.map((s) => DropdownMenuItem(
-                          value: s.id,
-                          child: Text(
-                            s.station.isEmpty ? s.id : s.station,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        )),
-                  ],
-                  onChanged: (val) {
-                    final nextId = (val == null || val.isEmpty) ? null : val;
-                    setState(() {
-                      _selectedStationId = nextId;
-                    });
-                    if (nextId != null) {
-                      final st = districtStations.firstWhere(
-                        (s) => s.id == nextId,
-                      );
-                      if (st.latitude != null &&
-                          st.longitude != null &&
-                          _mapReady) {
-                        _mapController.move(
-                          LatLng(st.latitude!, st.longitude!),
-                          12.5,
-                        );
-                      }
-                    } else if (allStationsForBounds.isNotEmpty) {
-                      _fitBounds(allStationsForBounds);
-                    }
-                  },
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildExpandedFilterPanel(
+    BuildContext context, {
+    Key? key,
+    required WindowSizeClass sizeClass,
+    required List<String> availableStates,
+    required List<String> availableDistricts,
+    required String? effectiveDistrict,
+    required List<_KeralaBlock> keralaDistrictBlocks,
+    required List<NwdpStation> districtStations,
+    required NwdpStation? selectedStationMeta,
+    required List<Station> allStationsForBounds,
+    required Map<String, NwdpStorageBlock> storageByCode,
+    required VoidCallback onDone,
+    VoidCallback? onClearOverride,
+    void Function(String?)? onStateOverride,
+    void Function(String?)? onDistrictOverride,
+    void Function(String?)? onBlockOverride,
+    void Function(String?)? onStationOverride,
+    bool isBottomSheet = false,
+  }) {
+    final theme = Theme.of(context);
+    final isKerala = _selectedState?.toLowerCase() == 'kerala';
+    final showDistrict =
+        _mode == _MapMode.blockVolume || _selectedState != null;
+    final showBlock = _mode == _MapMode.blockVolume ||
+        (_selectedState != null && isKerala);
+    final showStation = _mode == _MapMode.stations && _selectedState != null;
+
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Row(
+          children: [
+            Icon(
+              Icons.filter_list,
+              size: 18,
+              color: theme.colorScheme.primary,
+            ),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                'Filters',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black87,
+                ),
+              ),
+            ),
+            IconButton(
+              key: const Key('map_filters_collapse_arrow'),
+              icon: const Icon(Icons.keyboard_arrow_up),
+              tooltip: 'Collapse filters',
+              visualDensity: VisualDensity.compact,
+              onPressed: onDone,
+            ),
+          ],
+        ),
+        const Divider(height: 12),
+        if (_mode == _MapMode.stations) ...[
+          _buildLabeledDropdown<String?>(
+            context,
+            label: 'State',
+            value: _selectedState,
+            items: [
+              const DropdownMenuItem<String?>(
+                value: null,
+                child: Text('All States', overflow: TextOverflow.ellipsis),
+              ),
+              ...availableStates.map(
+                (state) => DropdownMenuItem<String?>(
+                  value: state,
+                  child: Text(state, overflow: TextOverflow.ellipsis),
                 ),
               ),
             ],
+            onChanged: onStateOverride ?? _handleStateChanged,
+          ),
+          if (showDistrict) const SizedBox(height: 12),
+        ],
+        if (showDistrict) ...[
+          _buildLabeledDropdown<String>(
+            context,
+            label: 'District',
+            value: effectiveDistrict ?? '',
+            items: [
+              const DropdownMenuItem<String>(
+                value: '',
+                child: Text('All Districts', overflow: TextOverflow.ellipsis),
+              ),
+              ...availableDistricts.map(
+                (d) => DropdownMenuItem<String>(
+                  value: d,
+                  child: Text(d, overflow: TextOverflow.ellipsis),
+                ),
+              ),
+            ],
+            onChanged: (val) {
+              final nextDistrict = (val == null || val.isEmpty) ? null : val;
+              if (onDistrictOverride != null) {
+                onDistrictOverride(nextDistrict);
+              } else {
+                _handleDistrictChanged(
+                  nextDistrict: nextDistrict,
+                  allStationsForBounds: allStationsForBounds,
+                );
+              }
+            },
+          ),
+        ],
+        if (showBlock) ...[
+          const SizedBox(height: 12),
+          _buildLabeledDropdown<String>(
+            context,
+            label: 'Block',
+            value: _selectedBlockCode != null &&
+                    keralaDistrictBlocks.any((b) => b.code == _selectedBlockCode)
+                ? _selectedBlockCode!
+                : '',
+            items: [
+              const DropdownMenuItem<String>(
+                value: '',
+                child: Text('All Blocks', overflow: TextOverflow.ellipsis),
+              ),
+              ...keralaDistrictBlocks.map(
+                (b) => DropdownMenuItem<String>(
+                  value: b.code,
+                  child: Text(
+                    _toTitleCase(b.block),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+            ],
+            onChanged: (val) {
+              final nextCode = (val == null || val.isEmpty) ? null : val;
+              if (onBlockOverride != null) {
+                onBlockOverride(nextCode);
+              } else {
+                _handleBlockChanged(
+                  nextCode: nextCode,
+                  storageByCode: storageByCode,
+                  sizeClass: sizeClass,
+                );
+              }
+            },
+          ),
+        ],
+        if (showStation) ...[
+          const SizedBox(height: 12),
+          _buildLabeledDropdown<String>(
+            context,
+            label: 'Station',
+            value: selectedStationMeta?.id ?? '',
+            items: [
+              const DropdownMenuItem<String>(
+                value: '',
+                child: Text('All Stations', overflow: TextOverflow.ellipsis),
+              ),
+              ...districtStations.map(
+                (s) => DropdownMenuItem<String>(
+                  value: s.id,
+                  child: Text(
+                    s.station.isEmpty ? s.id : s.station,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              ),
+            ],
+            onChanged: (val) {
+              final nextId = (val == null || val.isEmpty) ? null : val;
+              if (onStationOverride != null) {
+                onStationOverride(nextId);
+              } else {
+                _handleStationChanged(
+                  nextId: nextId,
+                  districtStations: districtStations,
+                  allStationsForBounds: allStationsForBounds,
+                );
+              }
+            },
+          ),
+        ],
+        const SizedBox(height: 14),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            TextButton(
+              onPressed: onClearOverride ?? _clearAllFilters,
+              child: const Text('Clear filters'),
+            ),
+            FilledButton(
+              onPressed: onDone,
+              child: const Text('Done'),
+            ),
           ],
         ),
+      ],
+    );
+
+    if (isBottomSheet) {
+      return content;
+    }
+
+    return ConstrainedBox(
+      key: key,
+      constraints: const BoxConstraints(
+        maxWidth: 380,
+        maxHeight: 440,
       ),
-    ).animate().slideY(begin: -1, end: 0, duration: 400.ms, curve: Curves.easeOut);
+      child: Material(
+        color: Colors.white.withValues(alpha: 0.97),
+        elevation: 4,
+        shadowColor: Colors.black26,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(12),
+          side: BorderSide(color: Colors.grey.shade300),
+        ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.fromLTRB(16, 10, 12, 12),
+          child: content,
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLabeledDropdown<T>(
+    BuildContext context, {
+    required String label,
+    required T value,
+    required List<DropdownMenuItem<T>> items,
+    required ValueChanged<T?> onChanged,
+  }) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          label,
+          style: theme.textTheme.labelMedium?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: Colors.black87,
+          ),
+        ),
+        const SizedBox(height: 4),
+        Container(
+          height: 42,
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          decoration: BoxDecoration(
+            color: Colors.grey.shade50,
+            borderRadius: BorderRadius.circular(10),
+            border: Border.all(color: Colors.grey.shade300),
+          ),
+          child: DropdownButtonHideUnderline(
+            child: DropdownButton<T>(
+              isExpanded: true,
+              value: value,
+              icon: const Icon(Icons.keyboard_arrow_down, size: 20),
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: Colors.black87,
+              ),
+              items: items,
+              onChanged: onChanged,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  void _openMobileFilterSheet(
+    BuildContext context, {
+    required WindowSizeClass sizeClass,
+  }) {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: Colors.white,
+      isScrollControlled: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (sheetContext) {
+        return StatefulBuilder(
+          builder: (sheetContext, setSheetState) {
+            return Consumer(
+              builder: (sheetContext, sheetRef, _) {
+                final stationsAsync = sheetRef.watch(mapControllerProvider);
+                final nwdpStatesAsync = sheetRef.watch(nwdpStatesProvider);
+                final selectedStateStationsAsync = _selectedState != null
+                    ? sheetRef.watch(nwdpMapStationsProvider(_selectedState))
+                    : null;
+                final selectedStateMetaAsync = _selectedState != null
+                    ? sheetRef.watch(nwdpStationsByStateProvider(_selectedState!))
+                    : null;
+                final storageAsync = _mode == _MapMode.blockVolume
+                    ? sheetRef.watch(nwdpKeralaStorageChangeProvider(null))
+                    : null;
+
+                final allStations =
+                    stationsAsync.valueOrNull ?? const <Station>[];
+                final apiStates =
+                    nwdpStatesAsync.valueOrNull?.states ?? const <String>[];
+                final stationStates = allStations
+                    .map((s) => s.state)
+                    .where((s) => s.trim().isNotEmpty);
+                final availableStates = <String>{
+                  ...apiStates,
+                  ...stationStates,
+                }.toList()
+                  ..sort();
+
+                final stateMeta = selectedStateMetaAsync?.valueOrNull ??
+                    const <NwdpStation>[];
+                final availableDistricts = _mode == _MapMode.blockVolume
+                    ? _blockVolumeDistricts()
+                    : (_selectedState == null
+                        ? const <String>[]
+                        : StakeholderAnalyticsHelper.districtsFromNwdp(
+                            state: _selectedState!,
+                            stations: stateMeta,
+                          ));
+                final effectiveDistrict = _selectedDistrict != null &&
+                        availableDistricts.any(
+                          (d) =>
+                              StakeholderAnalyticsHelper.canonicalDistrictKey(
+                                  d) ==
+                              StakeholderAnalyticsHelper.canonicalDistrictKey(
+                                  _selectedDistrict!),
+                        )
+                    ? availableDistricts.firstWhere(
+                        (d) =>
+                            StakeholderAnalyticsHelper.canonicalDistrictKey(
+                                d) ==
+                            StakeholderAnalyticsHelper.canonicalDistrictKey(
+                                _selectedDistrict!),
+                      )
+                    : null;
+                final districtStations = _selectedState == null
+                    ? const <NwdpStation>[]
+                    : StakeholderAnalyticsHelper.stationsForDistrict(
+                        stateMeta,
+                        effectiveDistrict,
+                      );
+                final selectedStationMeta = _selectedStationId != null &&
+                        districtStations.any((s) => s.id == _selectedStationId)
+                    ? districtStations
+                        .firstWhere((s) => s.id == _selectedStationId)
+                    : null;
+
+                final baseStateStations = _selectedState == null
+                    ? allStations
+                    : ((selectedStateStationsAsync?.valueOrNull != null &&
+                            selectedStateStationsAsync!.valueOrNull!.isNotEmpty)
+                        ? selectedStateStationsAsync.valueOrNull!
+                        : allStations
+                            .where(
+                              (s) =>
+                                  s.state.trim().toLowerCase() ==
+                                  _selectedState!.trim().toLowerCase(),
+                            )
+                            .toList());
+                final allStationsForBounds = effectiveDistrict == null
+                    ? baseStateStations
+                    : baseStateStations
+                        .where(
+                          (s) =>
+                              StakeholderAnalyticsHelper.canonicalDistrictKey(
+                                  s.district) ==
+                              StakeholderAnalyticsHelper.canonicalDistrictKey(
+                                  effectiveDistrict),
+                        )
+                        .toList();
+
+                final isKeralaMode = _mode == _MapMode.blockVolume ||
+                    _selectedState?.toLowerCase() == 'kerala';
+                final keralaDistrictBlocks = isKeralaMode
+                    ? _blocks
+                        .where(
+                          (b) =>
+                              effectiveDistrict == null ||
+                              StakeholderAnalyticsHelper.canonicalDistrictKey(
+                                      b.district) ==
+                                  StakeholderAnalyticsHelper
+                                      .canonicalDistrictKey(effectiveDistrict),
+                        )
+                        .toList()
+                    : const <_KeralaBlock>[];
+                final storageByCode = <String, NwdpStorageBlock>{
+                  for (final b in storageAsync?.valueOrNull?.data ??
+                      const <NwdpStorageBlock>[])
+                    if (b.blockId.trim().isNotEmpty)
+                      b.blockId.trim().toUpperCase(): b,
+                };
+
+                return SafeArea(
+                  child: Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      16,
+                      12,
+                      16,
+                      16 + MediaQuery.viewInsetsOf(sheetContext).bottom,
+                    ),
+                    child: SingleChildScrollView(
+                      child: _buildExpandedFilterPanel(
+                        sheetContext,
+                        sizeClass: sizeClass,
+                        availableStates: availableStates,
+                        availableDistricts: availableDistricts,
+                        effectiveDistrict: effectiveDistrict,
+                        keralaDistrictBlocks: keralaDistrictBlocks,
+                        districtStations: districtStations,
+                        selectedStationMeta: selectedStationMeta,
+                        allStationsForBounds: allStationsForBounds,
+                        storageByCode: storageByCode,
+                        isBottomSheet: true,
+                        onClearOverride: () {
+                          _clearAllFilters();
+                          setSheetState(() {});
+                        },
+                        onStateOverride: (val) {
+                          _handleStateChanged(val);
+                          setSheetState(() {});
+                        },
+                        onDistrictOverride: (nextDistrict) {
+                          _handleDistrictChanged(
+                            nextDistrict: nextDistrict,
+                            allStationsForBounds: allStationsForBounds,
+                          );
+                          setSheetState(() {});
+                        },
+                        onBlockOverride: (nextCode) {
+                          _handleBlockChanged(
+                            nextCode: nextCode,
+                            storageByCode: storageByCode,
+                            sizeClass: sizeClass,
+                          );
+                          setSheetState(() {});
+                        },
+                        onStationOverride: (nextId) {
+                          _handleStationChanged(
+                            nextId: nextId,
+                            districtStations: districtStations,
+                            allStationsForBounds: allStationsForBounds,
+                          );
+                          setSheetState(() {});
+                        },
+                        onDone: () => Navigator.of(sheetContext).pop(),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            );
+          },
+        );
+      },
+    );
   }
 
   void _showStationDetails(Station station) {

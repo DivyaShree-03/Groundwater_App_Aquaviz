@@ -267,4 +267,64 @@ void main() {
     expect(find.text('-3.72 m'), findsOneWidget);
     expect(find.textContaining('16 Dec 2026'), findsOneWidget);
   });
+
+  testWidgets(
+      'MapScreen filters start collapsed, expand <= 420dp, and collapse via Done/arrow',
+      (tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          app_map.mapControllerProvider.overrideWith(_FakeMapController.new),
+          nwdpStatesProvider.overrideWith(
+            (ref) async => const NwdpStatesResponse(
+              source: 'NWDP',
+              totalStates: 1,
+              states: ['Kerala'],
+            ),
+          ),
+        ],
+        child: const MaterialApp(home: MapScreen(showAppBar: false)),
+      ),
+    );
+
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    final pillFinder = find.byKey(const Key('map_filters_collapsed_pill'));
+    expect(pillFinder, findsOneWidget);
+    expect(find.text('Filters'), findsOneWidget);
+    expect(find.text('Done'), findsNothing);
+    expect(tester.getRect(pillFinder).height, lessThanOrEqualTo(48.0));
+
+    // Tap collapsed pill -> expands panel <= 420dp wide.
+    await tester.tap(pillFinder);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+
+    final panelFinder = find.byKey(const ValueKey('expanded_map_filters'));
+    expect(panelFinder, findsOneWidget);
+    expect(tester.getRect(panelFinder).width, lessThanOrEqualTo(420.0));
+    expect(find.text('Clear filters'), findsOneWidget);
+    expect(find.text('Done'), findsOneWidget);
+
+    // Done button collapses panel.
+    await tester.tap(find.text('Done'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(pillFinder, findsOneWidget);
+    expect(find.text('Done'), findsNothing);
+
+    // Expand again and collapse via arrow icon.
+    await tester.tap(pillFinder);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.tap(find.byKey(const Key('map_filters_collapse_arrow')));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 300));
+    expect(pillFinder, findsOneWidget);
+  });
 }
