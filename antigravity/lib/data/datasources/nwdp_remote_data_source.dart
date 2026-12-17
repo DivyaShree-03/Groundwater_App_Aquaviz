@@ -162,6 +162,39 @@ class NwdpRemoteDataSource {
     }
   }
 
+  Future<CropGuidanceResponse> fetchCropGuidance({
+    required String stateName,
+    required String district,
+    required int month,
+  }) async {
+    try {
+      final response = await _dio.get<dynamic>(
+        '/api/v1/crop-guidance/recommendations',
+        queryParameters: {
+          'state_name': stateName.trim(),
+          'district': district.trim(),
+          'month': month,
+        },
+        options: Options(
+          receiveTimeout: const Duration(seconds: 60),
+        ),
+      );
+      final data = response.data;
+      if (response.statusCode == 200 && data is Map<String, dynamic>) {
+        return CropGuidanceResponse.fromJson(data);
+      }
+      throw NwdpApiException(
+        statusCode: response.statusCode,
+        message: 'Unexpected crop-guidance response format',
+      );
+    } on DioException catch (e) {
+      throw _unwrapDioException(
+        e,
+        fallbackMessage: 'Crop guidance request failed',
+      );
+    }
+  }
+
   Future<T> _fetchStationForecast<T>({
     required String path,
     required String stateName,

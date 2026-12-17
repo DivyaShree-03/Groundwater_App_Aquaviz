@@ -262,3 +262,22 @@ final stationDayPairProvider =
         stationId: query.stationId,
       );
 });
+
+typedef CropGuidanceQuery = ({
+  String stateName,
+  String district,
+  int month,
+});
+
+/// Reads district-level groundwater crop recommendations from
+/// `GET /api/v1/crop-guidance/recommendations`. Keyed strictly by State,
+/// District, and current calendar Month (never Block or Station).
+final cropGuidanceProvider =
+    FutureProvider.family<CropGuidanceResponse, CropGuidanceQuery>(
+        (ref, query) async {
+  return ref.watch(nwdpRemoteDataSourceProvider).fetchCropGuidance(
+        stateName: query.stateName,
+        district: query.district,
+        month: query.month,
+      );
+});

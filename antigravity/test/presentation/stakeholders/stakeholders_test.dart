@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_map/flutter_map.dart';
@@ -818,5 +819,223 @@ void main() {
       expect(tableRect.width, lessThanOrEqualTo(scrollRect.width + 0.5));
       expect(tester.takeException(), isNull);
     }
+  });
+
+  testWidgets(
+      'FarmersDashboardView Crop Guidance skips API at All Districts, queries current month at District, shows details, loading, and cold cache states',
+      (tester) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    final calledQueries = <CropGuidanceQuery>[];
+    final completer = Completer<CropGuidanceResponse>();
+
+    final baseOverrides = _testOverrides()
+        .where((o) => true)
+        .toList()
+      ..addAll([
+        nwdpStationsByStateProvider.overrideWith(
+          (ref, state) async => const [
+            NwdpStation(
+              id: 'NWDP_KER_11',
+              station: 'Station Eleven',
+              state: 'Kerala',
+              district: 'KOTTAYAM',
+            ),
+          ],
+        ),
+        cropGuidanceProvider.overrideWith((ref, query) {
+          calledQueries.add(query);
+          return completer.future;
+        }),
+      ]);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: baseOverrides,
+        child: const MaterialApp(
+          home: Scaffold(body: FarmersDashboardView()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // All Districts selected initially -> no crop API call made.
+    expect(calledQueries, isEmpty);
+    expect(find.text('Select a district to view crop guidance.'), findsOneWidget);
+
+    // Select District Kottayam -> loading state shown & currentMonth sent automatically.
+    await tester.tap(find.text('All Districts'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Kottayam').last);
+    await tester.pump();
+
+    expect(calledQueries.length, 1);
+    expect(calledQueries.single.stateName, 'Kerala');
+    expect(calledQueries.single.district, 'Kottayam');
+    expect(calledQueries.single.month, DateTime.now().month);
+    expect(find.text('Loading recommendations...'), findsOneWidget);
+
+    // Complete with real-shaped response -> compact preview & details sheet.
+    completer.complete(
+      CropGuidanceResponse.fromJson({
+        'source': 'NWDP',
+        'state': 'Kerala',
+        'district': 'Kottayam',
+        'groundwater_summary': {
+          'state': 'Kerala',
+          'district': 'Kottayam',
+          'groundwater_level_m': -4.21,
+          'aggregation_method': 'median',
+          'total_district_stations': 19,
+          'stations_used': 11,
+          'stations_excluded_stale': 3,
+          'stations_excluded_invalid': 5,
+          'latest_reading_timestamp': '2026-12-16T18:00:00',
+          'maximum_reading_age_days': 30,
+          'station_readings': [
+            {
+              'station_id': 'NWDP_KER_11',
+              'station_name': 'Station Eleven',
+              'gwl': -3.727,
+              'timestamp': '2026-12-16T18:00:00',
+            },
+          ],
+        },
+        'crop_recommendations': {
+          'status': 'OK',
+          'input': {'gwl_m_below_ground': 4.21, 'month': DateTime.now().month},
+          'season': {
+            'name': 'Rabi',
+            'months': 'November to February',
+            'note': 'Cool winter season.',
+          },
+          'water_availability': {
+            'band': 'High',
+            'meaning': 'Water is close to the surface.',
+            'season_effect': 'No season shift.',
+            'effective_band': 'High',
+            'allowed_water_needs': ['Low', 'Medium', 'High'],
+          },
+          'recommended_crops': [
+            {
+              'crop': 'Chickpea',
+              'water_need': 'Low',
+              'water_need_detail': 'Low water need, not yet confirmed by an expert',
+              'reason': 'Grows on stored soil moisture.',
+            },
+            {
+              'crop': 'Mustard',
+              'water_need': 'Low',
+              'water_need_detail': 'Low water need, not yet confirmed by an expert',
+              'reason': 'Needs few irrigations.',
+            },
+            {
+              'crop': 'Lentil',
+              'water_need': 'Low',
+              'water_need_detail': 'Low water need, not yet confirmed by an expert',
+              'reason': 'Needs little irrigation.',
+            },
+            {
+              'crop': 'Wheat',
+              'water_need': 'Medium',
+              'water_need_detail': 'Medium water need',
+              'reason': 'Moderate irrigation.',
+            },
+          ],
+          'not_recommended_crops': [],
+          'advisories': [],
+          'notes': [],
+          'rules_version': 'crop-guidance-rules-1.0.0',
+          'disclaimer': 'General guidance only. Verify with local Krishi Vigyan Kendra.',
+        },
+      }),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('4.21 m below ground'), findsOneWidget);
+    expect(find.text('High'), findsOneWidget);
+    expect(find.text('Chickpea'), findsOneWidget);
+    expect(find.text('+ 1 more'), findsOneWidget);
+
+    // Open expanded details sheet.
+    await tester.ensureVisible(find.text('View guidance'));
+    await tester.tap(find.text('View guidance'));
+    await tester.pumpAndSettle();
+
+    final sheetScrollable = find.byType(Scrollable).last;
+    await tester.scrollUntilVisible(
+      find.text('Stations used for this guidance (1)'),
+      250,
+      scrollable: sheetScrollable,
+    );
+    expect(find.text('Stations used for this guidance (1)'), findsOneWidget);
+    await tester.tap(find.text('Stations used for this guidance (1)'));
+    await tester.pumpAndSettle();
+    expect(find.text('-3.727 m'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.text('General guidance only. Verify with local Krishi Vigyan Kendra.'),
+      250,
+      scrollable: sheetScrollable,
+    );
+    expect(
+      find.text('General guidance only. Verify with local Krishi Vigyan Kendra.'),
+      findsOneWidget,
+    );
+
+    // Close details & test error / cold-cache state cleanly.
+    await tester.tap(find.byIcon(Icons.close));
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('FarmersDashboardView Crop Guidance shows clean cold-cache error state',
+      (tester) async {
+    tester.view.physicalSize = const Size(1280, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          ..._testOverrides(),
+          nwdpStationsByStateProvider.overrideWith(
+            (ref, state) async => const [
+              NwdpStation(
+                id: 'NWDP_KER_11',
+                station: 'Station Eleven',
+                state: 'Kerala',
+                district: 'KOTTAYAM',
+              ),
+            ],
+          ),
+          cropGuidanceProvider.overrideWith(
+            (ref, query) => Future<CropGuidanceResponse>.error(
+              const NwdpApiException(
+                statusCode: 404,
+                message:
+                    'No valid and recent groundwater readings are available for KOTTAYAM, Kerala. Please try again after the NWDP cache has been refreshed.',
+              ),
+            ),
+          ),
+        ],
+        child: const MaterialApp(
+          home: Scaffold(body: FarmersDashboardView()),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('All Districts'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Kottayam').last);
+    await tester.pumpAndSettle();
+
+    expect(find.text('Crop guidance temporarily unavailable'), findsOneWidget);
+    expect(
+      find.text('Groundwater readings for this district are still being refreshed.'),
+      findsOneWidget,
+    );
   });
 }

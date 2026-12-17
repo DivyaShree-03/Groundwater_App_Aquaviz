@@ -732,3 +732,287 @@ class StationDayPairResponse {
     );
   }
 }
+
+class CropGuidanceStationReading {
+  const CropGuidanceStationReading({
+    required this.stationId,
+    required this.stationName,
+    required this.gwl,
+    required this.rawTimestamp,
+    this.timestamp,
+  });
+
+  final String stationId;
+  final String stationName;
+  final double gwl;
+  final String rawTimestamp;
+  final DateTime? timestamp;
+
+  static CropGuidanceStationReading? fromJsonOrNull(Map<String, dynamic> json) {
+    final gwl = parseNwdpDouble(json['gwl']);
+    if (gwl == null) return null;
+    final rawTs = (json['timestamp'] ?? '').toString().trim();
+    final stationId = (json['station_id'] ?? '').toString().trim();
+    final stationName = (json['station_name'] ?? '').toString().trim();
+    return CropGuidanceStationReading(
+      stationId: stationId,
+      stationName: stationName.isEmpty ? stationId : stationName,
+      gwl: gwl,
+      rawTimestamp: rawTs,
+      timestamp: parseNwdpTimestamp(rawTs),
+    );
+  }
+}
+
+class CropGroundwaterSummary {
+  const CropGroundwaterSummary({
+    required this.state,
+    required this.district,
+    this.groundwaterLevelM,
+    required this.aggregationMethod,
+    required this.totalDistrictStations,
+    required this.stationsUsed,
+    required this.stationsExcludedStale,
+    required this.stationsExcludedInvalid,
+    required this.rawLatestReadingTimestamp,
+    this.latestReadingTimestamp,
+    required this.maximumReadingAgeDays,
+    required this.stationReadings,
+  });
+
+  final String state;
+  final String district;
+  final double? groundwaterLevelM;
+  final String aggregationMethod;
+  final int totalDistrictStations;
+  final int stationsUsed;
+  final int stationsExcludedStale;
+  final int stationsExcludedInvalid;
+  final String rawLatestReadingTimestamp;
+  final DateTime? latestReadingTimestamp;
+  final int maximumReadingAgeDays;
+  final List<CropGuidanceStationReading> stationReadings;
+
+  factory CropGroundwaterSummary.fromJson(Map<String, dynamic> json) {
+    final rawReadings =
+        json['station_readings'] as List<dynamic>? ?? const <dynamic>[];
+    final readings = rawReadings
+        .whereType<Map<String, dynamic>>()
+        .map(CropGuidanceStationReading.fromJsonOrNull)
+        .whereType<CropGuidanceStationReading>()
+        .toList();
+    final rawTs = (json['latest_reading_timestamp'] ?? '').toString().trim();
+
+    return CropGroundwaterSummary(
+      state: (json['state'] ?? '').toString().trim(),
+      district: (json['district'] ?? '').toString().trim(),
+      groundwaterLevelM: parseNwdpDouble(json['groundwater_level_m']),
+      aggregationMethod:
+          (json['aggregation_method'] ?? 'median').toString().trim(),
+      totalDistrictStations: parseNwdpInt(json['total_district_stations']),
+      stationsUsed: parseNwdpInt(json['stations_used']),
+      stationsExcludedStale: parseNwdpInt(json['stations_excluded_stale']),
+      stationsExcludedInvalid: parseNwdpInt(json['stations_excluded_invalid']),
+      rawLatestReadingTimestamp: rawTs,
+      latestReadingTimestamp: parseNwdpTimestamp(rawTs),
+      maximumReadingAgeDays:
+          parseNwdpInt(json['maximum_reading_age_days'], fallback: 30),
+      stationReadings: readings,
+    );
+  }
+}
+
+class CropSeason {
+  const CropSeason({
+    required this.name,
+    required this.months,
+    required this.note,
+  });
+
+  final String name;
+  final String months;
+  final String note;
+
+  factory CropSeason.fromJson(Map<String, dynamic> json) {
+    return CropSeason(
+      name: (json['name'] ?? '').toString().trim(),
+      months: (json['months'] ?? '').toString().trim(),
+      note: (json['note'] ?? '').toString().trim(),
+    );
+  }
+}
+
+class CropWaterAvailability {
+  const CropWaterAvailability({
+    required this.band,
+    required this.meaning,
+    required this.seasonEffect,
+    required this.effectiveBand,
+    required this.allowedWaterNeeds,
+  });
+
+  final String band;
+  final String meaning;
+  final String seasonEffect;
+  final String effectiveBand;
+  final List<String> allowedWaterNeeds;
+
+  factory CropWaterAvailability.fromJson(Map<String, dynamic> json) {
+    final rawAllowed =
+        json['allowed_water_needs'] as List<dynamic>? ?? const <dynamic>[];
+    return CropWaterAvailability(
+      band: (json['band'] ?? '').toString().trim(),
+      meaning: (json['meaning'] ?? '').toString().trim(),
+      seasonEffect: (json['season_effect'] ?? '').toString().trim(),
+      effectiveBand: (json['effective_band'] ?? '').toString().trim(),
+      allowedWaterNeeds: rawAllowed
+          .map((e) => e.toString().trim())
+          .where((e) => e.isNotEmpty)
+          .toList(),
+    );
+  }
+}
+
+class CropRecommendationItem {
+  const CropRecommendationItem({
+    required this.crop,
+    required this.waterNeed,
+    required this.waterNeedDetail,
+    required this.reason,
+  });
+
+  final String crop;
+  final String waterNeed;
+  final String waterNeedDetail;
+  final String reason;
+
+  static CropRecommendationItem? fromJsonOrNull(Map<String, dynamic> json) {
+    final crop = (json['crop'] ?? '').toString().trim();
+    if (crop.isEmpty) return null;
+    return CropRecommendationItem(
+      crop: crop,
+      waterNeed: (json['water_need'] ?? '').toString().trim(),
+      waterNeedDetail: (json['water_need_detail'] ?? '').toString().trim(),
+      reason: (json['reason'] ?? '').toString().trim(),
+    );
+  }
+}
+
+class CropRecommendationInput {
+  const CropRecommendationInput({
+    this.gwlMBelowGround,
+    required this.month,
+  });
+
+  final double? gwlMBelowGround;
+  final int month;
+
+  factory CropRecommendationInput.fromJson(Map<String, dynamic> json) {
+    return CropRecommendationInput(
+      gwlMBelowGround: parseNwdpDouble(json['gwl_m_below_ground']),
+      month: parseNwdpInt(json['month'], fallback: DateTime.now().month),
+    );
+  }
+}
+
+class CropRecommendationResult {
+  const CropRecommendationResult({
+    required this.status,
+    required this.input,
+    required this.season,
+    required this.waterAvailability,
+    required this.recommendedCrops,
+    required this.notRecommendedCrops,
+    required this.advisories,
+    required this.notes,
+    required this.rulesVersion,
+    required this.disclaimer,
+  });
+
+  final String status;
+  final CropRecommendationInput input;
+  final CropSeason season;
+  final CropWaterAvailability waterAvailability;
+  final List<CropRecommendationItem> recommendedCrops;
+  final List<CropRecommendationItem> notRecommendedCrops;
+  final List<String> advisories;
+  final List<String> notes;
+  final String rulesVersion;
+  final String disclaimer;
+
+  static List<CropRecommendationItem> _parseItems(dynamic raw) {
+    if (raw is! List<dynamic>) return const <CropRecommendationItem>[];
+    return raw
+        .whereType<Map<String, dynamic>>()
+        .map(CropRecommendationItem.fromJsonOrNull)
+        .whereType<CropRecommendationItem>()
+        .toList();
+  }
+
+  static List<String> _parseStrings(dynamic raw) {
+    if (raw is! List<dynamic>) return const <String>[];
+    return raw
+        .map((e) => e.toString().trim())
+        .where((e) => e.isNotEmpty)
+        .toList();
+  }
+
+  factory CropRecommendationResult.fromJson(Map<String, dynamic> json) {
+    final inputMap = json['input'] as Map<String, dynamic>? ?? const {};
+    final seasonMap = json['season'] as Map<String, dynamic>? ?? const {};
+    final waMap =
+        json['water_availability'] as Map<String, dynamic>? ?? const {};
+    return CropRecommendationResult(
+      status: (json['status'] ?? '').toString().trim(),
+      input: CropRecommendationInput.fromJson(inputMap),
+      season: CropSeason.fromJson(seasonMap),
+      waterAvailability: CropWaterAvailability.fromJson(waMap),
+      recommendedCrops: _parseItems(json['recommended_crops']),
+      notRecommendedCrops: _parseItems(json['not_recommended_crops']),
+      advisories: _parseStrings(json['advisories']),
+      notes: _parseStrings(json['notes']),
+      rulesVersion: (json['rules_version'] ?? '').toString().trim(),
+      disclaimer: (json['disclaimer'] ?? '').toString().trim(),
+    );
+  }
+}
+
+class CropGuidanceResponse {
+  const CropGuidanceResponse({
+    required this.source,
+    required this.state,
+    required this.district,
+    required this.groundwaterSummary,
+    required this.cropRecommendations,
+  });
+
+  final String source;
+  final String state;
+  final String district;
+  final CropGroundwaterSummary groundwaterSummary;
+  final CropRecommendationResult cropRecommendations;
+
+  double? get depthBelowGroundM {
+    final explicit = cropRecommendations.input.gwlMBelowGround;
+    if (explicit != null) return explicit.abs();
+    final raw = groundwaterSummary.groundwaterLevelM;
+    return raw?.abs();
+  }
+
+  factory CropGuidanceResponse.fromJson(Map<String, dynamic> json) {
+    final summaryMap = json['groundwater_summary'];
+    final recsMap = json['crop_recommendations'];
+    if (summaryMap is! Map<String, dynamic> ||
+        recsMap is! Map<String, dynamic>) {
+      throw const FormatException('Incomplete crop guidance payload');
+    }
+
+    return CropGuidanceResponse(
+      source: (json['source'] ?? 'NWDP').toString().trim(),
+      state: (json['state'] ?? '').toString().trim(),
+      district: (json['district'] ?? '').toString().trim(),
+      groundwaterSummary: CropGroundwaterSummary.fromJson(summaryMap),
+      cropRecommendations: CropRecommendationResult.fromJson(recsMap),
+    );
+  }
+}

@@ -233,5 +233,118 @@ void main() {
       expect(missingYesterday.today?.gwl, -3.68);
       expect(missingYesterday.yesterday, isNull);
     });
+
+    test('parses CropGuidanceResponse with station_readings and recommended_crops', () {
+      final resp = CropGuidanceResponse.fromJson({
+        'source': 'NWDP',
+        'state': 'Kerala',
+        'district': 'KOTTAYAM',
+        'groundwater_summary': {
+          'state': 'Kerala',
+          'district': 'KOTTAYAM',
+          'groundwater_level_m': -4.21,
+          'aggregation_method': 'median',
+          'total_district_stations': 19,
+          'stations_used': 11,
+          'stations_excluded_stale': 3,
+          'stations_excluded_invalid': 5,
+          'latest_reading_timestamp': '2026-12-16T18:00:00',
+          'maximum_reading_age_days': 30,
+          'station_readings': [
+            {
+              'station_id': 'NWDP_KER_11',
+              'station_name': '11',
+              'gwl': -3.727,
+              'timestamp': '2026-12-16T18:00:00',
+            },
+          ],
+        },
+        'crop_recommendations': {
+          'status': 'OK',
+          'input': {'gwl_m_below_ground': 4.21, 'month': 12},
+          'season': {
+            'name': 'Rabi',
+            'months': 'November to February',
+            'note': 'Cool dry season.',
+          },
+          'water_availability': {
+            'band': 'High',
+            'meaning': 'Water is close to the surface.',
+            'season_effect': 'No change.',
+            'effective_band': 'High',
+            'allowed_water_needs': ['Low', 'Medium', 'High'],
+          },
+          'recommended_crops': [
+            {
+              'crop': 'Chickpea',
+              'water_need': 'Low',
+              'water_need_detail': 'Low water need, not yet confirmed by an expert',
+              'reason': 'Suggested for this groundwater level and season.',
+            },
+          ],
+          'not_recommended_crops': [],
+          'advisories': ['Check soil before sowing.'],
+          'notes': [],
+          'rules_version': 'crop-guidance-rules-1.0.0',
+          'disclaimer': 'General guidance only.',
+        },
+      });
+
+      expect(resp.state, 'Kerala');
+      expect(resp.district, 'KOTTAYAM');
+      expect(resp.depthBelowGroundM, 4.21);
+      expect(resp.groundwaterSummary.stationsUsed, 11);
+      expect(resp.groundwaterSummary.totalDistrictStations, 19);
+      expect(resp.groundwaterSummary.stationReadings.length, 1);
+      expect(resp.groundwaterSummary.stationReadings.first.gwl, -3.727);
+      expect(resp.cropRecommendations.season.name, 'Rabi');
+      expect(resp.cropRecommendations.waterAvailability.band, 'High');
+      expect(resp.cropRecommendations.recommendedCrops.first.crop, 'Chickpea');
+      expect(resp.cropRecommendations.disclaimer, 'General guidance only.');
+    });
+
+    test('parses CropGuidanceResponse safely when recommendation lists are empty', () {
+      final resp = CropGuidanceResponse.fromJson({
+        'source': 'NWDP',
+        'state': 'Kerala',
+        'district': 'KOTTAYAM',
+        'groundwater_summary': {
+          'state': 'Kerala',
+          'district': 'KOTTAYAM',
+          'groundwater_level_m': -25.0,
+          'aggregation_method': 'median',
+          'total_district_stations': 2,
+          'stations_used': 1,
+          'stations_excluded_stale': 0,
+          'stations_excluded_invalid': 1,
+          'latest_reading_timestamp': '2026-12-16T18:00:00',
+          'maximum_reading_age_days': 30,
+          'station_readings': [],
+        },
+        'crop_recommendations': {
+          'status': 'OK',
+          'input': {'gwl_m_below_ground': 25.0, 'month': 12},
+          'season': {'name': 'Rabi', 'months': 'November to February', 'note': ''},
+          'water_availability': {
+            'band': 'Critical',
+            'meaning': 'Deep water.',
+            'season_effect': '',
+            'effective_band': 'Critical',
+            'allowed_water_needs': [],
+          },
+          'recommended_crops': [],
+          'not_recommended_crops': [],
+          'advisories': [],
+          'notes': [],
+          'rules_version': '1.0.0',
+          'disclaimer': 'Check locally.',
+        },
+      });
+
+      expect(resp.cropRecommendations.recommendedCrops, isEmpty);
+      expect(resp.cropRecommendations.notRecommendedCrops, isEmpty);
+      expect(resp.groundwaterSummary.stationReadings, isEmpty);
+      expect(resp.cropRecommendations.advisories, isEmpty);
+    });
   });
 }

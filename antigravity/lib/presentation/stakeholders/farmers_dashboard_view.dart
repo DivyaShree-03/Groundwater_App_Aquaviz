@@ -513,6 +513,8 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
             const SizedBox(height: AppTheme.spacingS),
             _buildAdvisoryCards(
               context,
+              effectiveState: effectiveState,
+              effectiveDistrict: effectiveDistrict,
               selectedBlock: effectiveBlock,
             ),
             const SizedBox(height: AppTheme.spacingL),
@@ -688,19 +690,27 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
 
   Widget _buildAdvisoryCards(
     BuildContext context, {
+    required String effectiveState,
+    required String? effectiveDistrict,
     required KeralaBlock? selectedBlock,
   }) {
-    final String cropBody;
-    if (selectedBlock != null && selectedBlock.needsAttention) {
-      cropBody =
-          'Block classified as ${selectedBlock.normalizedCategory}. Crop-specific advisory feed is unavailable — consult your local Krishi Vigyan Kendra before water-intensive sowing.';
-    } else if (selectedBlock != null) {
-      cropBody =
-          'Block classified as ${selectedBlock.normalizedCategory}. Crop-specific recommendation API is currently unavailable.';
-    } else {
-      cropBody =
-          'Crop-specific recommendation service unavailable. Select a block to view its groundwater classification.';
-    }
+    final bool hasState = !StakeholderAnalyticsHelper.isAllStates(effectiveState);
+    final bool hasDistrict =
+        effectiveDistrict != null && effectiveDistrict.trim().isNotEmpty;
+    final int currentMonth = DateTime.now().month;
+
+    final AsyncValue<CropGuidanceResponse>? cropGuidanceAsync =
+        hasState && hasDistrict
+            ? ref.watch(
+                cropGuidanceProvider(
+                  (
+                    stateName: effectiveState,
+                    district: effectiveDistrict,
+                    month: currentMonth,
+                  ),
+                ),
+              )
+            : null;
 
     final String irrigationBody = selectedBlock != null &&
             selectedBlock.needsAttention
@@ -708,12 +718,11 @@ class _FarmersDashboardViewState extends ConsumerState<FarmersDashboardView> {
         : 'Live irrigation schedule feed is unavailable (—). Connect agricultural telemetry for field schedules.';
 
     final cards = [
-      _AdvisoryCard(
-        icon: Icons.grass_outlined,
-        title: 'Crop Guidance',
-        body: cropBody,
-        accentColor: StakeholderRole.farmers.accentColor,
-        statusChip: 'Feed unavailable',
+      _CropGuidanceCard(
+        effectiveState: effectiveState,
+        effectiveDistrict: effectiveDistrict,
+        currentMonth: currentMonth,
+        cropGuidanceAsync: cropGuidanceAsync,
       ),
       _AdvisoryCard(
         icon: Icons.water_outlined,
@@ -827,6 +836,814 @@ class _AdvisoryCard extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _CropGuidanceCard extends StatelessWidget {
+  const _CropGuidanceCard({
+    required this.effectiveState,
+    required this.effectiveDistrict,
+    required this.currentMonth,
+    required this.cropGuidanceAsync,
+  });
+
+  final String effectiveState;
+  final String? effectiveDistrict;
+  final int currentMonth;
+  final AsyncValue<CropGuidanceResponse>? cropGuidanceAsync;
+
+  String _monthName(int month) {
+    return DateFormat('MMMM').format(DateTime(2026, month.clamp(1, 12)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final accentColor = StakeholderRole.farmers.accentColor;
+    final hasState = !StakeholderAnalyticsHelper.isAllStates(effectiveState);
+    final district = effectiveDistrict?.trim();
+    final hasDistrict = district != null && district.isNotEmpty;
+
+    final String scopeText = hasState && hasDistrict
+        ? 'District guidance · ${StakeholderAnalyticsHelper.toTitleCase(district)}'
+        : 'District guidance';
+
+    Widget buildShell({
+      required String chipLabel,
+      required Widget child,
+    }) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(AppTheme.spacingM),
+        decoration: BoxDecoration(
+          color: accentColor.withValues(alpha: 0.06),
+          borderRadius: BorderRadius.circular(AppTheme.radiusMedium),
+          border: Border.all(color: accentColor.withValues(alpha: 0.25)),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(Icons.grass_outlined, color: accentColor, size: 22),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Crop Guidance',
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        scopeText,
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: theme.textTheme.bodySmall?.color,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Container(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 2),
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.surface,
+                          borderRadius: BorderRadius.circular(12),
+                          border: Border.all(
+                            color: accentColor.withValues(alpha: 0.3),
+                          ),
+                        ),
+                        child: Text(
+                          chipLabel,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: accentColor,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            child,
+          ],
+        ),
+      );
+    }
+
+    if (!hasState) {
+      return buildShell(
+        chipLabel: 'Select location',
+        child: ReadableText(
+          child: Text(
+            'Select a state and district to view crop guidance.',
+            style: theme.textTheme.bodySmall,
+          ),
+        ),
+      );
+    }
+
+    if (!hasDistrict || cropGuidanceAsync == null) {
+      return buildShell(
+        chipLabel: 'Select district',
+        child: ReadableText(
+          child: Text(
+            'Select a district to view crop guidance.',
+            style: theme.textTheme.bodySmall,
+          ),
+        ),
+      );
+    }
+
+    return cropGuidanceAsync!.when(
+      loading: () => buildShell(
+        chipLabel: _monthName(currentMonth),
+        child: Row(
+          children: [
+            const SizedBox(
+              width: 16,
+              height: 16,
+              child: CircularProgressIndicator(strokeWidth: 2),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                'Loading recommendations...',
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
+          ],
+        ),
+      ),
+      error: (error, _) {
+        final rawDetail =
+            error is NwdpApiException ? error.message : error.toString();
+        final lower = rawDetail.toLowerCase();
+        final isColdCache = lower.contains('nwdp cache') ||
+            lower.contains('no valid and recent groundwater readings');
+        return buildShell(
+          chipLabel: isColdCache ? 'Cache refreshing' : 'Unavailable',
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                isColdCache
+                    ? 'Crop guidance temporarily unavailable'
+                    : 'Unable to load crop guidance',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 4),
+              ReadableText(
+                child: Text(
+                  isColdCache
+                      ? 'Groundwater readings for this district are still being refreshed.'
+                      : rawDetail,
+                  style: theme.textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+      data: (resp) {
+        final summary = resp.groundwaterSummary;
+        final recs = resp.cropRecommendations;
+        final depth = resp.depthBelowGroundM;
+        final seasonName = recs.season.name;
+        final districtTitle =
+            StakeholderAnalyticsHelper.toTitleCase(resp.district);
+        final monthSeasonLabel = seasonName.isNotEmpty
+            ? '${_monthName(recs.input.month)} · $seasonName'
+            : _monthName(recs.input.month);
+
+        final previewCrops = recs.recommendedCrops.take(3).toList();
+        final extraCount = recs.recommendedCrops.length - previewCrops.length;
+
+        return buildShell(
+          chipLabel: monthSeasonLabel,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                '$districtTitle · ${seasonName.isNotEmpty ? seasonName : 'Current season'}',
+                style: theme.textTheme.titleSmall?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 16,
+                runSpacing: 8,
+                children: [
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Groundwater',
+                        style: theme.textTheme.labelSmall,
+                      ),
+                      Text(
+                        depth != null
+                            ? '${depth.toStringAsFixed(2)} m below ground'
+                            : '—',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                      Text(
+                        'District ${summary.aggregationMethod} (${summary.stationsUsed}/${summary.totalDistrictStations} stations)',
+                        style: theme.textTheme.labelSmall,
+                      ),
+                    ],
+                  ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Water Availability',
+                        style: theme.textTheme.labelSmall,
+                      ),
+                      Text(
+                        recs.waterAvailability.band.isNotEmpty
+                            ? recs.waterAvailability.band
+                            : '—',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+              const SizedBox(height: 10),
+              Text(
+                'Recommended',
+                style: theme.textTheme.labelSmall?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+              const SizedBox(height: 4),
+              if (previewCrops.isEmpty)
+                Text(
+                  'No recommended crops available for current conditions.',
+                  style: theme.textTheme.bodySmall,
+                )
+              else ...[
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 6,
+                  children: [
+                    for (final item in previewCrops)
+                      _NeutralCropChip(label: item.crop),
+                    if (extraCount > 0)
+                      _NeutralCropChip(label: '+ $extraCount more'),
+                  ],
+                ),
+              ],
+              const SizedBox(height: 10),
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: () => _openCropGuidanceDetails(context, resp),
+                  style: TextButton.styleFrom(
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                    foregroundColor: accentColor,
+                  ),
+                  icon: const Icon(Icons.arrow_forward, size: 16),
+                  label: const Text('View guidance'),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void _openCropGuidanceDetails(
+    BuildContext context,
+    CropGuidanceResponse response,
+  ) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      useSafeArea: true,
+      backgroundColor: Theme.of(context).colorScheme.surface,
+      constraints: const BoxConstraints(maxWidth: 760),
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(18)),
+      ),
+      builder: (_) => _CropGuidanceDetailsSheet(response: response),
+    );
+  }
+}
+
+class _NeutralCropChip extends StatelessWidget {
+  const _NeutralCropChip({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+      decoration: BoxDecoration(
+        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.65),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: theme.dividerColor.withValues(alpha: 0.4)),
+      ),
+      child: Text(
+        label,
+        style: theme.textTheme.labelSmall?.copyWith(
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
+}
+
+class _CropGuidanceDetailsSheet extends StatelessWidget {
+  const _CropGuidanceDetailsSheet({required this.response});
+
+  final CropGuidanceResponse response;
+
+  String _formatTimestamp(DateTime? dt, String fallback) {
+    if (dt == null) return fallback.isEmpty ? '—' : fallback;
+    return DateFormat('dd MMM yyyy · HH:mm').format(dt);
+  }
+
+  String _formatShortTimestamp(DateTime? dt, String fallback) {
+    if (dt == null) return fallback.isEmpty ? '—' : fallback;
+    return DateFormat('dd MMM · HH:mm').format(dt);
+  }
+
+  String _monthName(int month) {
+    return DateFormat('MMMM').format(DateTime(2026, month.clamp(1, 12)));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final summary = response.groundwaterSummary;
+    final recs = response.cropRecommendations;
+    final season = recs.season;
+    final wa = recs.waterAvailability;
+    final depth = response.depthBelowGroundM;
+    final districtTitle =
+        StakeholderAnalyticsHelper.toTitleCase(response.district);
+
+    return DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: 0.85,
+      minChildSize: 0.5,
+      maxChildSize: 0.95,
+      builder: (context, scrollController) {
+        return Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(20, 14, 12, 8),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.grass_outlined,
+                    color: StakeholderRole.farmers.accentColor,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Crop Guidance · $districtTitle',
+                          style: theme.textTheme.titleLarge?.copyWith(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          '${response.state} · ${_monthName(recs.input.month)} · ${season.name}',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.close),
+                    tooltip: 'Close',
+                    onPressed: () => Navigator.of(context).pop(),
+                  ),
+                ],
+              ),
+            ),
+            const Divider(height: 1),
+            Expanded(
+              child: ListView(
+                controller: scrollController,
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 24),
+                children: [
+
+            // Season & Water Availability Summary
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surfaceContainerHighest
+                    .withValues(alpha: 0.35),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                    color: theme.dividerColor.withValues(alpha: 0.35)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'Season: ${season.name} (${season.months})',
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  if (season.note.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(season.note, style: theme.textTheme.bodySmall),
+                  ],
+                  const SizedBox(height: 12),
+                  Text(
+                    'Water Availability: ${wa.band}',
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  if (wa.meaning.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(wa.meaning, style: theme.textTheme.bodySmall),
+                  ],
+                  if (wa.seasonEffect.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      wa.seasonEffect,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            const SizedBox(height: 14),
+
+            // District Groundwater Technical Summary
+            Container(
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: theme.colorScheme.surfaceContainerHighest
+                    .withValues(alpha: 0.25),
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                    color: theme.dividerColor.withValues(alpha: 0.35)),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    'District Groundwater Summary',
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                  Wrap(
+                    spacing: 20,
+                    runSpacing: 10,
+                    children: [
+                      _SummaryDatum(
+                        label: 'District median GWL',
+                        value: depth != null
+                            ? '${depth.toStringAsFixed(2)} m below ground'
+                            : '—',
+                      ),
+                      _SummaryDatum(
+                        label: 'Stations used',
+                        value:
+                            '${summary.stationsUsed} / ${summary.totalDistrictStations}',
+                      ),
+                      _SummaryDatum(
+                        label: 'Latest source reading',
+                        value: _formatTimestamp(
+                          summary.latestReadingTimestamp,
+                          summary.rawLatestReadingTimestamp,
+                        ),
+                      ),
+                      _SummaryDatum(
+                        label: 'Maximum reading age',
+                        value: '${summary.maximumReadingAgeDays} days',
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Stale excluded: ${summary.stationsExcludedStale} · Invalid excluded: ${summary.stationsExcludedInvalid}',
+                    style: theme.textTheme.labelSmall,
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 16),
+
+            // Recommended Crops
+            Text(
+              'Recommended Crops (${recs.recommendedCrops.length})',
+              style: theme.textTheme.titleMedium?.copyWith(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            if (recs.recommendedCrops.isEmpty)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Text(
+                  'No crops recommended for current groundwater depth and season.',
+                  style: theme.textTheme.bodyMedium,
+                ),
+              )
+            else
+              for (final item in recs.recommendedCrops)
+                _CropItemCard(item: item),
+
+            // Not Recommended Crops (rendered only if non-empty)
+            if (recs.notRecommendedCrops.isNotEmpty) ...[
+              const SizedBox(height: 14),
+              Text(
+                'Not recommended for current conditions',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 8),
+              for (final item in recs.notRecommendedCrops)
+                _CropItemCard(item: item),
+            ],
+
+            // Advisories (rendered only if non-empty)
+            if (recs.advisories.isNotEmpty) ...[
+              const SizedBox(height: 14),
+              Text(
+                'Advisories',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(height: 6),
+              for (final adv in recs.advisories)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      const Text('• '),
+                      Expanded(
+                        child: Text(adv, style: theme.textTheme.bodyMedium),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+
+            // Station Readings Used
+            const SizedBox(height: 10),
+            Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                    color: theme.dividerColor.withValues(alpha: 0.35)),
+              ),
+              child: ExpansionTile(
+                title: Text(
+                  'Stations used for this guidance (${summary.stationReadings.length})',
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
+                childrenPadding:
+                    const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                children: [
+                  if (summary.stationReadings.isEmpty)
+                    Text(
+                      'No station readings listed.',
+                      style: theme.textTheme.bodySmall,
+                    )
+                  else ...[
+                    const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 6),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            flex: 4,
+                            child: Text(
+                              'Station Name',
+                              style: TextStyle(fontWeight: FontWeight.w600),
+                            ),
+                          ),
+                          Expanded(
+                            flex: 3,
+                            child: Text(
+                              'Groundwater Level',
+                              style: TextStyle(fontWeight: FontWeight.w600),
+                            ),
+                          ),
+                          Expanded(
+                            flex: 3,
+                            child: Text(
+                              'Observation Time',
+                              style: TextStyle(fontWeight: FontWeight.w600),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    const Divider(height: 1),
+                    for (final st in summary.stationReadings)
+                      Tooltip(
+                        message: st.stationId,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 7),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                flex: 4,
+                                child: Text(
+                                  st.stationName,
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                flex: 3,
+                                child: Text(
+                                  '${st.gwl.toStringAsFixed(3)} m',
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                flex: 3,
+                                child: Text(
+                                  _formatShortTimestamp(
+                                    st.timestamp,
+                                    st.rawTimestamp,
+                                  ),
+                                  style: theme.textTheme.bodySmall,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                  ],
+                ],
+              ),
+            ),
+
+            if (recs.notes.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              for (final note in recs.notes)
+                Text(
+                  note,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+            ],
+
+            if (recs.disclaimer.isNotEmpty) ...[
+              const SizedBox(height: 14),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: theme.colorScheme.surfaceContainerHighest
+                      .withValues(alpha: 0.3),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      recs.disclaimer,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    if (recs.rulesVersion.isNotEmpty) ...[
+                      const SizedBox(height: 6),
+                      Text(
+                        'Guidance version: ${recs.rulesVersion}',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ],
+                ],
+              ),
+            ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _SummaryDatum extends StatelessWidget {
+  const _SummaryDatum({required this.label, required this.value});
+
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(label, style: theme.textTheme.labelSmall),
+        const SizedBox(height: 2),
+        Text(
+          value,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _CropItemCard extends StatelessWidget {
+  const _CropItemCard({required this.item});
+
+  final CropRecommendationItem item;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(12),
+        side: BorderSide(color: theme.dividerColor.withValues(alpha: 0.35)),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    item.crop,
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+                if (item.waterNeed.isNotEmpty)
+                  _NeutralCropChip(label: item.waterNeed),
+              ],
+            ),
+            if (item.waterNeedDetail.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              Text(
+                item.waterNeedDetail,
+                style: theme.textTheme.labelSmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+            if (item.reason.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Text(
+                item.reason,
+                style: theme.textTheme.bodySmall,
+              ),
+            ],
+          ],
+        ),
       ),
     );
   }
