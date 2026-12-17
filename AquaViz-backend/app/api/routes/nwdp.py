@@ -1,9 +1,11 @@
+from datetime import datetime, timedelta
 import json
 import math
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Query
 
+from app.services.forecast_cache import get_cached_station_history
 from app.services.nwdp_cache import nwdp_cache
 from app.services.kerala_storage_calculator import (
     kerala_storage_calculator,
@@ -283,4 +285,95 @@ async def get_nwdp_status():
     return {
         "source": "NWDP",
         "cache": cache_status,
+    }
+
+
+# --------------------------------------------------
+# 7. STATION CALENDAR DAY-PAIR OBSERVATIONS API
+# --------------------------------------------------
+
+@router.get("/station-observations/day-pair")
+async def get_station_day_pair(
+    state_name: str = Query(..., description="State name, e.g. Kerala."),
+    station_id: str = Query(..., description="Internal NWDP station ID."),
+):
+    """
+    Return the latest raw telemetry observation on today's calendar date
+    and yesterday's calendar date for a single station, without substituting
+    older dates when either day is missing.
+    """
+    state_data = get_state_metadata(state_name)
+    actual_state_name = state_data.get("state") or state_name.strip()
+    target_id = station_id.strip()
+
+    station_meta = next(
+        (
+            item
+            for item in state_data.get("stations", [])
+            if str(item.get("station_id") or "").strip() == target_id
+        ),
+        None,
+    )
+    if station_meta is None:
+        raise HTTPException(
+            status_code=404,
+            detail=f"Station '{station_id}' not found in {actual_state_name}.",
+        )
+
+    history = await get_cached_station_history(
+        state_name=actual_state_name,
+        station_id=target_id,
+    )
+
+    today_date = datetime.now().date()
+    yesterday_date = today_date - timedelta(days=1)
+
+    latest_today: tuple[datetime, float] | None = None
+    latest_yesterday: tuple[datetime, float] | None = None
+
+    for item in history.get("data", []):
+        raw_ts = item.get("timestamp")
+        raw_gwl = item.get("gwl")
+        if raw_ts is None or raw_gwl is None:
+            continue
+        try:
+            obs_dt = datetime.fromisoformat(str(raw_ts))
+            gwl = float(raw_gwl)
+        except (TypeError, ValueError):
+            continue
+        if not math.isfinite(gwl):
+            continue
+
+        obs_date = obs_dt.date()
+        if obs_date == today_date:
+            if latest_today is None or obs_dt > latest_today[0]:
+                latest_today = (obs_dt, gwl)
+        elif obs_date == yesterday_date:
+            if latest_yesterday is None or obs_dt > latest_yesterday[0]:
+                latest_yesterday = (obs_dt, gwl)
+
+    metadata = station_meta.get("metadata") or {}
+    return {
+        "source": "NWDP",
+        "station_id": target_id,
+        "station_name": station_meta.get("station_name")
+        or history.get("station_name"),
+        "state": station_meta.get("state") or actual_state_name,
+        "district": metadata.get("district"),
+        "today": (
+            {
+                "gwl": latest_today[1],
+                "timestamp": latest_today[0].isoformat(),
+            }
+            if latest_today is not None
+            else None
+        ),
+        "yesterday": (
+            {
+                "gwl": latest_yesterday[1],
+                "timestamp": latest_yesterday[0].isoformat(),
+            }
+            if latest_yesterday is not None
+            else None
+        ),
     }

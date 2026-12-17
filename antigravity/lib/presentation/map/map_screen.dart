@@ -9,6 +9,7 @@ import 'package:flutter_map_marker_cluster/flutter_map_marker_cluster.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:go_router/go_router.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:intl/intl.dart';
 import '../../core/layout/breakpoints.dart';
 import '../../core/layout/content_frame.dart';
 import '../../core/utils/haptic_utils.dart';
@@ -1017,16 +1018,8 @@ class _MapScreenState extends ConsumerState<MapScreen> {
               ),
               const Divider(height: 30),
 
-              // Details Grid
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  _detailItem(
-                      Icons.waves, 'Water Level', '${station.latestWaterLevel} m'),
-                  _detailItem(Icons.update, 'Last Updated',
-                      station.lastUpdatedAt.toString().split(' ')[0]),
-                ],
-              ),
+              // Daily Calendar-Day Observations (Today & Yesterday) fetched lazily
+              _StationDayPairSection(station: station),
               const SizedBox(height: 20),
               Container(
                 padding: const EdgeInsets.all(12),
@@ -1523,6 +1516,145 @@ class _MapScreenState extends ConsumerState<MapScreen> {
         ),
         padding: const EdgeInsets.all(60),
         maxZoom: 12,
+      ),
+    );
+  }
+}
+
+/// Lazily fetches calendar-day TODAY and YESTERDAY raw observations when a
+/// station marker popup is opened, never during initial map marker loading.
+class _StationDayPairSection extends ConsumerWidget {
+  const _StationDayPairSection({required this.station});
+
+  final Station station;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final canFetch =
+        station.state.trim().isNotEmpty && station.id.trim().isNotEmpty;
+    final asyncDayPair = canFetch
+        ? ref.watch(
+            stationDayPairProvider(
+              (stateName: station.state, stationId: station.id),
+            ),
+          )
+        : null;
+
+    if (asyncDayPair == null) {
+      return const Row(
+        children: [
+          Expanded(child: _DayObservationCard(label: 'TODAY')),
+          SizedBox(width: 12),
+          Expanded(child: _DayObservationCard(label: 'YESTERDAY')),
+        ],
+      );
+    }
+
+    return asyncDayPair.when(
+      loading: () => const Row(
+        children: [
+          Expanded(child: _DayObservationCard.loading(label: 'TODAY')),
+          SizedBox(width: 12),
+          Expanded(child: _DayObservationCard.loading(label: 'YESTERDAY')),
+        ],
+      ),
+      error: (_, __) => const Row(
+        children: [
+          Expanded(child: _DayObservationCard(label: 'TODAY')),
+          SizedBox(width: 12),
+          Expanded(child: _DayObservationCard(label: 'YESTERDAY')),
+        ],
+      ),
+      data: (pair) => Row(
+        children: [
+          Expanded(
+            child: _DayObservationCard(
+              label: 'TODAY',
+              observation: pair.today,
+            ),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: _DayObservationCard(
+              label: 'YESTERDAY',
+              observation: pair.yesterday,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _DayObservationCard extends StatelessWidget {
+  const _DayObservationCard({
+    required this.label,
+    this.observation,
+  }) : isLoading = false;
+
+  const _DayObservationCard.loading({
+    required this.label,
+  })  : observation = null,
+        isLoading = true;
+
+  final String label;
+  final StationDailyObservation? observation;
+  final bool isLoading;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+    final obs = observation;
+
+    final String levelText;
+    final String timeText;
+    if (isLoading) {
+      levelText = 'Loading...';
+      timeText = 'Fetching observation';
+    } else if (obs != null) {
+      levelText = '${obs.gwl.toStringAsFixed(2)} m';
+      timeText = obs.timestamp != null
+          ? DateFormat('dd MMM yyyy · HH:mm').format(obs.timestamp!)
+          : obs.rawTimestamp;
+    } else {
+      levelText = '—';
+      timeText = 'No observation available';
+    }
+
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.blueGrey.withValues(alpha: 0.06),
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: Colors.grey.shade300),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: textTheme.labelSmall?.copyWith(
+              fontWeight: FontWeight.bold,
+              letterSpacing: 0.6,
+              color: Colors.blueGrey.shade700,
+            ),
+          ),
+          const SizedBox(height: 6),
+          Text(
+            levelText,
+            style: textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.bold,
+              color: obs != null ? Colors.black87 : Colors.grey.shade700,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            timeText,
+            style: textTheme.bodySmall?.copyWith(
+              color: Colors.grey.shade700,
+            ),
+          ),
+        ],
       ),
     );
   }

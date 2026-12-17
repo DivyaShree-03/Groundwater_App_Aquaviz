@@ -149,5 +149,89 @@ void main() {
         ['1'],
       );
     });
+
+    test('parses ThirtyDayForecastResponse with latest date and feature metadata', () {
+      final resp = ThirtyDayForecastResponse.fromJson({
+        'source': 'NWDP',
+        'station_id': 'NWDP_TAM_81B3D505D4A6',
+        'station_name': 'A. Karisalkulam Kuruvikulam Tenkasi Tamil Nadu',
+        'district': 'Tenkasi',
+        'state': 'Tamil Nadu',
+        'forecast_type': '30_day',
+        'actual_data': [
+          {'date': '2026-12-16', 'gwl': -5.978, 'readings_count': 4},
+        ],
+        'latest_observation': {
+          'date': '2026-12-16',
+          'groundwater_level_m': -5.978,
+        },
+        'forecast': {
+          'forecast_horizon_days': 30,
+          'predicted_groundwater_level_m': -6.343260765075684,
+          'forecast_timestamp': '2027-01-15',
+          'method': 'xgboost',
+          'unit': 'metres',
+        },
+        'feature_metadata': {
+          'feature_count': 14,
+          'daily_observations': 90,
+          'calendar_days': 90,
+        },
+      });
+
+      expect(resp.source, 'NWDP');
+      expect(resp.forecastType, '30_day');
+      expect(resp.actualData.length, 1);
+      expect(resp.latestObservation.rawTimestamp, '2026-12-16');
+      expect(resp.latestObservation.timestamp, DateTime(2026, 12, 16));
+      expect(resp.latestObservation.groundwaterLevelM, -5.978);
+      expect(resp.forecast.forecastHorizonDays, 30);
+      expect(resp.forecast.method, 'xgboost');
+      expect(resp.forecast.unit, 'metres');
+      expect(resp.forecast.forecastTimestamp, DateTime(2027, 1, 15));
+      expect(resp.featureMetadata.featureCount, 14);
+      expect(resp.featureMetadata.dailyObservations, 90);
+      expect(resp.featureMetadata.calendarDays, 90);
+    });
+
+    test('parses StationDayPairResponse including null today or null yesterday', () {
+      final both = StationDayPairResponse.fromJson({
+        'source': 'NWDP',
+        'station_id': 'NWDP_KER_01',
+        'station_name': 'Kottayam Test',
+        'state': 'Kerala',
+        'district': 'KOTTAYAM',
+        'today': {'gwl': -3.68, 'timestamp': '2026-12-17T18:00:00'},
+        'yesterday': {'gwl': -3.72, 'timestamp': '2026-12-16T18:00:00'},
+      });
+      expect(both.today?.gwl, -3.68);
+      expect(both.today?.timestamp, DateTime(2026, 12, 17, 18, 0));
+      expect(both.yesterday?.gwl, -3.72);
+      expect(both.yesterday?.timestamp, DateTime(2026, 12, 16, 18, 0));
+
+      final missingToday = StationDayPairResponse.fromJson({
+        'source': 'NWDP',
+        'station_id': 'NWDP_KER_01',
+        'station_name': 'Kottayam Test',
+        'state': 'Kerala',
+        'district': 'KOTTAYAM',
+        'today': null,
+        'yesterday': {'gwl': -3.72, 'timestamp': '2026-12-16T18:00:00'},
+      });
+      expect(missingToday.today, isNull);
+      expect(missingToday.yesterday?.gwl, -3.72);
+
+      final missingYesterday = StationDayPairResponse.fromJson({
+        'source': 'NWDP',
+        'station_id': 'NWDP_KER_01',
+        'station_name': 'Kottayam Test',
+        'state': 'Kerala',
+        'district': 'KOTTAYAM',
+        'today': {'gwl': -3.68, 'timestamp': '2026-12-17T18:00:00'},
+        'yesterday': null,
+      });
+      expect(missingYesterday.today?.gwl, -3.68);
+      expect(missingYesterday.yesterday, isNull);
+    });
   });
 }

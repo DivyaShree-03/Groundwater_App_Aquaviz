@@ -4,12 +4,20 @@ from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+import pandas as pd
+
 from app.services.forecast_cache import get_cached_station_history
 from app.services.nwdp_collector import (
     METADATA_DIR,
     normalize_state_filename,
 )
 from app.services.persistence_forecaster import forecast_7_day
+from app.services.daily_feature_service import (
+    build_latest_feature_row,
+    aggregate_daily_medians,
+)
+from app.services.xgboost_model_service import get_xgboost_model_bundle
 
 
 def resolve_station(
@@ -86,7 +94,7 @@ async def generate_7_day_forecast(
 
     station_id = station["station_id"]
 
-    # Retrieve the shared 60-day history.
+    # Retrieve shared historical data.
     history = await get_cached_station_history(
         state_name=state_name,
         station_id=station_id,
@@ -184,5 +192,178 @@ async def generate_7_day_forecast(
         "forecast": {
             **forecast,
             "forecast_timestamp": forecast_timestamp.isoformat(),
+        },
+    }
+
+
+
+async def generate_30_day_forecast(
+    state_name: str,
+    district: str,
+    station_name: str,
+) -> dict[str, Any]:
+    """
+    Generate a 30-day groundwater forecast using XGBoost
+    and return the previous 30 calendar days of actual data.
+    """
+
+    # 1. Resolve station metadata.
+    station = resolve_station(
+        state_name=state_name,
+        district=district,
+        station_name=station_name,
+    )
+
+    station_id = station["station_id"]
+
+    # 2. Retrieve shared historical data.
+    history = await get_cached_station_history(
+        state_name=state_name,
+        station_id=station_id,
+    )
+
+    observations = history.get("data", [])
+
+    if not observations:
+        raise ValueError(
+            "No groundwater observations are available for this station."
+        )
+
+    # 3. Generate the 14 features.
+    feature_result = build_latest_feature_row(history)
+    feature_values = feature_result["features"]
+
+    # 4. Retrieve the loaded XGBoost model.
+    bundle = get_xgboost_model_bundle()
+    model = bundle["model"]
+    feature_columns = bundle["features"]
+
+    # 5. Prepare model input in training feature order.
+    input_values = []
+
+    for feature_name in feature_columns:
+        value = feature_values.get(feature_name)
+
+        if value is None:
+            input_values.append(np.nan)
+        else:
+            numeric_value = float(value)
+
+            if not np.isfinite(numeric_value):
+                input_values.append(np.nan)
+            else:
+                input_values.append(numeric_value)
+
+    model_input = pd.DataFrame(
+        [input_values],
+        columns=feature_columns,
+    )
+
+    # 6. Generate the 30-day prediction.
+    prediction = float(model.predict(model_input)[0])
+
+    if not np.isfinite(prediction):
+        raise ValueError(
+            "The XGBoost model returned an invalid prediction."
+        )
+
+    # 7. Identify forecast origin.
+    forecast_origin = datetime.fromisoformat(
+        feature_result["forecast_origin"]
+    )
+
+    # Previous 30 calendar days, including forecast origin.
+    actual_start_date = (
+        forecast_origin.date() - timedelta(days=29)
+    )
+
+    actual_end_date = forecast_origin.date()
+
+    # 8. Keep only valid observations in the actual-data window.
+    valid_observations = []
+
+    for item in observations:
+        try:
+            timestamp = parse_timestamp(item["timestamp"])
+            gwl = float(item["gwl"])
+
+            if not np.isfinite(gwl):
+                continue
+
+            if not (-50 <= gwl <= 1):
+                continue
+
+            if not (
+                actual_start_date
+                <= timestamp.date()
+                <= actual_end_date
+            ):
+                continue
+
+            valid_observations.append({
+                "timestamp": timestamp.isoformat(),
+                "gwl": gwl,
+            })
+
+        except (ValueError, TypeError, KeyError):
+            continue
+
+    # 9. Calculate daily medians.
+    daily_medians = aggregate_daily_medians(
+        valid_observations
+    )
+
+    daily_reading_counts = {}
+
+    for item in valid_observations:
+        observation_date = datetime.fromisoformat(
+            item["timestamp"]
+        ).date()
+
+        daily_reading_counts[observation_date] = (
+            daily_reading_counts.get(observation_date, 0) + 1
+        )
+
+    actual_data = []
+
+    for observation_date, daily_median in sorted(
+        daily_medians.items()
+    ):
+        actual_data.append({
+            "date": observation_date.isoformat(),
+            "gwl": round(daily_median, 3),
+            "readings_count": daily_reading_counts[observation_date],
+        })
+
+    # 10. Forecast date.
+    forecast_timestamp = (
+        forecast_origin + timedelta(days=30)
+    )
+
+    # 11. Return combined response.
+    return {
+        "station_id": station_id,
+        "station_name": history["station_name"],
+        "district": district,
+        "state": state_name,
+        "forecast_type": "30_day",
+        "actual_data": actual_data,
+        "latest_observation": {
+            "date": actual_end_date.isoformat(),
+            "groundwater_level_m": feature_values[
+                "groundwater_level_m"
+            ],
+        },
+        "forecast": {
+            "forecast_horizon_days": 30,
+            "predicted_groundwater_level_m": prediction,
+            "forecast_timestamp": forecast_timestamp.date().isoformat(),
+            "method": "xgboost",
+            "unit": bundle["prediction_unit"],
+        },
+        "feature_metadata": {
+            "feature_count": len(feature_columns),
+            "daily_observations": feature_result["daily_observations"],
+            "calendar_days": feature_result["calendar_days"],
         },
     }

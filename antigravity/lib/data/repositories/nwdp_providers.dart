@@ -138,3 +138,31 @@ final sevenDayForecastProvider =
         stationName: query.stationName,
       );
 });
+
+/// Reads the 30-day XGBoost groundwater forecast and historical daily
+/// `actual_data` from `GET /api/v1/forecast/stations/30-day`.
+final thirtyDayForecastProvider =
+    FutureProvider.family<ThirtyDayForecastResponse, ForecastStationQuery>(
+        (ref, query) async {
+  return ref.watch(nwdpRemoteDataSourceProvider).fetchThirtyDayForecast(
+        stateName: query.stateName,
+        district: query.district,
+        stationName: query.stationName,
+      );
+});
+
+typedef StationDayPairQuery = ({
+  String stateName,
+  String stationId,
+});
+
+/// Lazily reads exact calendar-day Today & Yesterday observations for a
+/// clicked map station from `GET /api/v1/nwdp/station-observations/day-pair`.
+final stationDayPairProvider =
+    FutureProvider.family<StationDayPairResponse, StationDayPairQuery>(
+        (ref, query) async {
+  return ref.watch(nwdpRemoteDataSourceProvider).fetchStationDayPair(
+        stateName: query.stateName,
+        stationId: query.stationId,
+      );
+});

@@ -111,33 +111,101 @@ class NwdpRemoteDataSource {
     required String district,
     required String stationName,
   }) async {
+    return _fetchStationForecast(
+      path: '/api/v1/forecast/stations/7-day',
+      stateName: stateName,
+      district: district,
+      stationName: stationName,
+      parser: SevenDayForecastResponse.fromJson,
+    );
+  }
+
+  Future<ThirtyDayForecastResponse> fetchThirtyDayForecast({
+    required String stateName,
+    required String district,
+    required String stationName,
+  }) async {
+    return _fetchStationForecast(
+      path: '/api/v1/forecast/stations/30-day',
+      stateName: stateName,
+      district: district,
+      stationName: stationName,
+      parser: ThirtyDayForecastResponse.fromJson,
+    );
+  }
+
+  Future<StationDayPairResponse> fetchStationDayPair({
+    required String stateName,
+    required String stationId,
+  }) async {
     try {
       final response = await _dio.get<dynamic>(
-        '/api/v1/forecast/stations/7-day',
+        '/api/v1/nwdp/station-observations/day-pair',
+        queryParameters: {
+          'state_name': stateName.trim(),
+          'station_id': stationId.trim(),
+        },
+        options: Options(
+          receiveTimeout: const Duration(seconds: 90),
+        ),
+      );
+      final data = response.data;
+      if (response.statusCode == 200 && data is Map<String, dynamic>) {
+        return StationDayPairResponse.fromJson(data);
+      }
+      throw NwdpApiException(
+        statusCode: response.statusCode,
+        message: 'Unexpected day-pair observations response format',
+      );
+    } on DioException catch (e) {
+      throw _unwrapDioException(e, fallbackMessage: 'Day-pair request failed');
+    }
+  }
+
+  Future<T> _fetchStationForecast<T>({
+    required String path,
+    required String stateName,
+    required String district,
+    required String stationName,
+    required T Function(Map<String, dynamic>) parser,
+  }) async {
+    try {
+      final response = await _dio.get<dynamic>(
+        path,
         queryParameters: {
           'state_name': stateName.trim(),
           'district': district.trim(),
           'station_name': stationName.trim(),
         },
+        options: Options(
+          receiveTimeout: const Duration(seconds: 90),
+        ),
       );
       final data = response.data;
       if (response.statusCode == 200 && data is Map<String, dynamic>) {
-        return SevenDayForecastResponse.fromJson(data);
+        return parser(data);
       }
       throw NwdpApiException(
         statusCode: response.statusCode,
-        message: 'Unexpected /api/v1/forecast/stations/7-day response format',
+        message: 'Unexpected $path response format',
       );
     } on DioException catch (e) {
-      final statusCode = e.response?.statusCode;
-      final body = e.response?.data;
-      String message = 'Forecast request failed';
-      if (body is Map<String, dynamic> && body['detail'] != null) {
-        message = body['detail'].toString();
-      } else if (e.message != null && e.message!.trim().isNotEmpty) {
-        message = e.message!.trim();
-      }
-      throw NwdpApiException(statusCode: statusCode, message: message);
+      throw _unwrapDioException(e, fallbackMessage: 'Forecast request failed');
     }
+  }
+
+  NwdpApiException _unwrapDioException(
+    DioException e, {
+    required String fallbackMessage,
+  }) {
+    final statusCode = e.response?.statusCode;
+    final body = e.response?.data;
+    String message = fallbackMessage;
+    if (body is Map<String, dynamic> && body['detail'] != null) {
+      message = body['detail'].toString();
+    } else if (e.message != null && e.message!.trim().isNotEmpty) {
+      message = e.message!.trim();
+    }
+    return NwdpApiException(statusCode: statusCode, message: message);
   }
 }

@@ -4,6 +4,7 @@ import json
 from datetime import datetime, timedelta
 from pathlib import Path
 from typing import Any
+from collections import defaultdict #temp
 
 from app.services.nwdp_client import (
     create_nwdp_client,
@@ -16,7 +17,7 @@ from app.services.nwdp_collector import (
 )
 
 
-HISTORY_WINDOW_DAYS = 60
+HISTORY_WINDOW_DAYS = 90 
 
 
 async def fetch_station_history(
@@ -127,6 +128,39 @@ async def get_station_history(
         item for item in observations
         if window_start <= item["timestamp"] <= now
     ]
+    #temp strt
+    timestamp_groups = defaultdict(list)
+
+    for item in filtered_observations:
+        timestamp_groups[item["timestamp"]].append(item)
+
+    duplicate_timestamps = {
+        timestamp: items
+        for timestamp, items in timestamp_groups.items()
+        if len(items) > 1
+    }
+
+    conflicting_duplicates = {
+        timestamp: items
+        for timestamp, items in duplicate_timestamps.items()
+        if len({item["gwl"] for item in items}) > 1
+    }
+
+    print("\nRAW RESOURCE OVERLAP CHECK")
+    print("--------------------------")
+    print("Total duplicate timestamps:", len(duplicate_timestamps))
+    print("Conflicting duplicate timestamps:", len(conflicting_duplicates))
+
+    for timestamp, items in list(duplicate_timestamps.items())[:5]:
+        print(f"\nTimestamp: {timestamp}")
+
+        for item in items:
+            print(
+                f"  Resource: {item['resource_id']}, "
+                f"GWL: {item['gwl']}"
+            )
+    #temp end
+
 
     # Remove duplicate observations when resources overlap.
     unique_observations = {}

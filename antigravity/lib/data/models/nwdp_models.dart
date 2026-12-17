@@ -460,7 +460,7 @@ class ForecastLatestObservation {
   final double groundwaterLevelM;
 
   factory ForecastLatestObservation.fromJson(Map<String, dynamic> json) {
-    final rawTs = (json['timestamp'] ?? '').toString().trim();
+    final rawTs = (json['timestamp'] ?? json['date'] ?? '').toString().trim();
     final level = parseNwdpDouble(json['groundwater_level_m']);
     if (level == null) {
       throw const FormatException('Missing latest_observation.groundwater_level_m');
@@ -556,6 +556,179 @@ class SevenDayForecastResponse {
       actualData: actualData,
       latestObservation: ForecastLatestObservation.fromJson(latestMap),
       forecast: PersistenceForecastDetail.fromJson(forecastMap),
+    );
+  }
+}
+
+class ThirtyDayForecastDetail {
+  const ThirtyDayForecastDetail({
+    required this.forecastHorizonDays,
+    required this.predictedGroundwaterLevelM,
+    required this.rawForecastTimestamp,
+    this.forecastTimestamp,
+    required this.method,
+    required this.unit,
+  });
+
+  final int forecastHorizonDays;
+  final double predictedGroundwaterLevelM;
+  final String rawForecastTimestamp;
+  final DateTime? forecastTimestamp;
+  final String method;
+  final String unit;
+
+  factory ThirtyDayForecastDetail.fromJson(Map<String, dynamic> json) {
+    final predicted = parseNwdpDouble(json['predicted_groundwater_level_m']);
+    if (predicted == null) {
+      throw const FormatException('Missing forecast.predicted_groundwater_level_m');
+    }
+    final rawTs = (json['forecast_timestamp'] ?? '').toString().trim();
+    return ThirtyDayForecastDetail(
+      forecastHorizonDays:
+          parseNwdpInt(json['forecast_horizon_days'], fallback: 30),
+      predictedGroundwaterLevelM: predicted,
+      rawForecastTimestamp: rawTs,
+      forecastTimestamp: parseNwdpTimestamp(rawTs),
+      method: (json['method'] ?? 'xgboost').toString().trim(),
+      unit: (json['unit'] ?? 'metres').toString().trim(),
+    );
+  }
+}
+
+class ThirtyDayForecastFeatureMetadata {
+  const ThirtyDayForecastFeatureMetadata({
+    required this.featureCount,
+    required this.dailyObservations,
+    required this.calendarDays,
+  });
+
+  final int featureCount;
+  final int dailyObservations;
+  final int calendarDays;
+
+  factory ThirtyDayForecastFeatureMetadata.fromJson(Map<String, dynamic> json) {
+    return ThirtyDayForecastFeatureMetadata(
+      featureCount: parseNwdpInt(json['feature_count']),
+      dailyObservations: parseNwdpInt(json['daily_observations']),
+      calendarDays: parseNwdpInt(json['calendar_days']),
+    );
+  }
+}
+
+class ThirtyDayForecastResponse {
+  const ThirtyDayForecastResponse({
+    required this.source,
+    required this.stationId,
+    required this.stationName,
+    required this.district,
+    required this.state,
+    required this.forecastType,
+    required this.actualData,
+    required this.latestObservation,
+    required this.forecast,
+    required this.featureMetadata,
+  });
+
+  final String source;
+  final String stationId;
+  final String stationName;
+  final String district;
+  final String state;
+  final String forecastType;
+  final List<ForecastActualPoint> actualData;
+  final ForecastLatestObservation latestObservation;
+  final ThirtyDayForecastDetail forecast;
+  final ThirtyDayForecastFeatureMetadata featureMetadata;
+
+  factory ThirtyDayForecastResponse.fromJson(Map<String, dynamic> json) {
+    final rawActual = json['actual_data'] as List<dynamic>? ?? const [];
+    final actualData = rawActual
+        .whereType<Map<String, dynamic>>()
+        .map(ForecastActualPoint.fromJsonOrNull)
+        .whereType<ForecastActualPoint>()
+        .toList();
+
+    final latestMap = json['latest_observation'];
+    final forecastMap = json['forecast'];
+    if (latestMap is! Map<String, dynamic> ||
+        forecastMap is! Map<String, dynamic>) {
+      throw const FormatException('Incomplete 30-day forecast payload');
+    }
+
+    final metaRaw = json['feature_metadata'];
+    return ThirtyDayForecastResponse(
+      source: (json['source'] ?? 'NWDP').toString().trim(),
+      stationId: (json['station_id'] ?? '').toString().trim(),
+      stationName: (json['station_name'] ?? '').toString().trim(),
+      district: (json['district'] ?? '').toString().trim(),
+      state: (json['state'] ?? '').toString().trim(),
+      forecastType: (json['forecast_type'] ?? '30_day').toString().trim(),
+      actualData: actualData,
+      latestObservation: ForecastLatestObservation.fromJson(latestMap),
+      forecast: ThirtyDayForecastDetail.fromJson(forecastMap),
+      featureMetadata: metaRaw is Map<String, dynamic>
+          ? ThirtyDayForecastFeatureMetadata.fromJson(metaRaw)
+          : const ThirtyDayForecastFeatureMetadata(
+              featureCount: 0,
+              dailyObservations: 0,
+              calendarDays: 0,
+            ),
+    );
+  }
+}
+
+class StationDailyObservation {
+  const StationDailyObservation({
+    required this.gwl,
+    required this.rawTimestamp,
+    this.timestamp,
+  });
+
+  final double gwl;
+  final String rawTimestamp;
+  final DateTime? timestamp;
+
+  static StationDailyObservation? fromJsonOrNull(dynamic raw) {
+    if (raw is! Map<String, dynamic>) return null;
+    final gwl = parseNwdpDouble(raw['gwl']);
+    final rawTs = (raw['timestamp'] ?? '').toString().trim();
+    if (gwl == null) return null;
+    return StationDailyObservation(
+      gwl: gwl,
+      rawTimestamp: rawTs,
+      timestamp: parseNwdpTimestamp(rawTs),
+    );
+  }
+}
+
+class StationDayPairResponse {
+  const StationDayPairResponse({
+    required this.source,
+    required this.stationId,
+    required this.stationName,
+    required this.state,
+    this.district,
+    this.today,
+    this.yesterday,
+  });
+
+  final String source;
+  final String stationId;
+  final String stationName;
+  final String state;
+  final String? district;
+  final StationDailyObservation? today;
+  final StationDailyObservation? yesterday;
+
+  factory StationDayPairResponse.fromJson(Map<String, dynamic> json) {
+    return StationDayPairResponse(
+      source: (json['source'] ?? 'NWDP').toString().trim(),
+      stationId: (json['station_id'] ?? '').toString().trim(),
+      stationName: (json['station_name'] ?? '').toString().trim(),
+      state: (json['state'] ?? '').toString().trim(),
+      district: json['district']?.toString().trim(),
+      today: StationDailyObservation.fromJsonOrNull(json['today']),
+      yesterday: StationDailyObservation.fromJsonOrNull(json['yesterday']),
     );
   }
 }

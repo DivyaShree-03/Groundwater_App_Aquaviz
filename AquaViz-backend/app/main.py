@@ -5,7 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.api.routes.nwdp import router as nwdp_router
 from app.api.routes.forecast import router as forecast_router
-
+from app.services.xgboost_model_service import load_xgboost_model
 from app.services.nwdp_scheduler import nwdp_scheduler
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -15,6 +15,11 @@ async def lifespan(app: FastAPI):
 
     # STARTUP
     print("Starting AquaViz backend...")
+
+    # Load the 30-day XGBoost model once.
+    load_xgboost_model()
+
+    print("XGBoost model initialized.")
 
     # Start NWDP background scheduler.
     # Initial country-wide refresh runs automatically.

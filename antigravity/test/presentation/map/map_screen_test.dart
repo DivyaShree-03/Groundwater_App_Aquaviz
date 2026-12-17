@@ -203,4 +203,68 @@ void main() {
     expect(find.textContaining('Specific Yield:'), findsNothing);
     expect(find.textContaining('Area:'), findsNothing);
   });
+
+  testWidgets(
+      'MapScreen station popup lazily loads TODAY and YESTERDAY day-pair observations',
+      (tester) async {
+    tester.view.physicalSize = const Size(1000, 800);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+
+    int dayPairCalls = 0;
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          app_map.mapControllerProvider.overrideWith(_FakeMapController.new),
+          nwdpStatesProvider.overrideWith(
+            (ref) async => const NwdpStatesResponse(
+              source: 'NWDP',
+              totalStates: 1,
+              states: ['Kerala'],
+            ),
+          ),
+          stationDayPairProvider.overrideWith(
+            (ref, query) async {
+              dayPairCalls++;
+              return StationDayPairResponse(
+                source: 'NWDP',
+                stationId: query.stationId,
+                stationName: 'Test Station',
+                state: query.stateName,
+                district: 'Ernakulam',
+                today: null,
+                yesterday: StationDailyObservation(
+                  gwl: -3.72,
+                  rawTimestamp: '2026-12-16T18:00:00',
+                  timestamp: DateTime(2026, 12, 16, 18, 0),
+                ),
+              );
+            },
+          ),
+        ],
+        child: const MaterialApp(home: MapScreen(showAppBar: false)),
+      ),
+    );
+
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    // Day-pair must NOT be called before clicking a station marker.
+    expect(dayPairCalls, 0);
+
+    final pinFinder = find.byIcon(Icons.location_on);
+    expect(pinFinder, findsOneWidget);
+
+    await tester.tap(pinFinder);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 500));
+
+    expect(dayPairCalls, 1);
+    expect(find.text('TODAY'), findsOneWidget);
+    expect(find.text('YESTERDAY'), findsOneWidget);
+    expect(find.text('No observation available'), findsOneWidget);
+    expect(find.text('-3.72 m'), findsOneWidget);
+    expect(find.textContaining('16 Dec 2026'), findsOneWidget);
+  });
 }

@@ -27,12 +27,15 @@ class ResearchersDashboardView extends ConsumerStatefulWidget {
       _ResearchersDashboardViewState();
 }
 
+enum _ForecastHorizon { sevenDays, thirtyDays }
+
 class _ResearchersDashboardViewState
     extends ConsumerState<ResearchersDashboardView> {
   String _selectedState = 'Kerala';
   String? _selectedDistrict;
   String? _selectedBlockCode;
   String? _selectedStationId;
+  _ForecastHorizon _horizon = _ForecastHorizon.sevenDays;
 
   @override
   Widget build(BuildContext context) {
@@ -102,19 +105,24 @@ class _ResearchersDashboardViewState
       keralaBlocks: blocks,
     );
 
-    final AsyncValue<SevenDayForecastResponse>? forecastAsync =
-        selectedStation != null &&
-                selectedStation.district.trim().isNotEmpty &&
-                selectedStation.station.trim().isNotEmpty
-            ? ref.watch(
-                sevenDayForecastProvider(
-                  (
-                    stateName: effectiveState,
-                    district: selectedStation.district,
-                    stationName: selectedStation.station,
-                  ),
-                ),
-              )
+    final bool canRequestForecast = selectedStation != null &&
+        selectedStation.district.trim().isNotEmpty &&
+        selectedStation.station.trim().isNotEmpty;
+    final ForecastStationQuery? forecastQuery = canRequestForecast
+        ? (
+            stateName: effectiveState,
+            district: selectedStation.district,
+            stationName: selectedStation.station,
+          )
+        : null;
+
+    final AsyncValue<SevenDayForecastResponse>? sevenDayForecastAsync =
+        forecastQuery != null && _horizon == _ForecastHorizon.sevenDays
+            ? ref.watch(sevenDayForecastProvider(forecastQuery))
+            : null;
+    final AsyncValue<ThirtyDayForecastResponse>? thirtyDayForecastAsync =
+        forecastQuery != null && _horizon == _ForecastHorizon.thirtyDays
+            ? ref.watch(thirtyDayForecastProvider(forecastQuery))
             : null;
 
     final summary = summaryAsync.valueOrNull;
@@ -202,17 +210,19 @@ class _ResearchersDashboardViewState
             ),
             const SizedBox(height: AppTheme.spacingM),
 
-            // Forecast Horizon bar (7 Days enabled, 30 Days disabled/unavailable)
+            // Forecast Horizon bar (7 Days Persistence, 30 Days XGBoost)
             _buildHorizonBar(context),
             const SizedBox(height: AppTheme.spacingM),
 
-            // Primary 7-Day Forecast Panel + Groundwater Trend Pair
+            // Primary Forecast Panel + Groundwater Trend Pair
             BreakpointBuilder(
               builder: (context, sizeClass) {
                 final forecastCard = _buildForecastCard(
                   context,
+                  horizon: _horizon,
                   selectedStation: selectedStation,
-                  forecastAsync: forecastAsync,
+                  sevenDayAsync: sevenDayForecastAsync,
+                  thirtyDayAsync: thirtyDayForecastAsync,
                 );
                 final trendCard = _buildTrendCard(
                   context,
@@ -368,11 +378,92 @@ class _ResearchersDashboardViewState
 
   Widget _buildForecastCard(
     BuildContext context, {
+    required _ForecastHorizon horizon,
     required NwdpStation? selectedStation,
-    required AsyncValue<SevenDayForecastResponse>? forecastAsync,
+    required AsyncValue<SevenDayForecastResponse>? sevenDayAsync,
+    required AsyncValue<ThirtyDayForecastResponse>? thirtyDayAsync,
   }) {
     final theme = Theme.of(context);
     final accent = StakeholderRole.researchers.accentColor;
+
+    final String? sourceLabel = horizon == _ForecastHorizon.sevenDays
+        ? sevenDayAsync?.valueOrNull?.source
+        : thirtyDayAsync?.valueOrNull?.source;
+
+    Widget buildLoading() => const Padding(
+          padding: EdgeInsets.symmetric(vertical: 32),
+          child: Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CircularProgressIndicator(),
+                SizedBox(height: 12),
+                Text('Loading forecast…'),
+              ],
+            ),
+          ),
+        );
+
+    Widget buildError(Object error) {
+      final String detailText =
+          error is NwdpApiException ? error.message : error.toString();
+      final String titleText = error is NwdpApiException &&
+              error.statusCode == 422
+          ? 'Insufficient station data (422)'
+          : (error is NwdpApiException && error.statusCode == 404
+              ? 'Station not found (404)'
+              : 'Forecast unavailable');
+      return DataUnavailableNotice(
+        icon: Icons.error_outline,
+        title: titleText,
+        message: detailText,
+      );
+    }
+
+    const emptyNotice = DataUnavailableNotice(
+      icon: Icons.info_outline,
+      title: 'No observations available',
+      message:
+          'The backend returned no historical daily observations for this station.',
+    );
+
+    final Widget body;
+    if (selectedStation == null) {
+      body = const DataUnavailableNotice(
+        icon: Icons.sensors_outlined,
+        title: 'Select a station to view forecast.',
+        message:
+            'Choose a State, District, and Station (Optional) above to load observed daily history and the selected forecast.',
+      );
+    } else if (horizon == _ForecastHorizon.sevenDays) {
+      body = (sevenDayAsync == null)
+          ? buildLoading()
+          : sevenDayAsync.when(
+              loading: buildLoading,
+              error: (error, _) => buildError(error),
+              data: (resp) {
+                if (resp.actualData.isEmpty) return emptyNotice;
+                return _ForecastChartBody.fromSevenDay(
+                  response: resp,
+                  accentColor: accent,
+                );
+              },
+            );
+    } else {
+      body = (thirtyDayAsync == null)
+          ? buildLoading()
+          : thirtyDayAsync.when(
+              loading: buildLoading,
+              error: (error, _) => buildError(error),
+              data: (resp) {
+                if (resp.actualData.isEmpty) return emptyNotice;
+                return _ForecastChartBody.fromThirtyDay(
+                  response: resp,
+                  accentColor: accent,
+                );
+              },
+            );
+    }
 
     return CustomCard(
       child: Column(
@@ -390,7 +481,7 @@ class _ResearchersDashboardViewState
                   ),
                 ),
               ),
-              if (forecastAsync?.valueOrNull != null)
+              if (sourceLabel != null)
                 Container(
                   padding:
                       const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
@@ -399,7 +490,7 @@ class _ResearchersDashboardViewState
                     borderRadius: BorderRadius.circular(12),
                   ),
                   child: Text(
-                    'Source: ${forecastAsync!.valueOrNull!.source}',
+                    'Source: $sourceLabel',
                     style: theme.textTheme.labelSmall?.copyWith(
                       color: accent,
                       fontWeight: FontWeight.bold,
@@ -409,59 +500,7 @@ class _ResearchersDashboardViewState
             ],
           ),
           const SizedBox(height: AppTheme.spacingM),
-          if (selectedStation == null || forecastAsync == null)
-            const DataUnavailableNotice(
-              icon: Icons.sensors_outlined,
-              title: 'Select a station to view the 7-day forecast.',
-              message:
-                  'Choose a State, District, and Station (Optional) above to load observed daily history and the 7-day persistence forecast.',
-            )
-          else
-            forecastAsync.when(
-              loading: () => const Padding(
-                padding: EdgeInsets.symmetric(vertical: 32),
-                child: Center(
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      CircularProgressIndicator(),
-                      SizedBox(height: 12),
-                      Text('Loading forecast…'),
-                    ],
-                  ),
-                ),
-              ),
-              error: (error, _) {
-                final String detailText = error is NwdpApiException
-                    ? error.message
-                    : error.toString();
-                final String titleText = error is NwdpApiException &&
-                        error.statusCode == 422
-                    ? 'Insufficient station data (422)'
-                    : (error is NwdpApiException && error.statusCode == 404
-                        ? 'Station not found (404)'
-                        : 'Forecast unavailable');
-                return DataUnavailableNotice(
-                  icon: Icons.error_outline,
-                  title: titleText,
-                  message: detailText,
-                );
-              },
-              data: (resp) {
-                if (resp.actualData.isEmpty) {
-                  return const DataUnavailableNotice(
-                    icon: Icons.info_outline,
-                    title: 'No observations available',
-                    message:
-                        'The backend returned no historical daily observations for this station.',
-                  );
-                }
-                return _SevenDayForecastBody(
-                  response: resp,
-                  accentColor: accent,
-                );
-              },
-            ),
+          body,
         ],
       ),
     );
@@ -716,27 +755,40 @@ class _ResearchersDashboardViewState
             children: [
               ChoiceChip(
                 label: const Text('7 Days'),
-                selected: true,
+                selected: _horizon == _ForecastHorizon.sevenDays,
                 selectedColor: accent.withValues(alpha: 0.18),
                 labelStyle: theme.textTheme.labelMedium?.copyWith(
-                  color: accent,
-                  fontWeight: FontWeight.bold,
+                  color: _horizon == _ForecastHorizon.sevenDays ? accent : null,
+                  fontWeight: _horizon == _ForecastHorizon.sevenDays
+                      ? FontWeight.bold
+                      : FontWeight.normal,
                 ),
-                onSelected: (_) {},
+                onSelected: (_) {
+                  if (_horizon != _ForecastHorizon.sevenDays) {
+                    setState(() => _horizon = _ForecastHorizon.sevenDays);
+                  }
+                },
               ),
-              Tooltip(
-                message: '30-day forecast endpoint is not available',
-                child: ChoiceChip(
-                  label: const Text('30 Days'),
-                  selected: false,
-                  labelStyle: theme.textTheme.labelMedium?.copyWith(
-                    color: Colors.grey,
-                  ),
-                  onSelected: null,
+              ChoiceChip(
+                label: const Text('30 Days'),
+                selected: _horizon == _ForecastHorizon.thirtyDays,
+                selectedColor: accent.withValues(alpha: 0.18),
+                labelStyle: theme.textTheme.labelMedium?.copyWith(
+                  color: _horizon == _ForecastHorizon.thirtyDays ? accent : null,
+                  fontWeight: _horizon == _ForecastHorizon.thirtyDays
+                      ? FontWeight.bold
+                      : FontWeight.normal,
                 ),
+                onSelected: (_) {
+                  if (_horizon != _ForecastHorizon.thirtyDays) {
+                    setState(() => _horizon = _ForecastHorizon.thirtyDays);
+                  }
+                },
               ),
               Text(
-                '30-day horizon unavailable',
+                _horizon == _ForecastHorizon.sevenDays
+                    ? 'Persistence baseline'
+                    : 'XGBoost 30-day model',
                 style: theme.textTheme.labelSmall,
               ),
             ],
@@ -938,14 +990,95 @@ class _ResearchersDashboardViewState
   }
 }
 
-class _SevenDayForecastBody extends StatelessWidget {
-  const _SevenDayForecastBody({
-    required this.response,
+class _ForecastChartBody extends StatelessWidget {
+  const _ForecastChartBody({
+    super.key,
+    required this.horizonDays,
+    required this.bannerTitle,
+    required this.stationName,
+    required this.district,
+    required this.actualData,
+    required this.latestLevelM,
+    required this.latestObservationLabel,
+    required this.predictedLevelM,
+    required this.forecastTimestamp,
+    required this.rawForecastTimestamp,
+    required this.methodLabel,
     required this.accentColor,
+    this.historicalDailyObservationsCount,
   });
 
-  final SevenDayForecastResponse response;
+  factory _ForecastChartBody.fromSevenDay({
+    required SevenDayForecastResponse response,
+    required Color accentColor,
+  }) {
+    final latestObs = response.latestObservation;
+    final latestObsLabel = latestObs.timestamp != null
+        ? DateFormat('dd MMM yyyy, HH:mm').format(latestObs.timestamp!)
+        : latestObs.rawTimestamp;
+    final method = response.forecast.method.toLowerCase() == 'persistence'
+        ? 'Persistence'
+        : StakeholderAnalyticsHelper.toTitleCase(response.forecast.method);
+    return _ForecastChartBody(
+      key: ValueKey('forecast_chart_7d_${response.stationId}'),
+      horizonDays: 7,
+      bannerTitle: '7-Day Forecast',
+      stationName: response.stationName,
+      district: response.district,
+      actualData: response.actualData,
+      latestLevelM: latestObs.groundwaterLevelM,
+      latestObservationLabel: latestObsLabel,
+      predictedLevelM: response.forecast.predictedGroundwaterLevelM,
+      forecastTimestamp: response.forecast.forecastTimestamp,
+      rawForecastTimestamp: response.forecast.rawForecastTimestamp,
+      methodLabel: method,
+      accentColor: accentColor,
+    );
+  }
+
+  factory _ForecastChartBody.fromThirtyDay({
+    required ThirtyDayForecastResponse response,
+    required Color accentColor,
+  }) {
+    final latestObs = response.latestObservation;
+    final latestObsLabel = latestObs.timestamp != null
+        ? DateFormat('dd MMM yyyy').format(latestObs.timestamp!)
+        : latestObs.rawTimestamp;
+    final method = response.forecast.method.toLowerCase() == 'xgboost'
+        ? 'XGBoost'
+        : StakeholderAnalyticsHelper.toTitleCase(response.forecast.method);
+    return _ForecastChartBody(
+      key: ValueKey('forecast_chart_30d_${response.stationId}'),
+      horizonDays: 30,
+      bannerTitle: '30-Day Forecast',
+      stationName: response.stationName,
+      district: response.district,
+      actualData: response.actualData,
+      latestLevelM: latestObs.groundwaterLevelM,
+      latestObservationLabel: latestObsLabel,
+      predictedLevelM: response.forecast.predictedGroundwaterLevelM,
+      forecastTimestamp: response.forecast.forecastTimestamp,
+      rawForecastTimestamp: response.forecast.rawForecastTimestamp,
+      methodLabel: method,
+      accentColor: accentColor,
+      historicalDailyObservationsCount:
+          response.featureMetadata.dailyObservations,
+    );
+  }
+
+  final int horizonDays;
+  final String bannerTitle;
+  final String stationName;
+  final String district;
+  final List<ForecastActualPoint> actualData;
+  final double latestLevelM;
+  final String latestObservationLabel;
+  final double predictedLevelM;
+  final DateTime? forecastTimestamp;
+  final String rawForecastTimestamp;
+  final String methodLabel;
   final Color accentColor;
+  final int? historicalDailyObservationsCount;
 
   String _formatDateLabel(DateTime? dt, String fallback) {
     if (dt == null) return fallback;
@@ -957,31 +1090,17 @@ class _SevenDayForecastBody extends StatelessWidget {
     return DateFormat('dd MMM').format(dt);
   }
 
-  String _formatTimestamp(DateTime? dt, String fallback) {
-    if (dt == null) return fallback;
-    return DateFormat('dd MMM yyyy, HH:mm').format(dt);
-  }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final actual = response.actualData;
-    final latestObs = response.latestObservation;
-    final forecast = response.forecast;
+    final actual = actualData;
 
     final forecastDateText = _formatDateLabel(
-      forecast.forecastTimestamp,
-      forecast.rawForecastTimestamp,
+      forecastTimestamp,
+      rawForecastTimestamp,
     );
-    final latestObsText = _formatTimestamp(
-      latestObs.timestamp,
-      latestObs.rawTimestamp,
-    );
-    final methodLabel = forecast.method.toLowerCase() == 'persistence'
-        ? 'Persistence'
-        : StakeholderAnalyticsHelper.toTitleCase(forecast.method);
 
-    // Build spots for actual historical data and dashed persistence forecast.
+    // Build spots for actual historical data and dashed future prediction segment.
     final actualSpots = <FlSpot>[
       for (int i = 0; i < actual.length; i++) FlSpot(i.toDouble(), actual[i].gwl),
     ];
@@ -989,18 +1108,18 @@ class _SevenDayForecastBody extends StatelessWidget {
     final forecastSpots = <FlSpot>[
       FlSpot(
         (actual.length - 1).toDouble(),
-        latestObs.groundwaterLevelM,
+        latestLevelM,
       ),
       FlSpot(
         forecastX.toDouble(),
-        forecast.predictedGroundwaterLevelM,
+        predictedLevelM,
       ),
     ];
 
     final allValues = <double>[
       for (final p in actual) p.gwl,
-      latestObs.groundwaterLevelM,
-      forecast.predictedGroundwaterLevelM,
+      latestLevelM,
+      predictedLevelM,
     ];
     final double rawMin = allValues.reduce(math.min);
     final double rawMax = allValues.reduce(math.max);
@@ -1008,11 +1127,13 @@ class _SevenDayForecastBody extends StatelessWidget {
     final double padding = span < 0.2 ? 0.5 : span * 0.25;
     final double minY = rawMin - padding;
     final double maxY = rawMax + padding;
+    final int labelStep =
+        actual.length <= 6 ? 1 : (actual.length / 4).ceil().clamp(2, 10);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // 7-Day Forecast Summary Banner
+        // Forecast Summary Banner
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(AppTheme.spacingM),
@@ -1025,7 +1146,7 @@ class _SevenDayForecastBody extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                '7-Day Forecast',
+                bannerTitle,
                 style: theme.textTheme.labelLarge?.copyWith(
                   color: accentColor,
                   fontWeight: FontWeight.bold,
@@ -1037,7 +1158,7 @@ class _SevenDayForecastBody extends StatelessWidget {
                 textBaseline: TextBaseline.alphabetic,
                 children: [
                   Text(
-                    '${forecast.predictedGroundwaterLevelM.toStringAsFixed(2)} m',
+                    '${predictedLevelM.toStringAsFixed(2)} m',
                     style: theme.textTheme.headlineMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -1056,14 +1177,21 @@ class _SevenDayForecastBody extends StatelessWidget {
                 spacing: 18,
                 runSpacing: 6,
                 children: [
-                  _MetaChip(label: 'Station', value: response.stationName),
-                  _MetaChip(label: 'District', value: response.district),
+                  _MetaChip(label: 'Station', value: stationName),
+                  _MetaChip(label: 'District', value: district),
                   _MetaChip(
                     label: 'Latest observation',
                     value:
-                        '$latestObsText (${latestObs.groundwaterLevelM.toStringAsFixed(2)} m)',
+                        '$latestObservationLabel (${latestLevelM.toStringAsFixed(2)} m)',
                   ),
-                  _MetaChip(label: 'Forecast method', value: methodLabel),
+                  _MetaChip(label: 'Forecast Date', value: forecastDateText),
+                  _MetaChip(label: 'Method', value: methodLabel),
+                  if (historicalDailyObservationsCount != null &&
+                      historicalDailyObservationsCount! > 0)
+                    _MetaChip(
+                      label: 'Historical daily observations',
+                      value: '$historicalDailyObservationsCount',
+                    ),
                 ],
               ),
             ],
@@ -1071,7 +1199,7 @@ class _SevenDayForecastBody extends StatelessWidget {
         ),
         const SizedBox(height: AppTheme.spacingM),
 
-        // Legend distinguishing historical solid line vs persistence dashed line
+        // Legend distinguishing historical solid line vs forecast dashed line
         Wrap(
           spacing: 16,
           runSpacing: 6,
@@ -1084,7 +1212,7 @@ class _SevenDayForecastBody extends StatelessWidget {
             _LegendEntry(
               color: accentColor,
               isDashed: true,
-              label: '7-day forecast ($methodLabel)',
+              label: '$horizonDays-day forecast ($methodLabel)',
             ),
           ],
         ),
@@ -1137,8 +1265,8 @@ class _SevenDayForecastBody extends StatelessWidget {
                           padding: const EdgeInsets.only(top: 6),
                           child: Text(
                             _formatShortDate(
-                              forecast.forecastTimestamp,
-                              'Day +7',
+                              forecastTimestamp,
+                              'Day +$horizonDays',
                             ),
                             style: theme.textTheme.labelSmall?.copyWith(
                               color: accentColor,
@@ -1148,10 +1276,9 @@ class _SevenDayForecastBody extends StatelessWidget {
                         );
                       }
                       if (idx >= 0 && idx < actual.length) {
-                        final showLabel = actual.length <= 6 ||
-                            idx == 0 ||
-                            idx == actual.length - 1 ||
-                            idx.isEven;
+                        final showLabel = idx == 0 ||
+                            (idx % labelStep == 0 &&
+                                (forecastX - idx) >= (labelStep / 2).ceil());
                         if (!showLabel) return const SizedBox.shrink();
                         return Padding(
                           padding: const EdgeInsets.only(top: 6),
@@ -1177,10 +1304,13 @@ class _SevenDayForecastBody extends StatelessWidget {
                     return touchedSpots.map((spot) {
                       final int idx = spot.x.round();
                       if (spot.barIndex == 1 && idx == forecastX) {
+                        final subtitle = horizonDays == 30
+                            ? '30-day $methodLabel forecast'
+                            : '$methodLabel forecast';
                         return LineTooltipItem(
                           '$forecastDateText\n'
-                          '${forecast.predictedGroundwaterLevelM.toStringAsFixed(3)} m\n'
-                          '$methodLabel forecast',
+                          '${predictedLevelM.toStringAsFixed(3)} m\n'
+                          '$subtitle',
                           const TextStyle(
                             color: Colors.white,
                             fontSize: 12,
@@ -1215,7 +1345,7 @@ class _SevenDayForecastBody extends StatelessWidget {
                   isCurved: false,
                   color: theme.colorScheme.primary,
                   barWidth: 3,
-                  dotData: const FlDotData(show: true),
+                  dotData: FlDotData(show: actual.length <= 35),
                   belowBarData: BarAreaData(
                     show: true,
                     color: theme.colorScheme.primary.withValues(alpha: 0.08),
